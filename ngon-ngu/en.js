@@ -6,7 +6,7 @@ ui: {
   dau: "Each style is built as a complete website for a different industry, with a working price calculator or booking tool. Pick a tile to see the sample, how to recognise the style, its palette, its fonts and a prompt for making your own.",
   cuoi: "Business names, addresses and phone numbers are all made up. Every picture in the samples was drawn for this collection. Fonts need an internet connection to load.",
   gop: { h: "Contribute on GitHub", p: "Found a bug, want to improve a sample or suggest a new style? Send a request on GitHub, in English or Vietnamese. You will need a GitHub account.",
-    gui: "Send a request", cach: "How to contribute (in Vietnamese)", repo: "Repository", doc: "The README explains how to copy a sample and reuse it.",
+    gui: "Send a request", cach: "How to contribute (in Vietnamese)", tao: "Created by", khac: "Other projects are on this GitHub page.", repo: "Repository", doc: "The README explains how to copy a sample and reuse it.",
     phep: "License", dieu: "Free to use, change and share, as long as you keep the copyright notice." },
   veDau: "Back to top", nav: "Styles", danhSach: "All samples", moDanhSach: "Open the list of styles", truoc: "Previous sample", sau: "Next sample",
   kieuMay: "Screen size for samples", mt: "Desktop", dt: "Phone", ngonNgu: "Language",
