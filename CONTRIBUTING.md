@@ -26,6 +26,7 @@ Nên mở issue trước để thống nhất phong cách và ngành. Sau đó:
 - **Hai bề rộng 390px và 1180px** đều đẹp, không cuộn ngang. Không đặt chiều cao khối theo `vh`, vì mẫu còn được xem trong khung của trang index.
 - **Dễ dùng:** tương phản chữ từ 4,5:1 (chữ từ 24px là 3:1), dùng được bằng bàn phím, viền chọn rõ, tôn trọng `prefers-reduced-motion`.
 - **Tiếng Việt đủ dấu.** Kiểm tra phông với các chữ như Ấ, Ộ, Ỹ, ặ.
+- **Có favicon** nhúng thẳng trong tệp dưới dạng `data:image/svg+xml`, để chép riêng một mẫu vẫn dùng được.
 - **Báo chiều cao cho trang index:** giữ dòng này ngay trước `</script>` cuối, thay tên mẫu:
 
   ```js
