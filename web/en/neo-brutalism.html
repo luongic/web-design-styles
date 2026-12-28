@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mực Lì | Screen-printed T-shirts and tote bags</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd028' stroke='%230b0b0b' stroke-width='3' d='M2 2h28v28H2z'/%3E%3Cpath fill='%23fff' stroke='%230b0b0b' stroke-width='2.5' d='M11 7 5 11l3 5 3-1v10h10V15l3 1 3-5-6-4q-5 4-10 0z'/%3E%3C/svg%3E">
+<meta name="description" content="A screen-printing workshop in Ho Chi Minh City, from 10 shirts. Work out your price by quantity, colours and sides, and see your pick-up date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{
+  --ink:#0b0b0b; --yellow:#ffd028; --red:#ff5a3c; --sky:#8bd3ff; --pink:#ff9edb; --white:#fff; --off:#d9d9d9;
+  --line:3px solid var(--ink); --drop:6px 6px 0 var(--ink); --pad:clamp(16px,3.4vw,40px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--yellow);scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:500 17px/1.5 Archivo,sans-serif;color:var(--ink)}
+a{color:inherit}
+h1,h2,h3,.to{font-weight:900;font-stretch:125%;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,8.4vw,58px)}
+h3{font-size:22px;margin-bottom:4px}
+svg{display:block}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+
+.cells{display:grid;gap:3px;background:var(--ink);border:var(--line);box-shadow:var(--drop)}
+.cells>*{background:var(--white)}
+.btn{display:inline-block;background:var(--ink);color:var(--white);border:var(--line);padding:13px 22px;font-weight:800;font-stretch:110%;line-height:1.2;text-decoration:none;box-shadow:5px 5px 0 var(--red);transition:transform .08s,box-shadow .08s;cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--red)}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--red)}
+.btn.nhat{background:var(--white);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn.nhat:hover{box-shadow:3px 3px 0 var(--ink)}.btn.nhat:active{box-shadow:0 0 0 var(--ink)}
+
+/* Navigation bar */
+.nav{position:sticky;top:0;z-index:9;display:flex;background:var(--white);border-bottom:var(--line)}
+.logo{display:flex;align-items:center;gap:8px;background:var(--red);padding:6px 18px 6px var(--pad);border-right:var(--line);font-size:24px;text-decoration:none}
+.logo svg{width:34px;height:44px}
+.nav button{margin-left:auto;border:0;border-left:var(--line);background:var(--yellow);padding:0 22px;font-weight:800;min-height:56px;cursor:pointer}
+.nav ul{list-style:none;padding:0;position:absolute;left:0;right:0;top:100%;background:var(--white);border-block:var(--line);display:none}
+.nav ul.mo{display:block}
+.nav li+li{border-top:var(--line)}
+.nav li a{display:block;padding:14px var(--pad);font-weight:700;text-decoration:none}
+.nav li a:hover{background:var(--yellow)}
+.nav .goi{background:var(--pink)}
+
+/* Header: full-width heading with the long print table below */
+.dau{padding:34px var(--pad) 30px;display:grid;gap:20px}
+.dau h1{font-size:clamp(46px,13.2vw,132px);line-height:1.1;letter-spacing:-.035em}
+.dau p{font-size:19px;max-width:40ch}
+.dau .nut{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.ban{border-block:var(--line);background:var(--sky);height:272px;overflow:hidden}
+.ban svg{width:100%;height:100%}
+.ban text{font:900 24px Archivo,sans-serif;font-stretch:115%}
+.nhanh{grid-template-columns:1fr 1fr;border-width:0 0 3px;box-shadow:none}
+.nhanh p{padding:16px var(--pad) 16px 16px;line-height:1.35}
+.nhanh b{display:block;font-weight:900;font-stretch:118%;font-size:20px}
+
+.dai{padding:64px var(--pad)}
+.dai>p.dan{font-size:19px;max-width:56ch;margin-top:12px}
+.xanh{background:var(--sky);border-block:var(--line)}
+.hong{background:var(--pink);border-block:var(--line)}
+.den{background:var(--ink);color:var(--white)}
+
+/* Price calculator */
+.may{margin-top:28px}
+.may form{padding:22px 18px 26px;display:grid;gap:24px}
+fieldset{border:0;padding:0;min-width:0}
+legend,.nhan{font-weight:900;font-stretch:115%;font-size:18px;padding:0;margin-bottom:10px;display:block}
+.chon{display:grid;gap:3px;background:var(--ink);border:var(--line)}
+.chon.bon{grid-template-columns:repeat(4,1fr)}.chon.hai{grid-template-columns:1fr 1fr}
+.chon label{position:relative;background:var(--white);padding:12px 14px;font-weight:700;cursor:pointer;line-height:1.3;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px}
+.chon.bon label,.chon.hai label{justify-content:center;text-align:center}
+.chon input{position:absolute;opacity:0}
+.chon label:hover{background:#fff0b3}
+.chon label:has(:checked){background:var(--yellow)}
+.chon label:has(:checked)::before{content:"";flex:none;width:12px;height:12px;background:var(--ink)}
+.chon label:has(:focus-visible){outline:4px solid var(--ink);outline-offset:4px;z-index:1}
+.chon label:has(:disabled){background:var(--off);cursor:not-allowed}
+.chon label span:first-of-type{margin-right:auto}
+.chon.bon span:first-of-type,.chon.hai span:first-of-type{margin:0}
+.so{display:grid;grid-template-columns:56px 1fr 56px;border:var(--line);background:var(--ink);gap:3px}
+.so button{border:0;background:var(--pink);font-weight:900;font-size:26px;min-height:58px;cursor:pointer}
+.so button:hover{background:var(--red)}
+.so input{border:0;width:100%;min-width:0;text-align:center;font-weight:900;font-stretch:125%;font-size:30px;background:var(--white);appearance:textfield;-moz-appearance:textfield}
+.so input::-webkit-inner-spin-button{display:none}
+.loi{color:var(--ink);background:var(--red);border:var(--line);font-weight:700;font-size:16px;padding:6px 12px;margin-top:8px}
+.loi:empty{display:none}
+.ra{background:var(--sky)!important;display:flex;flex-direction:column}
+.ra .hinh{flex:1;display:grid;place-items:center;padding:20px 12px;min-height:290px}
+.ra .hinh svg{width:min(100%,380px)}
+.gia{border-top:var(--line);background:var(--white);display:block}
+.gia .hang{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 18px;border-bottom:var(--line)}
+.gia .hang b{font-weight:900;font-stretch:118%;font-size:21px;text-align:right;font-variant-numeric:tabular-nums}
+.gia .lon{background:var(--yellow)}.gia .lon b{font-size:clamp(28px,8vw,40px);line-height:1.12}
+.gia small{display:block;font-size:15px;padding:12px 18px}
+.meo{background:var(--pink);border-bottom:var(--line);padding:12px 18px;font-weight:700}
+.meo:empty{display:none}
+.ra .btn{margin:20px 18px 26px;align-self:start}
+
+/* Price tiers: columns step down like stairs */
+.bac{list-style:none;padding:0;margin-top:34px;display:grid;gap:0}
+.bac li{border:var(--line);background:var(--white);padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:-3px;width:calc(100% - var(--i)*9%)}
+.bac b{font-weight:900;font-stretch:115%;font-size:20px}
+.bac li.day{background:var(--red)}
+
+/* Blanks */
+.phoi{margin-top:28px}
+.phoi>div{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;padding:18px 16px;align-items:center}
+.phoi svg{width:96px;grid-row:span 3}
+.phoi .tien{font-weight:900;font-stretch:115%;font-size:20px}
+.phoi .het{background:var(--off)}
+.phoi p{font-size:16px}
+
+/* Past prints */
+.mau{margin-top:28px;box-shadow:6px 6px 0 var(--red);border-color:var(--white)}
+.mau figure{color:var(--ink);display:flex;flex-direction:column}
+.mau figure>svg{width:100%;height:250px;flex:1}
+.mau figcaption{background:var(--white);border-top:var(--line);padding:12px 16px;font-size:16px;line-height:1.4}
+.mau b{font-weight:900;font-stretch:115%;font-size:19px;display:block}
+
+/* Steps */
+.buoc{list-style:none;padding:0;margin-top:30px;display:grid;gap:18px;counter-reset:b}
+.buoc li{counter-increment:b;background:var(--white);border:var(--line);box-shadow:var(--drop);padding:16px 18px 18px 74px;position:relative}
+.buoc li::before{content:counter(b);position:absolute;left:-3px;top:-3px;bottom:-3px;width:58px;background:var(--red);border:var(--line);display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:30px}
+.buoc h3{font-size:20px;margin-bottom:4px}
+
+/* Print files */
+.tep{display:grid;gap:26px;margin-top:28px}
+.so-sanh{grid-template-columns:1fr 1fr}
+.so-sanh figure{display:flex;flex-direction:column}
+.so-sanh svg{width:100%;aspect-ratio:1;background:var(--white)}
+.so-sanh figcaption{border-top:var(--line);padding:10px 12px;font-weight:700;font-size:16px;line-height:1.35;flex:1}
+.so-sanh .duoc figcaption{background:var(--sky)}.so-sanh .hong2 figcaption{background:var(--red)}
+.quy dl{display:grid;gap:0}
+.quy dt{font-weight:900;font-stretch:115%;font-size:18px;border-top:var(--line);padding-top:12px}
+.quy dd{padding:2px 0 14px;margin:0}
+
+/* Q&A */
+.hoi h2{margin-bottom:24px}
+.hoi details{border:var(--line);background:var(--white);margin-top:-3px}
+.hoi summary{padding:16px 54px 16px 18px;font-weight:800;font-size:18px;cursor:pointer;list-style:none;position:relative}
+.hoi summary::-webkit-details-marker{display:none}
+.hoi summary::after{content:"";position:absolute;right:18px;top:50%;width:20px;height:20px;margin-top:-10px;background:linear-gradient(var(--ink),var(--ink)) 50%/20px 5px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/5px 20px no-repeat}
+.hoi [open] summary{background:var(--pink);border-bottom:var(--line)}
+.hoi [open] summary::after{background:linear-gradient(var(--ink),var(--ink)) 50%/20px 5px no-repeat}
+.hoi details p{padding:14px 18px 18px;max-width:62ch}
+
+/* Form */
+.gui{display:grid;gap:28px}
+.gui form,.xong{background:var(--white);border:var(--line);box-shadow:var(--drop);padding:22px 18px 26px;display:grid;gap:18px}
+.o label{font-weight:800;display:block;margin-bottom:6px}
+.o input,.o textarea{width:100%;border:var(--line);background:var(--white);padding:12px 14px;min-height:50px}
+.o [aria-invalid=true]{background:#ffd9d1}
+.gui form .btn{justify-self:start}
+.xong{background:var(--sky)}
+
+footer{background:var(--ink);color:var(--white);padding:44px var(--pad);display:grid;gap:22px}
+footer .to{color:var(--yellow);font-size:clamp(56px,17vw,150px);line-height:1.1}
+footer dl{display:grid;gap:12px}
+footer dt{color:var(--pink);font-weight:800}footer dd{margin:0}
+
+@media (min-width:900px){
+  .nav button{display:none}
+  .nav ul{display:flex!important;position:static;border:0;margin-left:auto}
+  .nav li+li{border-top:0}.nav li{border-left:var(--line)}
+  .nav li a{padding:0 18px;height:100%;display:grid;place-items:center}
+  .dau{grid-template-columns:1.55fr 1fr;align-items:end;padding-top:44px}
+  .dau h1{font-size:clamp(80px,9vw,138px)}
+  .ban{height:clamp(330px,34.6vw,640px)}
+  .nhanh{grid-template-columns:repeat(4,1fr)}.nhanh p{padding:20px 20px 20px 24px}.nhanh p:first-child{padding-left:var(--pad)}.nhanh b{font-size:22px}
+  .dai{padding-block:92px}
+  .may{grid-template-columns:1.05fr 1fr}
+  .may form{padding:30px 30px 34px}
+  .bac{grid-template-columns:repeat(5,1fr);align-items:end;margin-top:54px}
+  .bac li{width:auto;margin:0 0 0 -3px;flex-direction:column;align-items:flex-start;justify-content:flex-start;height:calc(200px - var(--i)*26px);padding:14px 18px;gap:2px}
+  .bac b{font-size:25px}
+  .phoi{grid-template-columns:1fr 1fr}.phoi>div{grid-template-columns:130px 1fr;padding:22px}.phoi svg{width:130px}
+  .phoi>div:last-child{grid-column:1/-1}
+  .mau{grid-template-columns:1.25fr 1fr 1fr}
+  .mau figure:first-child{grid-row:span 2}
+  .buoc{grid-template-columns:repeat(5,1fr);gap:0;align-items:start;margin-top:40px}
+  .buoc li{padding:76px 18px 20px;margin:calc((var(--n) - 1)*26px) 0 0 -3px;min-height:262px;box-shadow:none}
+  .buoc li::before{width:auto;right:-3px;bottom:auto;height:60px;place-items:center start;padding-left:16px}
+  .tep{grid-template-columns:1.1fr 1fr;gap:54px;align-items:start}
+  .hoi{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px}
+  .gui{grid-template-columns:1fr 1.1fr;gap:56px}
+  .gui form{padding:30px;grid-template-columns:1fr 1fr}.gui .rong{grid-column:1/-1}
+  footer{grid-template-columns:1.4fr 1fr;align-items:end}footer dl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:899px){.nhanh p{padding-inline:var(--pad) 10px}.gui form .btn{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* English: labels are longer than in Vietnamese */
+p,li,dd{text-wrap:pretty}
+.ban text{font-size:21px}
+.mau figcaption span{display:block;text-wrap:balance}
+@media (max-width:899px){.chon.bon{grid-template-columns:repeat(4,minmax(0,1fr))}.chon.bon label{padding:12px 4px;gap:6px;font-size:16px}.nhanh b{font-size:18px}.bac span{font-size:16px;white-space:nowrap}.gia .hang b{text-wrap:balance}}
+</style>
+</head>
+<body>
+
+<!-- Reused artwork: the squid split into colour layers, like screen-printing film -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="tia"><path d="M100 -4 118 26 146 4 152 38 186 28 180 62 214 66 194 94 222 114 192 128 208 160 174 162 176 196 144 184 132 216 106 194 84 222 68 190 34 202 38 168 4 166 22 136 -10 118 18 98 -4 70 30 64 22 30 56 40 60 6 86 26Z"/></g>
+  <g id="than"><path d="M101 16 158 78 142 84V134C164 138 176 158 164 182L150 176C158 158 150 150 142 150V194A9 9 0 0 1 124 194V172H118V204A9 9 0 0 1 100 204V172H94V204A9 9 0 0 1 76 204V172H70V194A9 9 0 0 1 60 194V150C52 150 44 158 52 176L38 182C26 158 38 138 60 134V84L44 78Z"/></g>
+  <g id="net" fill="none" stroke="var(--n,#0b0b0b)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#than"/><path d="M60 84C62 60 78 36 101 16 124 36 140 60 142 84M62 112H98M106 112H140M86 142H118"/>
+    <path d="M62 112A18 18 0 0 0 98 112M106 112A18 18 0 0 0 140 112"/>
+    <path stroke-width="13" d="M84 118V118.1M120 118V118.1"/><path d="M60 136V152M142 136V152" stroke-width="5"/>
+  </g>
+  <g id="mat"><path d="M62 112A18 18 0 0 0 98 112ZM106 112A18 18 0 0 0 140 112Z"/><circle cx="101" cy="66" r="10"/></g>
+  <path id="ao" d="M78 8 28 28 0 86 40 106 54 86V240H186V86L200 106 240 86 212 28 162 8C156 40 84 40 78 8Z"/>
+  <path id="co" d="M78 8C84 40 156 40 162 8M70 11C76 52 164 52 170 11" fill="none"/>
+  <path id="tui" d="M40 84H200L208 240H32Z"/>
+  <path id="quai" d="M78 100V50C78 4 162 4 162 50V100" fill="none"/>
+  <pattern id="luoi" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H9M0 0V9" stroke="#0b0b0b" stroke-width="1"/></pattern>
+</defs></svg>
+
+<header class="nav">
+  <a class="logo to" href="#dau"><svg viewBox="22 6 160 214" aria-hidden="true"><use href="#than" fill="#fff"/><use href="#net"/></svg>Mực Lì</a>
+  <button type="button" aria-expanded="false" aria-controls="muc-luc">Menu</button>
+  <ul id="muc-luc">
+    <li><a href="#tinh-gia">Prices</a></li><li><a href="#phoi">Shirts and bags</a></li><li><a href="#mau-in">Past prints</a></li><li><a href="#cach-lam">How it works</a></li><li><a href="#tep">Print files</a></li><li><a href="#hoi">Q&amp;A</a></li>
+    <li><a class="goi" href="#gui">Send artwork</a></li>
+  </ul>
+</header>
+
+<main>
+<div class="dau" id="dau">
+  <h1>Ten shirts is plenty.</h1>
+  <div>
+    <p>Mực Lì is a screen-printing workshop in Ho Chi Minh City. We print T-shirts and tote bags for school classes, bands and small shops. Each colour is pulled by hand, one layer at a time, then heat-cured so the ink grips the fabric.</p>
+    <div class="nut"><a class="btn" href="#tinh-gia">Price your order</a><a class="btn nhat" href="#mau-in">See past prints</a></div>
+  </div>
+</div>
+
+<div class="ban">
+  <svg viewBox="0 0 1240 430" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="A screen-printing table seen from above: four T-shirts gain a red layer, a pink layer and black lines under the screen, ending with a finished shirt">
+    <g stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round">
+      <path fill="#ffd028" d="M-20 78H1260V376H-20Z"/>
+      <path stroke-width="4" d="M306 78V376M612 78V376M930 78V376"/>
+    </g>
+    <g stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" fill="#fff">
+      <g transform="translate(34 92) scale(1.04)"><use href="#ao"/><use href="#co"/><use href="#tia" transform="translate(68 88) scale(.5)" fill="#ff5a3c" stroke="none"/></g>
+      <g transform="translate(338 92) scale(1.04)"><use href="#ao"/><use href="#co"/><g transform="translate(68 88) scale(.5)" stroke="none"><use href="#tia" fill="#ff5a3c"/><use href="#than" fill="#ff9edb"/></g></g>
+      <g transform="translate(966 86) scale(1.1)"><use href="#ao"/><use href="#co"/><g transform="translate(66 84) scale(.54)" stroke="none"><use href="#tia" fill="#ff5a3c"/><use href="#than" fill="#ff9edb"/><use href="#mat" fill="#fff"/><use href="#net"/></g></g>
+      <!-- Shirt being printed: screen down, squeegee pulled halfway -->
+      <g transform="translate(650 92) scale(1.04)"><use href="#ao"/><use href="#co"/></g>
+    </g>
+    <g transform="rotate(-4 772 220)">
+      <path fill="#fff" fill-opacity=".45" d="M656 62H888V392H656Z"/>
+      <g transform="translate(686 124) scale(.86)"><use href="#tia" fill="#ff5a3c"/><use href="#than" fill="#ff9edb"/><use href="#mat" fill="#fff"/></g>
+      <clipPath id="nua"><path d="M656 62H888V232H656Z"/></clipPath>
+      <g clip-path="url(#nua)"><use href="#net" transform="translate(686 124) scale(.86)"/></g>
+      <path fill="url(#luoi)" opacity=".5" d="M656 62H888V392H656Z"/>
+      <path fill="#ffd028" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd" d="M630 34H914V418H630ZM658 62V390H886V62Z"/>
+      <path stroke="#0b0b0b" stroke-width="4" d="M630 34 658 62M914 34 886 62M630 418 658 390M914 418 886 390"/>
+      <path d="M668 250C690 262 700 248 724 256S770 250 790 258 850 248 876 254V240H668Z"/>
+      <path fill="#ff5a3c" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" d="M664 204H880V236H664Z"/><path stroke="#0b0b0b" stroke-width="4" d="M676 220H868"/>
+      <path fill="#fff" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" d="M750 150C750 138 794 138 794 150L788 206H756Z"/>
+    </g>
+    <!-- Ink pots and tape rolls -->
+    <g stroke="#0b0b0b" stroke-width="6"><circle cx="612" cy="40" r="25" fill="#fff"/><circle cx="612" cy="40" r="14" fill="#ff9edb"/><circle cx="318" cy="38" r="27" fill="#fff"/><circle cx="318" cy="38" r="16" fill="#ff5a3c"/><circle cx="940" cy="40" r="27" fill="#fff"/><circle cx="940" cy="40" r="16" fill="#0b0b0b"/></g>
+    <g stroke="#0b0b0b" stroke-width="5"><path fill="#fff" d="M66 360H254V406H66ZM368 360H560V406H368ZM1000 360H1194V406H1000Z"/></g>
+    <g text-anchor="middle"><text x="160" y="391">Layer 1: red</text><text x="464" y="391">Layer 2: pink</text><text x="1097" y="391">Done</text></g>
+  </svg>
+</div>
+<div class="cells nhanh">
+  <p><b>From 10 pieces</b>Mix sizes freely in one order</p>
+  <p><b>From 57,000₫</b>One cotton tee, one colour, in an order of 200</p>
+  <p><b>From 5 days</b>Working days, once you approve the sample</p>
+  <p><b>41 Hẻm Lụa</b>Bến Cũ ward, Ho Chi Minh City</p>
+</div>
+
+<section class="dai" id="tinh-gia">
+  <h2>Work out your price</h2>
+  <p class="dan">This covers the shirts, the printing and making the screens. Delivery is extra.</p>
+  <div class="cells may">
+    <form id="may" novalidate>
+      <div><label class="nhan" for="sl">How many pieces?</label>
+        <div class="so"><button type="button" data-d="-5" aria-label="5 fewer">−</button><input id="sl" type="number" inputmode="numeric" min="10" max="500" value="29" aria-describedby="loi-sl"><button type="button" data-d="5" aria-label="5 more">+</button></div>
+        <p class="loi" id="loi-sl" role="alert"></p></div>
+      <fieldset><legend>Printed on what?</legend><div class="chon" id="ds-phoi"></div></fieldset>
+      <fieldset><legend>Fabric colour</legend><div class="chon bon">
+        <label><input type="radio" name="vai" value="#ffffff" checked><span>White</span></label><label><input type="radio" name="vai" value="#ffd028"><span>Yellow</span></label><label><input type="radio" name="vai" value="#8bd3ff"><span>Blue</span></label><label><input type="radio" name="vai" value="#0b0b0b"><span>Black</span></label></div></fieldset>
+      <fieldset><legend>How many colours in the design?</legend><div class="chon bon">
+        <label><input type="radio" name="mau" value="1"><span>1</span></label><label><input type="radio" name="mau" value="2" checked><span>2</span></label><label><input type="radio" name="mau" value="3"><span>3</span></label><label><input type="radio" name="mau" value="4"><span>4</span></label></div></fieldset>
+      <fieldset><legend>How many sides?</legend><div class="chon hai">
+        <label><input type="radio" name="mat" value="1" checked><span>One side</span></label><label><input type="radio" name="mat" value="2"><span>Both sides</span></label></div></fieldset>
+    </form>
+    <div class="ra">
+      <div class="hinh" id="xem"></div>
+      <div class="gia">
+        <output for="sl" id="kq" aria-live="polite"></output>
+      </div>
+      <a class="btn" href="#gui" id="lay">Send artwork at this price</a>
+    </div>
+  </div>
+
+  <h3 style="margin-top:56px">The more you print, the less each print costs</h3>
+  <p>Printing cost for one colour on one side. The red box is the rate your order is getting.</p>
+  <ol class="bac" id="bac"></ol>
+</section>
+
+<section class="dai xanh" id="phoi">
+  <h2>Shirts and bags to print on</h2>
+  <p class="dan">We keep plain stock, so you don’t need to buy any. You’re welcome to drop in, feel the fabric and try on a size before you order.</p>
+  <div class="cells phoi" id="bang-phoi"></div>
+</section>
+
+<section class="dai den" id="mau-in">
+  <h2>Past prints</h2>
+  <p class="dan">See the quantity, colours and price of each order to get a feel for yours.</p>
+  <div class="cells mau">
+    <figure><svg viewBox="0 0 300 330" preserveAspectRatio="xMidYMid slice" style="background:#ff9edb" role="img" aria-label="Band shirt printed with a shouting speaker"><g transform="translate(6 30) scale(1.2)" stroke="#0b0b0b" stroke-width="5" stroke-linejoin="round"><use href="#ao" fill="#0b0b0b"/><use href="#co" stroke="#fff" stroke-width="3"/>
+      <g transform="translate(72 66)"><path fill="#ff5a3c" stroke="none" d="M-8 58 10 48-6 30 16 32 10 8 30 22 38-4 50 18 66-4 68 20 92 6 84 32 104 30 90 48 106 58 90 70 104 90 84 88 90 112 66 100 50 122 36 100 12 112 16 88-6 90 10 70Z"/><path fill="#fff" d="M22 24H76V104H22Z"/><circle cx="49" cy="76" r="20" fill="#ffd028"/><circle cx="49" cy="76" r="8" fill="#0b0b0b"/><circle cx="37" cy="40" r="7" fill="#fff"/><circle cx="61" cy="40" r="7" fill="#fff"/><path d="M28 30 44 36M70 30 54 36"/></g>
+      <text x="120" y="216" text-anchor="middle" fill="#fff" stroke="none" style="font:900 24px Archivo;font-stretch:125%">ỒN ÀO</text></g></svg><figcaption><b>Ồn Ào band shirt</b><span data-don="60,rong,3,1"></span></figcaption></figure>
+    <figure><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" style="background:#ffd028" role="img" aria-label="Class shirt printed with 12A5 and a lightning bolt"><g transform="translate(40 14)" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round"><use href="#ao" fill="#8bd3ff"/><use href="#co"/><path fill="#ff5a3c" stroke-width="5" d="M128 66 84 146H116L104 214 158 122H126L142 66Z"/><text x="120" y="154" text-anchor="middle" fill="#fff" stroke-width="7" paint-order="stroke" style="font:900 35px Archivo;font-stretch:120%">12A5</text></g></svg><figcaption><b>Class 12A5 shirt</b><span data-don="42,c2,2,1"></span></figcaption></figure>
+    <figure><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" style="background:#8bd3ff" role="img" aria-label="Tote bag printed with a monstera leaf"><g transform="translate(30 12)" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round"><use href="#quai" stroke-width="16"/><use href="#quai" stroke="#fff" stroke-width="6"/><use href="#tui" fill="#fff"/><path fill="#0b0b0b" stroke="none" d="M120 212C70 204 56 150 84 112 98 118 104 116 120 98 136 116 142 118 156 112 184 150 170 204 120 212Z"/><path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M120 112V206M120 142 96 128M120 142 144 128M120 166 78 150M120 166 162 150M120 188 86 180M120 188 154 180"/><path d="M120 206V230" stroke-width="7"/></g></svg><figcaption><b>Lá To plant shop bag</b><span data-don="100,tui,1,1"></span></figcaption></figure>
+    <figure><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" style="background:#fff" role="img" aria-label="Bike shop shirt printed with a chainring"><g transform="translate(30 14)" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round"><use href="#ao" fill="#ffd028"/><use href="#co"/><g transform="translate(120 142)"><circle r="46" fill="none" stroke-width="13" stroke-dasharray="9 5.45"/><circle r="40" fill="#fff"/><g stroke-width="9"><path d="M0 0V-38M0 0 36-12M0 0 22 31M0 0-22 31M0 0-36-12"/></g><circle r="12" fill="#ff5a3c"/><path d="M0 0 46 36" stroke-width="15" stroke-linecap="round"/><path d="M0 0 46 36" stroke="#ff5a3c" stroke-width="5" stroke-linecap="round"/></g></g></svg><figcaption><b>Xích Líp bike shop shirt</b><span data-don="15,c4,2,2"></span></figcaption></figure>
+    <figure><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" style="background:#ff5a3c" role="img" aria-label="Running club shirt printed with a shoe"><g transform="translate(30 14)" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round"><use href="#ao" fill="#fff"/><use href="#co"/><path fill="#8bd3ff" d="M66 100 92 92C98 116 118 126 144 130 168 134 176 144 176 160H66Z"/><path fill="#ffd028" d="M62 158H178V174H62Z"/><path stroke-linecap="round" d="M104 108 92 118M118 118 106 130M134 126 124 138"/><path stroke-linecap="round" d="M64 194H132M144 194H172M80 210H156" stroke-width="7"/></g></svg><figcaption><b>Từ Từ running club shirt</b><span data-don="35,c4,3,1"></span></figcaption></figure>
+  </div>
+</section>
+
+<section class="dai hong" id="cach-lam">
+  <h2>From artwork to wearing it</h2>
+  <ol class="buoc">
+    <li style="--n:1"><h3>Send artwork</h3><p>A photo of a hand drawing is fine. We’ll tell you the same day if it’s ready to print.</p></li>
+    <li style="--n:2"><h3>Test print</h3><p>120,000₫ for one shirt, taken off your order. If the colour isn’t right, we adjust until it is.</p></li>
+    <li style="--n:3"><h3>Approve and pay</h3><p>A 50% deposit. The clock starts now, and sizes are confirmed that day.</p></li>
+    <li style="--n:4"><h3>Print and cure</h3><p>One screen per colour, then cured at 160°C so the ink grips the fibres.</p></li>
+    <li style="--n:5"><h3>Get your shirts</h3><p>Pick up or have them delivered. Crooked or smudged prints are redone free.</p></li>
+  </ol>
+</section>
+
+<section class="dai" id="tep">
+  <h2>Files that print sharp</h2>
+  <div class="tep">
+    <div class="cells so-sanh">
+      <figure class="duoc"><svg viewBox="0 0 240 240" role="img" aria-label="The squid with crisp outlines"><g transform="translate(18 8) scale(1)"><use href="#than" fill="#ff9edb"/><use href="#mat" fill="#fff"/><use href="#net"/></g></svg><figcaption>Vector file: sharp at any size</figcaption></figure>
+      <figure class="hong2"><svg viewBox="0 0 240 240" id="be" role="img" aria-label="The squid broken into square pixels"></svg><figcaption>Screenshot: turns blocky on a shirt</figcaption></figure>
+    </div>
+    <div class="quy"><dl>
+      <dt>File type</dt><dd>AI, PDF or SVG is best. We also take PNGs with a transparent background, at least 300 dpi at print size.</dd>
+      <dt>Largest print</dt><dd>Shirts: 35 × 45 cm. Tote bags: 28 × 30 cm.</dd>
+      <dt>Thinnest line</dt><dd>1 mm. Lettering at least 5 mm high, or the ink fills it in.</dd>
+      <dt>Colours</dt><dd>Keep each colour on its own layer and convert text to outlines. Gradients need halftones, so message us first.</dd>
+      <dt>No file?</dt><dd>Send a picture and we’ll redraw it: 150,000₫ per design.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<section class="dai xanh hoi" id="hoi">
+  <h2>Good to ask first</h2>
+  <div>
+    <details open><summary>Why do black shirts cost more than white?</summary><p>Black fabric swallows colour, so we print a white base underneath. The base counts as one colour. One-colour designs go straight on in white ink, no base needed.</p></details>
+    <details><summary>Can I bring my own shirts?</summary><p>Yes, you only pay for printing and screens. Bring 2 spares for lining up the screens, as we can’t replace your shirts if the fabric doesn’t take ink well.</p></details>
+    <details><summary>Why not fewer than 10?</summary><p>Every colour needs its own 80,000₫ screen, so for a few shirts the screens cost more than the shirts. For one or two, heat transfer at another shop is cheaper.</p></details>
+    <details><summary>How do I wash it so the print lasts?</summary><p>Don’t wash it for the first two days. After that, turn it inside out, wash in cold water and don’t iron directly on the print.</p></details>
+    <details><summary>Do reprints need new screens?</summary><p>We keep your screens for 6 months. Reprint within that time and there’s no screen fee, still from 10 pieces.</p></details>
+  </div>
+</section>
+
+<section class="dai gui" id="gui">
+  <div>
+    <h2>Send Mực Lì your artwork</h2>
+    <p style="margin-top:14px;font-size:19px;max-width:36ch">Tell us about your order. We’ll call back within the working day to ask for your files and give you a final price.</p>
+    <p style="margin-top:14px;max-width:36ch">In a hurry? Call <a href="tel:0900000041"><b>090 000 00 41</b></a>.</p>
+  </div>
+  <form id="don" novalidate>
+    <div class="o"><label for="ten">Your name</label><input id="ten" autocomplete="name" aria-describedby="l-ten"><p class="loi" id="l-ten"></p></div>
+    <div class="o"><label for="sdt">Phone number</label><input id="sdt" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="l-sdt"><p class="loi" id="l-sdt"></p></div>
+    <div class="o rong"><label for="yc">What would you like printed?</label><textarea id="yc" rows="4" aria-describedby="l-yc"></textarea><p class="loi" id="l-yc"></p></div>
+    <button class="btn rong">Send to the workshop</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div><p class="to">Mực Lì</p><p>Screen-printed T-shirts and tote bags, from 10 pieces.</p></div>
+  <dl>
+    <div><dt>Workshop</dt><dd>41 Hẻm Lụa, Bến Cũ ward, Ho Chi Minh City</dd></div>
+    <div><dt>Opening hours</dt><dd>Monday to Saturday, 8:30 to 18:00</dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:0900000041">090 000 00 41</a></dd></div>
+    <div><dt>Delivery</dt><dd>40,000₫ within the city, free from 100 pieces</dd></div>
+  </dl>
+</footer>
+
+<script>
+/* ===== Price list: edit here and the whole page follows ===== */
+const PHOI = {
+  c2: { ten: '2-way stretch cotton tee', gia: 52000, ta: '180 gsm, cool to wear, keeps its shape. Sizes S to XXL.', mau: '#fff' },
+  c4: { ten: '4-way stretch cotton tee', gia: 72000, ta: '230 gsm, stretchy, good for workwear. Sizes XS to 3XL.', mau: '#ffd028' },
+  rong: { ten: 'Oversized tee', gia: 95000, ta: '250 gsm, dropped shoulders, structured fit. Sizes M to XL.', mau: '#ff9edb' },
+  tui: { ten: 'Canvas tote bag', gia: 38000, ta: '35 × 40 cm, long shoulder straps.', mau: '#fff', tui: 1 },
+  ni: { ten: 'Hoodie', het: 1, ta: 'Out of plain stock, waiting for a new batch.', mau: '#d9d9d9', mu: 1 }
+};
+const BAC = [[10, 16000], [30, 12000], [50, 9000], [100, 7000], [200, 5000]], KHUNG = 80000, NHO = 10, LON = 500;
+
+const $ = s => document.querySelector(s), vnd = n => Math.round(n).toLocaleString('en-GB') + '₫';
+const cong = n => BAC.findLast(b => n >= b[0]);
+/* Black fabric with 2 or more colours needs a white base, counted as one more colour */
+function tinh(n, p, mau, mat, den) {
+  const lop = mau + (den && mau > 1 ? 1 : 0), khung = KHUNG * lop * mat;
+  return { lop, khung, in: cong(n)[1] * lop * mat, tong: n * (PHOI[p].gia + cong(n)[1] * lop * mat) + khung };
+}
+function ngayXong(n, lop, mat) {
+  let con = (n < 50 ? 5 : n < 200 ? 7 : 10) + (lop > 2 ? 1 : 0) + (mat > 1 ? 1 : 0); const so = con, d = new Date();
+  while (con) { d.setDate(d.getDate() + 1); if (d.getDay() && !['1/1', '30/4', '1/5', '2/9'].includes(`${d.getDate()}/${d.getMonth() + 1}`)) con--; }
+  return [so, d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '')];
+}
+const dang = (tui, m) => tui ? `<use href="#quai" stroke="#0b0b0b" stroke-width="16"/><use href="#quai" stroke="${m}" stroke-width="6"/><use href="#tui" fill="${m}"/>` : `<use href="#ao" fill="${m}"/><use href="#co" ${m == '#0b0b0b' ? 'stroke="#fff"' : ''} stroke-width="4"/>`;
+function hinhIn(mau, den) {
+  if (mau < 2) return `<use href="#net" style="--n:${den ? '#fff' : '#0b0b0b'}"/>`;
+  return (den ? `<use href="#${mau > 2 ? 'tia' : 'than'}" fill="#fff" stroke="#fff" stroke-width="14"/>` : '') + (mau > 2 ? '<use href="#tia" fill="#ff5a3c"/>' : '') + '<use href="#than" fill="#ff9edb"/>' + (mau > 3 ? '<use href="#mat" fill="#8bd3ff"/>' : '') + '<use href="#net"/>';
+}
+
+$('#ds-phoi').innerHTML = Object.entries(PHOI).map(([k, p], i) => `<label><input type="radio" name="phoi" value="${k}" ${i ? '' : 'checked'} ${p.het ? 'disabled' : ''}><span>${p.ten}</span><span>${p.het ? 'Out of stock' : vnd(p.gia)}</span></label>`).join('');
+$('#bang-phoi').innerHTML = Object.values(PHOI).map(p => `<div class="${p.het ? 'het' : ''}"><svg viewBox="-6 0 252 246" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round" aria-hidden="true">${dang(p.tui, p.mau)}${p.mu ? '<path fill="#d9d9d9" d="M66 34C60-6 180-6 174 34 160 64 80 64 66 34Z"/><path d="M86 32C90 12 150 12 154 32 144 48 96 48 86 32Z"/><path fill="none" d="M106 46V84M134 46V84M84 190 98 156H142L156 190V206H84Z"/>' : ''}</svg><h3>${p.ten}</h3><p>${p.ta}</p><p class="tien">${p.het ? 'Out of stock' : vnd(p.gia)}</p></div>`).join('');
+$('#bac').innerHTML = BAC.map((b, i) => `<li style="--i:${i}"><span>${BAC[i + 1] ? `${b[0]} to ${BAC[i + 1][0] - 1} pieces` : `${b[0]} or more`}</span><b>${vnd(b[1])}</b></li>`).join('');
+document.querySelectorAll('[data-don]').forEach(e => { const [n, p, m, t] = e.dataset.don.split(','); e.textContent = `${n} pieces, ${m} colour${m == 1 ? '' : 's'}, ${t == 1 ? 'one side' : 'both sides'}. ${vnd(tinh(+n, p, +m, +t, e.closest('figure').querySelector('use[fill="#0b0b0b"]')).tong / n)} each.`; });
+
+let tomTat = '';
+function ve() {
+  const f = new FormData($('#may')), n = Number($('#sl').value), p = f.get('phoi'), mau = +f.get('mau'), mat = +f.get('mat'), vai = f.get('vai'), den = vai == '#0b0b0b', tui = PHOI[p].tui;
+  const at = (x, k) => `<g transform="translate(${x} ${k ? 34 : 0}) scale(${k ? .86 : 1})" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round">${dang(tui, vai)}<g transform="translate(${tui ? 64 : 62} ${tui ? 112 : 84}) scale(.56)" stroke="none">${hinhIn(mau, den)}</g></g>`;
+  $('#xem').innerHTML = `<svg viewBox="${mat > 1 ? '-8 0 470 250' : '-60 0 360 250'}" role="img" aria-label="Preview: ${PHOI[p].ten}, ${mau}-colour design, ${mat == 1 ? 'one side' : 'both sides'}">${mat > 1 ? at(248, 1) : ''}${at(0)}</svg>`;
+  const sai = !Number.isInteger(n) || n < NHO ? `We print from ${NHO} pieces up.` : n > LON ? `For more than ${LON} pieces, call 090 000 00 41 for a special price.` : '';
+  $('#loi-sl').textContent = sai; $('#sl').setAttribute('aria-invalid', !!sai); $('#lay').hidden = !!sai;
+  document.querySelectorAll('#bac li').forEach((l, i) => l.classList.toggle('day', !sai && BAC[i] == cong(n)));
+  if (sai) { $('#kq').innerHTML = '<span class="hang lon">No price yet</span>'; tomTat = ''; return; }
+  const k = tinh(n, p, mau, mat, den), [so, ngay] = ngayXong(n, k.lop, mat), sau = BAC.find(b => b[0] > n), k2 = sau && tinh(sau[0], p, mau, mat, den);
+  $('#kq').innerHTML = `<span class="hang lon">Each <b>${vnd(k.tong / n)}</b></span>
+    ${k2 && k2.tong <= k.tong ? `<span class="meo" style="display:block">Order ${sau[0]} and it’s only ${vnd(k2.tong)}, cheaper than ${n}.</span>` : ''}
+    <span class="hang">Total for ${n} <b>${vnd(k.tong)}</b></span><span class="hang">Pick&nbsp;up <b>${ngay}</b></span>
+    <small>Includes ${vnd(PHOI[p].gia)} for the blank and ${vnd(k.in)} for printing per piece, plus ${k.lop * mat} screen${k.lop * mat == 1 ? '' : 's'} at ${vnd(k.khung)}${k.lop * mat == 1 ? '' : ' in total'}.${k.lop > mau ? ' The white base for black fabric is included.' : ''} The pick-up date allows ${so} working days if you approve the sample today.</small>`;
+  tomTat = `${n} × ${PHOI[p].ten.toLowerCase()}, ${$('[name=vai]:checked').nextElementSibling.textContent.toLowerCase()} fabric, ${mau}-colour design, printed on ${mat == 1 ? 'one side' : 'both sides'}. Price on the page: ${vnd(k.tong)}.`;
+}
+$('#may').addEventListener('input', ve); $('#may').addEventListener('submit', e => e.preventDefault());
+document.querySelectorAll('.so button').forEach(b => b.onclick = () => { $('#sl').value = Math.min(LON, Math.max(NHO, (+$('#sl').value || 0) + +b.dataset.d)); ve(); });
+$('#lay').onclick = () => { $('#yc').value = tomTat; };
+ve();
+
+/* Pixelated squid: draw the same shape into a 24 x 24 grid, then blow it up into squares */
+{ const c = document.createElement('canvas'), x = c.getContext('2d'), T = new Path2D($('#than path').getAttribute('d')); c.width = c.height = 24;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 24, 24); x.setTransform(.1, 0, 0, .1, 1.9, .9); x.fillStyle = '#ff9edb'; x.fill(T); x.lineWidth = 9; x.lineJoin = 'round'; x.stroke(T);
+  x.fillStyle = '#fff'; x.fillRect(62, 112, 36, 18); x.fillRect(106, 112, 34, 18); x.fillStyle = '#0b0b0b'; x.fillRect(58, 101, 86, 10); x.fillRect(81, 111, 10, 12); x.fillRect(111, 111, 10, 12); x.fillRect(81, 141, 40, 9);
+  const d = x.getImageData(0, 0, 24, 24).data; let o = ''; for (let i = 0; i < 576; i++) o += `<rect x="${i % 24 * 10}" y="${(i / 24 | 0) * 10}" width="10.3" height="10.3" fill="rgb(${d.slice(i * 4, i * 4 + 3)})"/>`; $('#be').innerHTML = o; }
+
+/* Menu button on phones */
+const nut = $('.nav button'), ds = $('#muc-luc'), mo = v => { nut.setAttribute('aria-expanded', v); ds.classList.toggle('mo', v); };
+nut.onclick = () => mo(nut.getAttribute('aria-expanded') != 'true');
+ds.onclick = e => e.target.closest('a') && mo(false);
+document.addEventListener('keydown', e => { if (e.key == 'Escape' && ds.classList.contains('mo')) { mo(false); nut.focus(); } });
+
+/* Form */
+const KIEM = { ten: v => v.trim().length > 1 ? '' : 'Tell us your name so we know who to call.', sdt: v => /^0\d{9}$/.test(v.replace(/[\s.-]/g, '')) ? '' : 'The phone number needs 10 digits, starting with 0.', yc: v => v.trim().length > 9 ? '' : 'Add a few words: what to print and how many.' };
+const xet = id => { const e = $('#' + id), l = KIEM[id](e.value); $('#l-' + id).textContent = l; e.setAttribute('aria-invalid', !!l); return !l; };
+$('#don').addEventListener('input', e => e.target.getAttribute('aria-invalid') == 'true' && xet(e.target.id));
+$('#don').addEventListener('submit', e => {
+  e.preventDefault(); const hong = Object.keys(KIEM).filter(id => !xet(id));
+  if (hong.length) return $('#' + hong[0]).focus();
+  const x = document.createElement('div'); x.className = 'xong'; x.tabIndex = -1; x.setAttribute('role', 'status');
+  x.innerHTML = '<h3></h3><p>This is a sample page, so your request hasn’t been sent. On the real site, the workshop would call back within the working day.</p>'; x.firstChild.textContent = `That’s everything we need, ${$('#ten').value.trim()}.`;
+  e.target.replaceWith(x); x.focus();
+});
+/* Report the page height to the index.html catalogue */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-neo-brutalism', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

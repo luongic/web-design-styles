@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vở Nháp | Small-group maths tutoring for grades 6 to 9</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fffdf3'/%3E%3Cpath stroke='%23bfd3ea' d='M0 8h32M0 16h32M0 24h32'/%3E%3Cpath fill='none' stroke='%23c0242c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' d='m7 17 6 8L26 6'/%3E%3C/svg%3E">
+<meta name="description" content="Maths groups for grades 6 to 9 (ages 11 to 15), six pupils at most, from 130,000₫ a lesson. Take the 5-question test to see where your child’s gaps are, then try one lesson free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Shantell+Sans:ital,wght,BNCE,INFM,SPAC@0,400..700,0..40,0..100,0&display=swap">
+<style>
+:root{--ink:#4b2a8c;--red:#c0242c;--paper:#fffdf3;--da:#ffe66b;--o:32px;--left:36px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);scroll-padding-top:80px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* School exercise paper: 32px squares, 8px fine lines, red margin. One line of text is exactly one square tall */
+body{font:500 17px/var(--o) 'Shantell Sans',cursive;font-variation-settings:'BNCE' 6,'INFM' 70;color:var(--ink);overflow-x:clip;
+  /* Paper-coloured outline around the letters, so the ruled lines don’t cross them */
+  text-shadow:2px 0 var(--paper),-2px 0 var(--paper),0 2px var(--paper),0 -2px var(--paper),1.5px 1.5px var(--paper),-1.5px 1.5px var(--paper),1.5px -1.5px var(--paper),-1.5px -1.5px var(--paper);
+  background:linear-gradient(90deg,transparent calc(var(--left) - 2px),#e79a9a calc(var(--left) - 2px),#e79a9a var(--left),transparent var(--left)),
+    linear-gradient(#cddcee 1px,transparent 1px) 0 0/var(--o) var(--o),linear-gradient(90deg,#cddcee 1px,transparent 1px) var(--left) 0/var(--o) var(--o),
+    linear-gradient(#eaf1f9 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#eef4fa 1px,transparent 1px) var(--left) 0/8px 8px var(--paper)}
+.page{max-width:1180px;margin:0 auto;padding:0 16px 0 calc(var(--left) + 14px)}
+a{color:inherit}
+h1,h2,h3,.do,.ten-tiem{font-family:Mansalva,cursive;font-weight:400}
+h2{font-size:34px;line-height:48px}
+h3{font-size:24px;line-height:var(--o)}
+ul,ol,dl{list-style:none;padding:0}dd{margin:0}
+.do{color:var(--red);font-size:20px}
+:focus-visible{outline:2.5px dashed var(--red);outline-offset:4px}
+svg{display:block;overflow:visible}
+svg text{font:500 19px 'Shantell Sans',cursive;fill:var(--ink)}
+section{padding-top:96px}
+button,input,select{font:inherit;color:inherit}
+/* Frames and strokes drawn with rough.js behind the text, redrawn when a block changes size */
+[data-khung]{position:relative;isolation:isolate}
+[data-khung]>.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.khong-rough [data-khung]{border:2px solid}
+.nut{display:inline-flex;align-items:center;min-height:56px;text-shadow:none;padding:0 24px;font-weight:700;text-decoration:none;background:none;border:0;cursor:pointer}
+.nut:hover{color:var(--red)}
+.nhan{display:inline-block;position:relative}
+
+.thanh{position:sticky;top:0;z-index:5;background:var(--paper);height:64px}
+.thanh .page{display:flex;justify-content:space-between;align-items:center;height:64px}
+.thanh>.net{position:absolute;left:0;bottom:0;width:100%;height:4px}
+.ten-tiem{font-size:30px;text-decoration:none;line-height:48px}
+.thanh button{background:none;border:0;min-height:48px;padding:0;font-weight:700;cursor:pointer}
+.thanh nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:0 16px 16px calc(var(--left) + 14px)}
+.thanh nav.mo{display:block}
+.thanh nav a{display:block;line-height:48px;text-decoration:none}
+.thanh nav a:hover{color:var(--red)}
+
+/* Hero: a marked test paper */
+.dau{padding-top:32px}
+h1{font-size:43px;line-height:48px;text-wrap:balance}
+.dau .loi-dau{margin:32px 0 24px;max-width:36ch}
+.to{font-variation-settings:'BNCE' 4,'INFM' 0}
+.to,.phieu{--paper:#fff;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff,1.5px 1.5px #fff,-1.5px 1.5px #fff,1.5px -1.5px #fff,-1.5px -1.5px #fff}
+/* Every block on the paper is a multiple of 32px tall, so text sits between two ruled lines */
+.to{background:linear-gradient(#d6e2f1 1px,transparent 1px) 0 0/100% var(--o) #fff;margin:56px -4px 0 -34px;padding:0 14px 32px 18px}
+.to .o-diem{display:grid;grid-template-columns:96px 1fr;margin:0 -14px 0 -18px}
+.o-diem>div{height:126px;padding:0 12px 0 16px;overflow:hidden}
+.o-diem>div+div{border-left:2px solid var(--ink)}
+.o-diem{border-bottom:2px solid var(--ink)}
+.diem{font-size:46px;line-height:80px;text-align:center}
+.de{margin-top:32px}
+.to svg.hinh{width:min(100%,340px);height:224px;margin:32px auto}
+.giai li{position:relative;padding-right:34px}
+.giai .tich{position:absolute;right:0;top:2px;width:28px;height:28px}
+.giai [data-ve=tron]{margin:0 14px}
+.to-hai{display:flex;flex-direction:column}
+.nhac{order:2;margin-top:32px}
+.ba-y{margin-top:48px!important}
+.ba-y li+li{margin-top:0!important}
+
+/* Test */
+.lop-may{border:0;padding:0;margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:center}
+.lop-may legend{float:left;padding:0;line-height:48px;grid-column:1/-1}
+.cau{border:0;padding:0;min-width:0;margin-top:32px;position:relative}
+.cau legend{padding:0;font-weight:700}
+.cau legend small{font-weight:500;font-size:16px}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label.c{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;line-height:24px}
+label.c input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:2.2px solid var(--ink);border-radius:55% 45% 60% 40%/45% 58% 42% 55%;cursor:inherit}
+label.c input:checked{background:radial-gradient(var(--ink) 0 46%,transparent 52%)}
+label.c.dung{color:var(--red);font-weight:700}
+label.c.sai span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.chon .rong{grid-column:1/-1}
+.cau.hinh-kem{padding-right:0}
+.cau svg.nho{width:170px;margin:8px 0}
+.cham{min-height:32px;line-height:32px}
+.cham:empty{display:none}
+.cham svg{display:inline-block;width:26px;height:26px;vertical-align:-6px;margin-right:6px}
+.nop{margin-top:32px}
+.loi{color:var(--red);font-weight:700;display:block}
+.loi:empty{display:none}
+.kq{margin-top:40px;padding:24px 20px;background:var(--paper)}
+.kq[hidden]{display:none}
+.kq .so{font-size:46px;line-height:80px;width:104px;height:80px;text-align:center;flex:none}
+.kq .tren{display:flex;gap:20px;align-items:center}
+.kq li{padding-left:22px;position:relative}
+.kq li::before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50% 40% 60% 45%;background:var(--red)}
+
+/* 90-minute number line */
+.truc{width:100%;margin-top:32px}
+.buoc{display:grid;gap:32px;margin-top:32px}
+.buoc b{display:block;color:var(--red)}
+
+/* Timetable */
+.tkb{display:grid;gap:32px;margin-top:32px}
+.tkb .ngay{padding:12px 16px 20px;background:var(--paper)}
+.tkb h3{padding-bottom:4px}
+.ca{padding-top:12px;position:relative}
+.ca+.ca{margin-top:12px;border-top:2px dotted #a48fd0}
+.ca b{display:block;font-size:19px}
+.ca a{display:inline-block;min-height:44px;line-height:44px;font-weight:700}
+.ca a:hover{color:var(--red)}
+.ca.het b{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2.5px}
+.con{color:var(--red);font-weight:700}
+
+/* Fees written out like sums */
+.tinh{margin-top:32px}
+.tinh li{margin-bottom:32px}
+.tinh b{display:block;font-size:20px}
+.tinh span{white-space:nowrap}
+.tinh .do{font-size:26px}
+.quy{margin-top:0}
+.quy li{padding-left:30px;position:relative}
+.quy li+li{margin-top:32px}
+.quy svg{position:absolute;left:0;top:4px;width:22px;height:22px}
+
+.thay{display:grid;gap:40px;margin-top:32px}
+.thay li{display:grid;grid-template-columns:104px 1fr;gap:16px}
+.thay svg{width:104px}
+.thay .do{line-height:32px}
+
+.phieu{background:#fff;padding:20px 18px 28px;margin:40px -4px 0 -30px}
+.phieu dl{display:grid;gap:0;margin-top:16px}
+.phieu dt{font-weight:700}
+.phieu dd{margin-bottom:16px}
+.muc-do{display:grid;grid-template-columns:1fr 96px;gap:0 12px;align-items:center;margin-top:8px}
+.muc-do svg{width:96px;height:18px}
+
+details{border-bottom:2px dotted #a48fd0}
+summary{cursor:pointer;font-weight:700;padding:8px 32px 8px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;color:var(--red);font-size:26px}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:16px;max-width:60ch}
+
+.o{margin-top:24px}
+.o label{display:block}
+.o input,.o select{width:100%;height:48px;border:0;border-bottom:2.2px solid var(--ink);border-radius:0;background:var(--paper);padding:0 6px;font-weight:700}
+.o [aria-invalid=true]{border-color:var(--red);border-bottom-width:4px}
+#xong{display:block;margin-top:16px;color:var(--red);font-weight:700;min-height:32px}
+footer{margin-top:96px;padding-bottom:64px}
+footer .ten-tiem{display:block}
+footer a[href^=tel]{display:inline-block;min-height:44px;line-height:44px;font-weight:700}
+
+@media (min-width:900px){
+  :root{--left:80px}
+  body{font-size:18px}
+  .page{padding:0 40px 0 calc(var(--left) + 32px)}
+  .thanh button{display:none}
+  .thanh nav,.thanh nav.mo{display:flex;gap:24px;position:static;border:0;padding:0}
+  .dau{display:grid;grid-template-columns:5fr 6fr;gap:0 48px;align-items:start;padding-top:64px}
+  h1{font-size:60px;line-height:64px}
+  .dau .loi-dau{font-size:20px}
+  .to{margin:0;rotate:1.2deg;padding:0 24px 32px 28px}
+  .to .o-diem{grid-template-columns:130px 1fr;margin:0 -24px 0 -28px}
+  .o-diem>div{padding:0 20px}
+  .to-hai{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto 1fr;gap:0 20px}
+  .to svg.hinh{margin:32px 0 0;width:100%;height:192px}
+  .giai{margin-top:32px;grid-column:2;grid-row:1/3;white-space:nowrap}
+  .nhac{margin:0}
+  h2{font-size:44px;line-height:64px}
+  section{padding-top:96px}
+  .nop{align-self:end;margin-bottom:16px}
+  .lop-may{display:flex;gap:0 24px}.lop-may legend{width:auto}
+  .de-thu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .kq{padding:32px 40px}
+  .kq-hai{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .buoc{grid-template-columns:repeat(4,1fr);gap:32px}
+  .tkb{grid-template-columns:repeat(4,1fr);gap:20px}
+  .phi{display:grid;grid-template-columns:7fr 5fr;gap:0 64px}
+  .tinh{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .quy{margin-top:32px}
+  .thay{grid-template-columns:repeat(3,1fr);gap:32px}
+  .thay li{display:block}.thay svg{width:150px;margin-bottom:16px}
+  .bao{display:grid;grid-template-columns:4fr 7fr;gap:0 64px;align-items:start}
+  .phieu{margin:16px 0 0;padding:28px 36px 36px;rotate:-.8deg}
+  .phieu dl{grid-template-columns:1fr 1.2fr;gap:0 32px}
+  .hoi{display:grid;grid-template-columns:4fr 7fr;gap:0 64px}
+  .hoc-thu{display:grid;grid-template-columns:5fr 6fr;gap:0 64px}
+  .hoc-thu form{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;padding-top:72px}
+  .hoc-thu .rong{grid-column:1/-1}
+  footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+}
+
+p,li,dd{text-wrap:pretty}
+h2{text-wrap:balance}
+.cau legend small{white-space:nowrap}
+.ca.het b{text-shadow:none}
+@media (min-width:900px){.giai li{text-wrap:nowrap}}
+/* Mansalva has no ₫ sign */
+.do{font-family:Mansalva,'Shantell Sans',cursive}
+@media (max-width:899px){.dau .loi-dau{margin-top:48px}}
+</style>
+</head>
+<body>
+<header class="thanh"><div class="page">
+  <a class="ten-tiem" href="#dau">Vở Nháp</a>
+  <button type="button" id="nut" aria-expanded="false" aria-controls="muc">Menu</button>
+  <nav id="muc" aria-label="Sections of this page"><a href="#bai-thu">Test</a><a href="#cach-day">How we teach</a><a href="#lich">Timetable</a><a href="#phi">Fees</a><a href="#thay-co">Teachers</a><a href="#hoi">Q&amp;A</a><a href="#thu">Trial lesson</a></nav>
+</div></header>
+
+<main class="page" id="dau">
+  <div class="dau">
+    <div>
+      <h1>We fix it <span style="white-space:nowrap"><span class="nhan" data-ve="gach">right where</span></span> it goes wrong</h1>
+      <p class="loi-dau">Vở Nháp (“rough book”) teaches maths to grades 6 to 9 in groups of six at most, in Giấy Dó ward. Each lesson is 90 minutes, from 130,000₫.</p>
+      <a class="nut" data-khung="vang" href="#bai-thu">Try 5 questions</a>
+      <ul class="quy ba-y"><li>One trial lesson, free of charge</li><li>Marked at the desk, not next lesson</li><li>A weekly note for parents</li></ul>
+    </div>
+    <div class="to" data-khung="giay" role="group" aria-label="A test paper marked in red pen">
+      <div class="o-diem"><div>Mark<p class="do diem"><span class="nhan" data-ve="tron">7.5</span></p></div><div>Comment<p class="do">Right method. You lost the × 2 at the end. Check the area formula.</p></div></div>
+      <p class="de">Triangle ABC has a right angle at A, AB = 6 cm, AC = 8 cm. Find the height AH.</p>
+      <div class="to-hai">
+        <svg class="hinh" viewBox="0 0 340 226" data-hinh="tamgiac" role="img" aria-label="Triangle ABC with a right angle at A and height AH dropped to side BC"></svg>
+        <p class="do nhac">Area S = AH × BC ÷ 2,<br>so AH = 2S ÷ BC</p>
+        <ol class="giai">
+          <li>BC² = 6² + 8² = 100<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="correct"></svg></li>
+          <li>BC = 10<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="correct"></svg></li>
+          <li>S = 6 × 8 ÷ 2 = 24<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="correct"></svg></li>
+          <li>AH = <span class="nhan" data-ve="tron">S ÷ BC</span> = 2.4<svg class="tich" viewBox="0 0 28 28" data-hinh="cheo" aria-label="wrong"></svg></li>
+          <li class="do">AH = 2 × 24 ÷ 10</li>
+          <li class="do">AH = <span class="nhan" data-ve="gach">4.8 cm</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <section id="bai-thu">
+    <h2>Where are the gaps? 5 questions will tell</h2>
+    <p style="max-width:62ch">Let your child do it alone, with scrap paper, in about ten minutes. If something hasn’t come up at school yet, choose “Not covered yet”. No marks are lost for that.</p>
+    <form id="bai" novalidate>
+      <fieldset class="lop-may"><legend>What grade is your child in?&nbsp;&nbsp;</legend><label class="c"><input type="radio" name="khoi" value="6"><span>Grade 6</span></label><label class="c"><input type="radio" name="khoi" value="7"><span>Grade 7</span></label><label class="c"><input type="radio" name="khoi" value="8" checked><span>Grade 8</span></label><label class="c"><input type="radio" name="khoi" value="9"><span>Grade 9</span></label></fieldset>
+      <div class="de-thu" id="de"><p class="nop"><button class="nut" data-khung="vang" id="nop">Hand it in</button><span class="loi" id="thieu" role="alert"></span></p></div>
+      <div class="kq" id="kq" data-khung="do" tabindex="-1" hidden aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="cach-day">
+    <h2>Where the 90 minutes go</h2>
+    <svg class="truc" id="truc" role="img" aria-label="Number line from 0 to 90 minutes, split at minutes 10, 35 and 75"></svg>
+    <ol class="buoc">
+      <li><b>Minutes 0 to 10</b>We go over just one homework question, the one most pupils got wrong.</li>
+      <li><b>Minutes 10 to 35</b>One new idea. Just one, with drawings and a wrong example for the class to catch.</li>
+      <li><b>Minutes 35 to 75</b>Working alone. The teacher goes from desk to desk and circles slips while the pen is still moving.</li>
+      <li><b>Minutes 75 to 90</b>Everyone redoes the question they just got wrong. Books close once it comes out right.</li>
+    </ol>
+  </section>
+
+  <section id="lich">
+    <h2>Timetable</h2>
+    <p>Six places in each class. A red line means the class is full.</p>
+    <div class="tkb" id="tkb"></div>
+  </section>
+
+  <section id="phi">
+    <h2>Monthly fees</h2>
+    <div class="phi">
+      <ul class="tinh">
+        <li><b>Maths 6, Maths 7</b><span>8 lessons × 130,000₫</span><br><span class="do">= 1,040,000₫</span></li>
+        <li><b>Maths 8</b><span>8 lessons × 150,000₫</span><br><span class="do">= 1,200,000₫</span></li>
+        <li><b>Maths 9, Maths 9 exam prep</b><span>8 lessons × 170,000₫</span><br><span class="do">= 1,360,000₫</span></li>
+        <li><b>Back to Basics, Hard Problems</b><span>4 lessons × 180,000₫</span><br><span class="do">= 720,000₫</span></li>
+      </ul>
+      <ul class="quy">
+        <li>Pay at the start of the month. Join midway and you pay only for the lessons left.</li>
+        <li>Let us know before 17:00 if your child can’t come, and that lesson comes off next month’s fee.</li>
+        <li>Two children from the same family? The second gets 10% off.</li>
+        <li>To stop altogether, give us a week’s notice and we refund the lessons not yet taken.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="thay-co">
+    <h2>The three with the red pens</h2>
+    <ul class="thay">
+      <li><svg viewBox="0 0 150 150" data-hinh="hanh" aria-hidden="true"></svg><div><h3>Ms Hạnh</h3>Maths 6, Maths 7 and Back to Basics. Teaches fractions by folding paper.<p class="do">Often in the margin: “Where’s the sign?”</p></div></li>
+      <li><svg viewBox="0 0 150 150" data-hinh="khai" aria-hidden="true"></svg><div><h3>Mr Khải</h3>Maths 8 and Hard Problems. In geometry, always makes you draw the figure a second time.<p class="do">Often in the margin: “Why?”</p></div></li>
+      <li><svg viewBox="0 0 150 150" data-hinh="vy" aria-hidden="true"></svg><div><h3>Ms Vy</h3>Maths 9 and prep for the grade 10 entrance exam. Works through papers type by type, with no tricks.<p class="do">Often in the margin: “Read it again.”</p></div></li>
+    </ul>
+  </section>
+
+  <section id="bao-cao" class="bao">
+    <div><h2>On Sunday evening, parents get a page</h2>
+    <p style="margin-top:32px">One note a week, sent by message. It says what your child is stuck on and what to do at home, with a photo of the marked page. We never compare your child with others.</p></div>
+    <div class="phieu" data-khung="giay">
+      <h3>Sample note: a grade 8 pupil, week 3</h3>
+      <dl>
+        <div><dt>Can do</dt><dd>Expand the square of a sum without looking at the formula.</dd><dt>Still stuck on</dt><dd class="do">Forgets to change the signs after a minus before brackets. 4 wrong out of 7.</dd><dt>At home</dt><dd>Redo the 3 questions circled in red, two minutes each. Nothing more.</dd></div>
+        <div><dt>Four skills this month</dt><dd><div class="muc-do" id="muc-do"></div></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="hoi" class="hoi">
+    <h2>Parents often ask</h2>
+    <div>
+      <details open><summary>My child is scared of maths. Will they keep up in a group?</summary><p>With six in a class, we see straight away when someone is lost. If the test shows gaps from two or more grades back, we suggest Back to Basics first rather than rushing into a regular class.</p></details>
+      <details><summary>Do you teach ahead of school?</summary><p>About a week ahead. Enough for the lesson at school to feel familiar, not enough to make it boring.</p></details>
+      <details><summary>Is there a lot of homework?</summary><p>Three to five questions a lesson, about twenty minutes. If it isn’t finished, bring it along and we go over it in the first few minutes.</p></details>
+      <details><summary>What if the class we want is full?</summary><p>Join the waiting list using the trial form. When a place comes free, we call people in the order they signed up. Once four are waiting, we open another class.</p></details>
+      <details><summary>Do you teach online?</summary><p>No. We need to watch your child write to know which line it went wrong on.</p></details>
+    </div>
+  </section>
+
+  <section id="thu" class="hoc-thu">
+    <div><h2>Try one lesson</h2>
+    <p style="margin-top:32px;max-width:40ch">Your child joins a real class, free of charge. Afterwards the teacher spends ten minutes with you going over the page your child has just written. Please bring their school maths book.</p></div>
+    <form id="don" novalidate>
+      <p class="o"><label for="ten">Parent’s name</label><input id="ten" autocomplete="name" aria-describedby="e-ten"><span class="loi" id="e-ten"></span></p>
+      <p class="o"><label for="dt">Phone number</label><input id="dt" type="tel" autocomplete="tel" aria-describedby="e-dt"><span class="loi" id="e-dt"></span></p>
+      <p class="o rong"><label for="con">Child’s name</label><input id="con" aria-describedby="e-con"><span class="loi" id="e-con"></span></p>
+      <p class="o rong"><label for="lop">Class to try</label><select id="lop"></select></p>
+      <div class="rong" style="margin-top:32px"><button class="nut" data-khung="vang">Book the trial</button><output id="xong"></output></div>
+    </form>
+  </section>
+
+  <footer>
+    <div><span class="ten-tiem">Vở Nháp</span>Maths for grades 6 to 9</div>
+    <p>17 Ngõ Bút Chì, Giấy Dó ward.<br>Upstairs, above the photocopy shop.</p>
+    <p>Phone answered 8:00 to 21:00<br><a href="tel:0900000017">090 000 00 17</a></p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+const $=id=>document.getElementById(id), ink='#4b2a8c', red='#c0242c', vang='#ffe66b', nhat='#c9b8ea', R=window.rough; if(!R) document.documentElement.classList.add('khong-rough');
+const NS='http://www.w3.org/2000/svg', bo=(svg,ds,k=1)=>{ if(!R) return; const r=R.svg(svg); ds.forEach(([d,fill,o],i)=>svg.append(r.path(d,{stroke:ink,strokeWidth:2,roughness:1.1,bowing:1.3,fill:fill||undefined,fillStyle:'hachure',fillWeight:1.8,hachureGap:5,hachureAngle:-38+i*5,seed:k*31+i+2,...o}))); };
+const chu=(svg,ds)=>ds.forEach(([x,y,t,o={}])=>{ const e=document.createElementNS(NS,'text'); e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('text-anchor','middle'); for(const k in o) e.style[k]=o[k]; e.textContent=t; svg.append(e); });
+const tron=(x,y,a,b=a)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${a*2} 0a${a} ${b} 0 1 0 ${-a*2} 0`;
+const doi={stroke:red,strokeWidth:2.6}, dac={fillStyle:'solid'};
+
+/* Hand drawings. Each one is a list of [path, fill, options] plus its labels */
+const mat=[[tron(75,72,34,38),'#fffdf3',dac],[`M62 68q4 -4 8 0`],[`M80 68q4 -4 8 0`],['M75 72L72 82L77 83']];
+const hinh={
+ tamgiac:[[['M20 190L320 190L128 46Z',vang,{hachureGap:8,strokeWidth:2.4}],['M128 46L128 190',null,{stroke:red,strokeWidth:2.4}],['M128 176L142 176L142 190'],['M117 62L128 74L141 56']],[[128,34,'A'],[8,206,'B'],[332,206,'C'],[128,214,'H'],[42,112,'6 cm'],[246,104,'8 cm'],[146,140,'?',{fill:red,fontWeight:700,fontSize:'22px'}]]],
+ tich:[[['M4 16L11 24L26 4',null,doi]],[]],
+ cheo:[[['M5 5L23 24',null,doi],['M24 4L5 24',null,doi]],[]],
+ vuong:[[['M14 84L154 84L14 24Z',vang,{hachureGap:7}],['M14 72L26 72L26 84']],[[4,60,'5'],[84,104,'12'],[98,44,'?',{fill:red,fontWeight:700}]]],
+ hanh:[[['M38 78Q30 24 75 22Q120 24 112 78L118 104L104 100Q112 60 96 48Q70 56 52 50Q38 62 46 100L32 104Z',ink,{hachureGap:3.4}],...mat,['M64 92Q75 102 87 91'],['M22 148Q26 116 60 110L75 124L90 110Q124 116 128 148',nhat],['M60 110L75 124L90 110']],[]],
+ khai:[[['M42 62Q40 26 76 28Q112 28 108 62Q100 48 84 46Q66 54 52 48Z',ink,{hachureGap:3.4}],...mat,[tron(66,69,10)],[tron(88,69,10)],['M76 68L78 68'],['M66 94Q76 98 86 92'],['M22 148Q26 116 60 110Q75 122 90 110Q124 116 128 148',vang],['M75 118L75 148']],[]],
+ vy:[[['M44 70Q36 26 76 24Q116 26 106 70Q104 50 90 42Q72 58 44 70Z',ink,{hachureGap:3.4}],[tron(98,22,15,13),ink,{hachureGap:3.4}],...mat,['M66 92Q75 100 86 92'],['M22 148Q26 116 60 110Q75 122 90 110Q124 116 128 148',red,{hachureGap:7}],['M112 40L128 24',null,doi],['M60 110Q75 124 90 110']],[]]};
+const veHinh=goc=>goc.querySelectorAll('svg[data-hinh]:empty').forEach((s,i)=>{ const [d,t]=hinh[s.dataset.hinh]; bo(s,d,i+1); chu(s,t); });
+
+/* Frames, underlines, circles: drawn to the block’s real size */
+const kieu={vang:{fill:vang,hachureGap:5,fillWeight:3.2,strokeWidth:2.2},giay:{strokeWidth:2},do:{stroke:red,strokeWidth:2.6},o:{strokeWidth:2}};
+const veKhung=e=>{ if(!R) return; const w=e.offsetWidth, h=e.offsetHeight; if(!w||e.dataset.co==w+'x'+h) return; e.dataset.co=w+'x'+h; e.querySelector(':scope>.net')?.remove(); const s=document.createElementNS(NS,'svg'); s.setAttribute('class','net'); s.setAttribute('aria-hidden','true'); const r=R.svg(s), k=e.dataset.khung||e.dataset.ve, n=w%97+3;
+  if(k=='gach') s.append(r.path(`M0 ${h-1}Q${w*.5} ${h-7} ${w} ${h-3}M${w} ${h-3}Q${w*.5} ${h+1} ${w*.06} ${h+4}`,{stroke:red,strokeWidth:2.8,roughness:1.1,seed:n}));
+  else if(k=='tron') for(const i of [0,1]) s.append(r.ellipse(w/2,h/2,w+26+i*5,Math.min(h+4,w*.72+18)-i*3,{stroke:red,strokeWidth:2.2,roughness:1.3,seed:n+i}));
+  else s.append(r.rectangle(1,1,w-2,h-2,{stroke:ink,roughness:1.5,bowing:1.2,fillStyle:'hachure',hachureAngle:-24,seed:n,...kieu[k]}));
+  if(e.dataset.ve) s.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; e.append(s); };
+const ro=new ResizeObserver(x=>x.forEach(q=>veKhung(q.target))), khung=goc=>goc.querySelectorAll('[data-khung],[data-ve]').forEach(e=>ro.observe(e));
+
+/* Test: dung is the index of the right answer; each wrong answer carries a note on the slip */
+const de=[
+ {lop:6,ten:'signs and order of operations',hoi:'−3 − (−5) × 2 = ?',dung:2,chon:[['4','You subtracted first. Multiply and divide come before that.'],['−13','A sign went missing: subtracting −10 means adding 10.'],['7',''],['−16','You dropped the minus on the 5 and subtracted before multiplying.']],giai:'(−5) × 2 = −10, then −3 + 10 = 7.'},
+ {lop:7,ten:'inverse proportion',hoi:'6 people paint a wall in 10 days. How many days would 4 people take at the same pace?',dung:1,chon:[['12 days','2 fewer people doesn’t mean 2 more days.'],['15 days',''],['Nearly 7 days','You used direct proportion. Fewer people must take longer.'],['24 days','You did 6 × 4. Work out the total first: 6 × 10.']],giai:'Total work is 6 × 10 = 60, shared by 4 people: 15 days.'},
+ {lop:8,ten:'algebraic identities',hoi:'What is (x − 3)²?',dung:3,chon:[['x² − 9','That is (x − 3)(x + 3).'],['x² + 9','You left out the middle term.'],['x² − 3x + 9','The middle term needs doubling.'],['x² − 6x + 9','']],giai:'x² − 2 × x × 3 + 3² = x² − 6x + 9.'},
+ {lop:8,ten:'Pythagoras’ theorem',hoi:'A right-angled triangle has shorter sides 5 and 12. How long is the hypotenuse?',ve:1,dung:0,chon:[['13',''],['17','You added the sides. Add their squares instead.'],['60','You multiplied the sides, which gives twice the area.'],['7','The hypotenuse is always the longest side, and 7 is shorter than 12.']],giai:'5² + 12² = 169, and 13² = 169.'},
+ {lop:9,ten:'inequalities',hoi:'Solve −2x < 6.',dung:1,chon:[['x < −3','Divide by a negative and the sign must flip.'],['x > −3',''],['x > 3','You flipped the sign correctly, but 6 ÷ (−2) is −3.'],['x < 3','You missed both the minus and the flip.']],giai:'Divide both sides by −2 and flip the sign: x > −3.'}];
+$('de').insertAdjacentHTML('afterbegin',de.map((c,i)=>`<fieldset class="cau"><legend>Question ${i+1}. ${c.hoi} <small>(grade ${c.lop})</small></legend>${c.ve?'<svg class="nho" viewBox="0 0 170 108" data-hinh="vuong" role="img" aria-label="Right-angled triangle with shorter sides 5 and 12"></svg>':''}<div class="chon">${c.chon.map((q,j)=>`<label class="c"><input type="radio" name="c${i}" value="${j}"><span>${q[0]}</span></label>`).join('')}<label class="c rong"><input type="radio" name="c${i}" value="x"><span>Not covered yet</span></label></div><p class="cham do" id="cham${i}"></p></fieldset>`).join(''));
+
+/* Classes: [code, name, grade, days, time, places left]. Edit the timetable here */
+const lop=[['6','Maths 6',6,'Mon and Thu','17:30',2],['8a','Maths 8',8,'Mon and Thu','19:15',0],['7','Maths 7',7,'Tue and Fri','17:30',3],['9','Maths 9',9,'Tue and Fri','19:15',1],['8b','Maths 8',8,'Wed and Sat','17:30',2],['9t','Maths 9 exam prep',9,'Wed and Sat','19:15',0],['va','Back to Basics',0,'Sunday morning','8:30',1],['kho','Hard Problems',0,'Sunday morning','10:15',4]];
+const goi=l=>`${l[1]}, ${l[3]} ${l[4]}`;
+$('tkb').innerHTML=[...new Set(lop.map(l=>l[3]))].map(n=>`<div class="ngay" data-khung="o"><h3>${n}</h3>${lop.filter(l=>l[3]==n).map(l=>`<div class="ca${l[5]?'':' het'}"><b>${l[1]}</b>${l[4]}, <span class="con">${l[5]?`${l[5]} place${l[5]>1?'s':''} left`:'full'}</span><br><a href="#thu" data-lop="${l[0]}" aria-label="${l[5]?'Try':'Join the waiting list for'} ${goi(l)}">${l[5]?'Try this class':'Join the waiting list'}</a></div>`).join('')}</div>`).join('');
+$('lop').innerHTML=lop.map(l=>`<option value="${l[0]}"${l[0]=='8b'?' selected':''}>${goi(l)}${l[5]?'':' (full, waiting list)'}</option>`).join('');
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-lop]'); if(a){ $('lop').value=a.dataset.lop; $('xong').textContent=''; } });
+
+const f=$('bai'), kq=$('kq');
+f.onsubmit=e=>{ e.preventDefault(); const tl=de.map((_,i)=>f['c'+i].value), thieu=tl.flatMap((v,i)=>v===''?[i+1]:[]);
+  if(thieu.length){ $('thieu').textContent=`Still to answer: question${thieu.length>1?'s':''} ${thieu.join(', ')}.`; f['c'+(thieu[0]-1)][0].focus(); return; } $('thieu').textContent='';
+  const k=+f.khoi.value; let diem=0; const hong=[], xa=[];
+  de.forEach((c,i)=>{ const v=tl[i], dung=v==c.dung, bo_=v=='x'; diem+=dung; if(!dung) (c.lop<=k?hong:xa).push(c);
+    [...f['c'+i]].forEach((r,j)=>{ const l=r.closest('label'); l.classList.toggle('dung',j==c.dung); l.classList.toggle('sai',r.checked&&!dung&&!bo_); });
+    $('cham'+i).innerHTML=`${bo_?'':`<svg viewBox="0 0 28 28" data-hinh="${dung?'tich':'cheo'}" role="img" aria-label="${dung?'Correct':'Wrong'}"></svg>`}${dung?'That’s right.':(bo_?(c.lop>k?'Not taught yet, so leave it.':'This was covered in grade '+c.lop+'.'):c.chon[v][1])+' '+c.giai}`; });
+  const thap=Math.min(...hong.map(c=>c.lop)), con=lop.filter(l=>l[2]==k&&l[5]), l=!hong.length&&diem>=4?lop.find(x=>x[0]=='kho'):hong.length&&k-thap>=2?lop.find(x=>x[0]=='va'):con[0];
+  const vi=l[0]=='va'?`The gap goes back to grade ${thap}, so mend that first. Joining grade ${k} will be less discouraging afterwards.`:l[0]=='kho'?'Your child’s basics are solid. Hard Problems suits better, one lesson a week.':hong.length?`The gap is close to the current grade. In the first two lessons, the teacher will mend it during working time.`:'Your child can do what’s been taught so far. A regular class is the right level.';
+  kq.innerHTML=`<div class="tren"><p class="do so"><span class="nhan" data-ve="tron">${diem}/5</span></p><h3>${hong.length?`${hong.length} gap${hong.length>1?'s':''} to mend`:'No gaps found'}</h3></div><div class="kq-hai"><div>${hong.length?`<ul>${hong.map(c=>`<li>Grade ${c.lop}: ${c.ten}</li>`).join('')}</ul>`:''}${xa.length?`<p>Not there yet: ${xa.map(c=>c.ten).join(', ')}. That belongs to a higher grade, so no need to worry.</p>`:''}</div><div><p><b>We suggest trying: ${goi(l)}</b>, ${l[5]} place${l[5]>1?'s':''} left. ${vi}</p>${k==6?'<p>This test has only one grade 6 question, so a trial lesson will tell you more.</p>':''}<p><a class="nut" style="margin-top:16px" data-khung="vang" href="#thu" data-lop="${l[0]}">Book the trial</a></p></div></div>`;
+  kq.hidden=false; $('nop').firstChild.data='Mark it again'; veHinh(f); khung(kq); delete kq.dataset.co; veKhung(kq); kq.focus({preventScroll:true}); kq.scrollIntoView({block:'nearest'}); };
+
+/* Number line: four jumps in 90 minutes */
+const veTruc=()=>{ const s=$('truc'), W=s.clientWidth||320, x=m=>14+m/90*(W-34); s.setAttribute('viewBox',`0 0 ${W} 132`); s.innerHTML=''; const d=[[`M2 92L${W-4} 92`],[`M${W-16} 85L${W-4} 92L${W-16} 100`]]; for(let m=0;m<=90;m+=5) d.push([`M${x(m)} ${m%10?88:85}L${x(m)} ${m%10?96:99}`,null,{strokeWidth:1.5}]);
+  [[0,10],[10,35],[35,75],[75,90]].forEach(([a,b],i)=>{ const p=x(a), q=x(b), h=Math.min(78,(q-p)*.62+14); d.push([`M${p} 84Q${(p+q)/2} ${84-h*1.5} ${q} 82`,i==2?vang:null,{stroke:red,strokeWidth:2.5,hachureGap:8}],[`M${q-9} ${76}L${q} 83L${q+2} 71`,null,{stroke:red,strokeWidth:2.5}]); });
+  bo(s,d,5); chu(s,[0,10,35,75,90].map(m=>[x(m),124,m,{fontWeight:700}])); };
+
+$('muc-do').innerHTML=[['Square of a sum',5],['Difference of two squares',4],['Minus before brackets',2],['Reading the question',3]].map(([t,n])=>`<span>${t}</span><svg viewBox="0 0 96 18" data-n="${n}" role="img" aria-label="${n} out of 5"></svg>`).join('');
+document.querySelectorAll('[data-n]').forEach((s,i)=>bo(s,[1,2,3,4,5].map(j=>[`M${j*19-17} 2h14v13h-14Z`,j<=s.dataset.n?ink:null,{hachureGap:3,strokeWidth:1.5,roughness:.8}]),i+9));
+document.querySelectorAll('.quy li').forEach((l,i)=>{ l.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 28 28" data-hinh="tich" aria-hidden="true"></svg>'); });
+const vach=()=>{ const h=document.querySelector('.thanh'); h.querySelector(':scope>.net')?.remove(); if(!R) return; const s=document.createElementNS(NS,'svg'); s.setAttribute('class','net'); s.setAttribute('aria-hidden','true'); s.append(R.svg(s).line(0,2,h.offsetWidth,2,{stroke:ink,strokeWidth:2,roughness:1.6,seed:4})); h.append(s); };
+veHinh(document); khung(document); let cu=0; const theo=()=>{ if(innerWidth==cu) return; cu=innerWidth; veTruc(); vach(); }; addEventListener('resize',theo); theo(); document.fonts?.ready.then(()=>document.querySelectorAll('[data-co]').forEach(veKhung));
+
+/* Trial lesson */
+const kiem={ten:v=>v.trim()?'':'Please tell us your name.',dt:v=>/^0\d{9}$/.test(v.replace(/[\s.]/g,''))?'':'It needs 10 digits and starts with 0.',con:v=>v.trim()?'':'Add your child’s name so the teacher knows it.'};
+const xet=k=>{ const e=kiem[k]($(k).value); $('e-'+k).textContent=e; $(k).setAttribute('aria-invalid',!!e); return !e; };
+for(const k in kiem) $(k).oninput=()=>$(k).getAttribute('aria-invalid')=='true'&&xet(k);
+$('don').onsubmit=e=>{ e.preventDefault(); $('xong').textContent=''; const sai=Object.keys(kiem).filter(k=>!xet(k)); if(sai[0]) return $(sai[0]).focus(); const l=lop.find(x=>x[0]==$('lop').value); $('xong').textContent=`${$('con').value.trim()} is ${l[5]?'booked in':'on the waiting list'}: ${goi(l)}. This is a sample site, so nothing has been sent.`; };
+const nut=$('nut'), muc=$('muc'), mo=b=>{ muc.classList.toggle('mo',b); nut.setAttribute('aria-expanded',b); nut.textContent=b?'Close':'Menu'; };
+nut.onclick=()=>mo(!muc.classList.contains('mo')); muc.onclick=e=>e.target.closest('a')&&mo(false); addEventListener('keydown',e=>{ if(e.key=='Escape'&&muc.classList.contains('mo')){ mo(false); nut.focus(); } });
+/* Report the height to the index.html catalogue page */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-hand-drawn', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

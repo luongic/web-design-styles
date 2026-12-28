@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nắng Muộn | Small-boat sunset cruises in Nha Trang</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a92fa6'/%3E%3Ccircle cx='16' cy='13' r='8' fill='%23ffb35c'/%3E%3Cpath fill='%23411289' d='M0 19h32v5a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z'/%3E%3Cpath stroke='%23fff' stroke-width='2' d='M7 24h18'/%3E%3C/svg%3E">
+<meta name="description" content="A 14-seat boat out into Nha Trang Bay to watch the sun go down. Seats from 450,000₫, or hire the whole boat. Departures are timed to each day’s sunset.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Glass only looks good with colour behind it to blur: the sunset sky at the top, then the spheres below.
+   The purple tint --smoke is strong enough to keep white text readable, don't go below .6 */
+:root{--soft:#fbe6f3;--smoke:rgba(52,8,92,.64);--edge:rgba(255,255,255,.42);--tim:#4a1597}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:92px}
+body{font:500 17px/1.55 Manrope,sans-serif;color:#fff;background:#411289 linear-gradient(#f8946c 0,#cc3676 780px,#a92fa6 1900px,#8226ab 3400px,#411289 100%);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.16;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul,ol{list-style:none;padding:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px;position:relative}
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 40%),var(--smoke);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);border:1px solid var(--edge);border-radius:28px;box-shadow:0 18px 44px rgba(60,6,80,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px 13px;border:0;border-radius:99px;background:#fff;color:var(--tim);font-weight:800;text-decoration:none;line-height:1.25}
+.nut:hover{background:#fbe6f3}
+.nut.mo{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.nut.mo:hover{background:rgba(255,255,255,.14)}
+
+/* Navigation bar */
+/* Sits outside the header so it sticks for the whole page; zero height, so it pushes nothing down */
+.giu{position:sticky;top:12px;z-index:9;height:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:32px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.nav ul{display:none}
+.nav li a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-weight:600;font-size:16px;text-decoration:none;border-radius:99px}
+.nav li a:hover{background:rgba(255,255,255,.16)}
+.mn{min-height:44px;padding:8px 20px 9px;border-radius:99px;border:1px solid var(--edge);background:none;font-weight:700}
+.nav.mo{flex-wrap:wrap;background:rgba(52,8,92,.94)}.nav.mo ul{display:grid;order:3;width:100%;padding:6px 0 8px}.nav.mo li a{padding-left:0;font-size:18px;border-top:1px solid rgba(255,255,255,.22);border-radius:0;min-height:50px;margin-right:12px}
+
+/* Sea view: --w is the width of the sky photo, the horizon sits at 43.09% of that width. The glass at the photo's right edge is pushed out of frame */
+.hero{--w:1520px;--x:-670px;--y:-240px;--chan:calc(var(--w)*.4309 + var(--y));position:relative;padding:74px 0 30px}
+.canh{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent);transition:filter .9s}
+.canh img{position:absolute;width:var(--w);max-width:none;height:auto;left:var(--x);top:var(--y)}
+.bien{position:absolute;left:0;right:0;top:var(--chan);bottom:0;background:linear-gradient(#ffb266,#f8805f 70px,#e2497f 260px,#c93a86)}
+.bien svg{position:absolute;inset:0;width:100%;height:340px}
+.thuyen{position:absolute;width:368px;left:50%;margin-left:-178px;top:calc(var(--chan) - 172px)}
+.hero[data-g="0"] .canh{filter:hue-rotate(16deg) brightness(1.05)}
+.hero[data-g="2"] .canh{filter:hue-rotate(-28deg) saturate(1.1) brightness(.68)}
+@keyframes nhun{50%{transform:translateY(5px) rotate(-.7deg)}}
+.thuyen{animation:nhun 6s ease-in-out infinite}
+.say{margin-top:418px;padding:26px 22px 24px}
+h1{font-size:clamp(34px,9.2vw,56px)}
+.say p{margin-top:14px;color:var(--soft)}
+.say p b{color:#fff}
+.say .hang{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.lan{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.26)}
+.lan b{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.lan span{line-height:1.35;color:var(--soft);font-size:16px}
+
+.ball{position:absolute;border-radius:50%;background:radial-gradient(circle at 36% 27%,rgba(255,255,255,.75) 0 3%,transparent 11%),radial-gradient(circle at 38% 30%,var(--a),var(--b) 72%);pointer-events:none}
+section{position:relative;padding-top:64px}
+section>*:not(.ball){position:relative}
+h2{font-size:clamp(30px,8vw,46px);text-shadow:0 2px 22px rgba(74,8,80,.45)}
+.dan{margin-top:10px;max-width:56ch;text-shadow:0 1px 14px rgba(60,6,80,.5)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.25}
+
+/* Choose a trip */
+.may{margin-top:24px;padding:22px 18px 22px}
+.may fieldset{border:0;padding:0;min-width:0}
+.may fieldset+fieldset{margin-top:22px}
+.may legend{font-weight:700;padding:0;margin-bottom:9px}
+.o{position:relative;display:block}
+.o input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.o>span{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:58px;padding:8px 4px 9px;border-radius:16px;border:1px solid var(--edge);font-weight:700;line-height:1.3;background:rgba(255,255,255,.08)}
+.o small{font-weight:600;font-size:14px}
+.o input:checked+span{background:#fff;color:var(--tim);border-color:#fff}
+.o input:hover:not(:checked,:disabled)+span{background:rgba(255,255,255,.2)}
+.o input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.o input:disabled{cursor:not-allowed}
+.o input:disabled+span{border-style:dashed;background:none;color:#e9cfe6}
+.o input:disabled+span b{text-decoration:line-through}
+.ngay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gio{display:grid;gap:8px}
+.gio .o>span{flex-direction:row;justify-content:space-between;align-items:center;padding:10px 16px;text-align:left}
+.tr{text-align:right;line-height:1.3}.tr small{display:block}
+.gio b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.kieu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.khach{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.dem{display:flex;align-items:center;gap:6px}
+.dem button{width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.1);font-size:24px;font-weight:700;line-height:1;padding:0 0 3px}
+.dem button:disabled{border-style:dashed;color:#e9cfe6;cursor:not-allowed}
+.dem output{min-width:44px;text-align:center;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+.ve{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.26)}
+.ghe{display:block;width:100%;height:auto;margin:14px 0 4px}
+.ghe .g{fill:rgba(255,255,255,.1);stroke:#fff;stroke-width:1.6}
+.ghe .kin{fill:none;stroke-dasharray:3 3;opacity:.75}
+.ghe .ban{fill:#fff}
+.chu{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--soft)}
+.chu i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.6px solid #fff;margin-right:7px;vertical-align:-2px}
+.chu .k{border-style:dashed}.chu .b{background:#fff}
+.gia{display:block;margin-top:16px}
+.gia b{display:block;font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.gia em{display:block;font-style:normal;color:var(--soft)}
+.ve .nut{width:100%;margin-top:18px}
+.nut[aria-disabled=true]{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);cursor:not-allowed}
+
+/* Route: the sun dot sinks step by step below the horizon */
+.trinh{margin-top:24px;padding:8px 20px}
+.trinh li{position:relative;padding:16px 0 16px 46px}
+.trinh li+li{border-top:1px solid rgba(255,255,255,.2)}
+.trinh i{position:absolute;left:2px;top:20px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe7a6,#f8946c 60%,#e2497f);box-shadow:0 0 16px rgba(248,148,108,.8)}
+.trinh .toi i{background:none;border:2px solid #fff;box-shadow:none}
+.trinh b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;margin-right:4px}
+.trinh h3{display:inline;font-size:19px}
+.trinh p{font-size:16px;color:var(--soft);margin-top:3px}
+
+/* The boat */
+.tau{margin-top:26px;display:grid;gap:18px}
+.tau figure{margin:0;padding:18px 12px 14px;border-radius:28px;background:linear-gradient(#5c1fb0,#b8349a 58%,#f8805f 78%,#e2497f 78.4%,#8a2799);overflow:hidden;border:1px solid var(--edge)}
+.tau figure svg{display:block;width:100%;height:auto}
+.so{display:grid;grid-template-columns:1fr 1fr;padding:6px 20px}
+.so div{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.so div:nth-last-child(-n+2){border:0}
+.so dt{color:var(--soft);font-size:15px}
+.so dd{margin:0;font-weight:800;font-size:20px;line-height:1.3}
+.co{margin-top:20px;columns:1}
+.co li{padding:9px 0 9px 32px;position:relative;break-inside:avoid;text-shadow:0 1px 12px rgba(50,4,70,.5)}
+.co li::before{content:"";position:absolute;left:3px;top:15px;width:14px;height:8px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+
+/* Private packages: one pane of glass, three rows */
+.goi{margin-top:24px;padding:4px 20px}
+.goi article{padding:22px 0;display:grid;gap:10px}
+.goi article+article{border-top:1px solid rgba(255,255,255,.26)}
+.goi p{color:var(--soft)}
+.goi strong{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.goi .cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+
+/* Wind scale */
+.gioT{margin-top:24px;display:grid;gap:18px}
+.thang{padding:22px 20px}
+.thang ol{display:grid;gap:10px;margin-top:16px}
+.thang li{padding:13px 16px 14px;border-radius:16px;border:1px solid var(--edge)}
+.thang li b{display:block;font-weight:800;font-size:19px}
+.thang li:nth-child(1){background:rgba(255,255,255,.2)}
+.thang li:nth-child(2){background:rgba(255,255,255,.1)}
+.thang li:nth-child(3){border-style:dashed}
+.huy{padding:22px 20px}
+.huy table{width:100%;border-collapse:collapse;margin-top:10px}
+.huy td{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.22);vertical-align:top}
+.huy td:last-child{text-align:right;font-weight:800;padding-left:14px;white-space:nowrap}
+.huy p{margin-top:14px;color:var(--soft);font-size:16px}
+
+.an{display:grid;gap:0;margin-top:20px}
+.an div{padding:18px 0;border-top:1.5px solid rgba(255,255,255,.5)}
+.an p{margin-top:5px;color:#fdeef8}
+
+.ben{margin-top:24px;overflow:hidden}
+.ben svg{display:block;width:100%;height:auto;border-radius:27px 27px 0 0}
+.ben .loi{padding:20px 20px 24px}
+.ben dl{display:grid;gap:12px;margin-top:14px}
+.ben dt{font-weight:700}.ben dd{margin:0;color:var(--soft)}
+
+/* Booking */
+.dat{margin-top:24px;padding:24px 20px 26px}
+.tom{padding:0 0 18px;border-bottom:1px solid rgba(255,255,255,.26);margin-bottom:20px}
+.tom b{display:block;font-size:21px;font-weight:800;line-height:1.35}
+.tom a{display:inline-block;padding:10px 0;font-weight:700}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label{font-weight:700}
+.f input,.f textarea,.f select{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid #c9a8d8;background:#fff;color:#33085c}
+.f textarea{min-height:96px;resize:vertical}
+.f [aria-invalid=true]{border:3px solid #ffd3a8}
+.loiO{font-weight:700;color:#ffe0bd}
+.loiO:empty{display:none}
+.xong:not(:empty){margin-top:16px;padding:16px 18px;border-radius:16px;background:#fff;color:var(--tim);font-weight:700}
+.dat .nut{width:100%}
+
+footer{margin-top:64px;padding:34px 0 40px;background:rgba(40,6,86,.72);border-top:1px solid var(--edge);position:relative}
+footer .wrap{display:grid;gap:20px}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+footer p{color:var(--soft)}
+footer strong{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff}
+
+@media (min-width:900px){
+  .hero{--w:max(1640px,139vw);--x:0px;--y:-190px;padding:18px 0 76px}
+  .thuyen{width:560px;left:auto;margin:0;right:max(24px,calc(50vw - 590px));top:calc(var(--chan) - 236px)}
+  .nav{padding:10px 10px 10px 26px;top:16px}
+  .nav ul{display:flex}.mn{display:none}
+  .nav .cta{padding:0 22px;background:#fff;color:var(--tim);font-weight:800}.nav .cta:hover{background:#fbe6f3}
+  .say{margin-top:78px;width:530px;padding:38px 38px 32px;border-radius:34px}
+  .lan b{font-size:56px}
+  section{padding-top:100px}
+  .may{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);padding:34px;gap:36px;border-radius:34px;margin-top:30px}
+  .ngay{grid-template-columns:repeat(7,1fr)}
+  .gio{grid-template-columns:repeat(3,1fr)}
+  .gio .o>span{flex-direction:column;align-items:flex-start;padding:13px 16px 14px;min-height:104px}
+  .gio b{font-size:27px}.tr{text-align:left}
+  .ve{margin:0;padding:0 0 0 36px;border:0;border-left:1px solid rgba(255,255,255,.26);display:flex;flex-direction:column}
+  .ve .nut{margin-top:auto}
+  .gia{margin-bottom:18px}.gia b{font-size:46px}
+  .trinh{margin-top:30px;padding:26px 30px 30px}
+  .trinh ol{display:grid;grid-template-columns:repeat(6,1fr);gap:0 18px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)) 0 112px/100% 1.5px no-repeat}
+  .trinh li{padding:176px 0 0}.trinh li+li{border:0}
+  .trinh i{left:0;top:0;width:34px;height:34px;transform:translateY(var(--h))}
+  .trinh b{display:block;font-size:25px}
+  .tau{grid-template-columns:1.5fr 1fr;align-items:stretch}
+  .tau figure{padding:26px 26px 0;display:flex;align-items:flex-end}
+  .so{padding:14px 26px;align-content:space-evenly}
+  .co{columns:3;column-gap:34px}
+  .goi{padding:8px 34px;border-radius:34px}
+  .goi article{grid-template-columns:1.1fr 1.7fr auto;gap:30px;align-items:center;padding:28px 0}
+  .goi .cuoi{text-align:right;display:grid;gap:10px;justify-items:end}.goi .nut{justify-self:end}
+  .gioT{grid-template-columns:1.35fr 1fr;gap:22px}
+  .thang,.huy{padding:30px 32px}
+  .thang{display:flex;flex-direction:column}.thang ol{flex:1;grid-template-columns:1fr 1fr 1fr;gap:0}
+  .thang li{border-radius:0;min-height:190px}
+  .thang li:first-child{border-radius:18px 0 0 18px;border-right:0}.thang li:last-child{border-radius:0 18px 18px 0;border-left:0}
+  .an{grid-template-columns:repeat(4,1fr);gap:30px;margin-top:28px}
+  .ben{display:grid;grid-template-columns:1.45fr 1fr}
+  .ben svg{height:100%;border-radius:27px 0 0 27px}
+  .ben .loi{padding:34px 34px 36px}
+  .dat{display:grid;grid-template-columns:1fr 1.5fr;gap:44px;padding:38px;border-radius:34px}
+  .tom{border:0;margin:0;padding:0}.tom b{font-size:27px;margin-top:6px}
+  .dat form{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .dat .rong{grid-column:1/3}
+  footer .wrap{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+p,li,dd{text-wrap:pretty}
+</style>
+</head>
+<body>
+<!-- The boat is used twice: in the header and in the boat section. Waterline at y=250 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="vo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbdcea"/><stop offset="1" stop-color="#d9a3d8"/></linearGradient>
+    <linearGradient id="kinh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc58f"/><stop offset=".45" stop-color="#e2497f"/><stop offset="1" stop-color="#411289"/></linearGradient>
+    <linearGradient id="bat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a24b4"/><stop offset="1" stop-color="#ff9a6c"/></linearGradient>
+    <linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb27d"/><stop offset="1" stop-color="#c14f5d"/></linearGradient>
+    <symbol id="tau" viewBox="0 0 600 300">
+      <!-- flagpole, string lights -->
+      <path d="M58 172V96" stroke="#fff" stroke-width="3"/><path d="M58 98C42 92 34 104 16 97V120C34 126 42 114 58 121Z" fill="#e2497f"/>
+      <path d="M352 84Q470 122 548 134" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <g fill="#ffe7a6"><circle cx="376" cy="96" r="4"/><circle cx="404" cy="107" r="4"/><circle cx="433" cy="117" r="4"/><circle cx="463" cy="125" r="4"/><circle cx="494" cy="132" r="4"/><circle cx="522" cy="136" r="4"/></g>
+      <!-- wheelhouse -->
+      <path d="M232 182L250 116H362C392 118 410 146 430 176Z" fill="url(#vo)"/>
+      <path d="M262 126H302V160H252Z" fill="url(#kinh)"/><path d="M310 126H359C377 128 388 142 400 160H310Z" fill="url(#kinh)"/>
+      <path d="M268 130L258 156M322 130L346 156" stroke="#fff" stroke-width="4" opacity=".55"/>
+      <!-- guests seated aft -->
+      <g fill="#4a1597"><circle cx="108" cy="140" r="11"/><path d="M92 180C92 158 98 152 108 152S125 158 126 180Z"/><circle cx="188" cy="138" r="11"/><path d="M171 180C171 157 178 150 188 150S206 158 206 180Z"/></g>
+      <g fill="#c4124f"><circle cx="148" cy="143" r="10.500"/><path d="M132 180C132 160 138 154 148 154S164 160 165 180Z"/></g>
+      <path d="M98 134C100 126 114 125 119 134L128 137H96Z" fill="#ffd873"/>
+      <!-- canopy and posts -->
+      <path d="M84 180L92 86M218 180V80M344 118L340 86" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>
+      <path d="M66 88Q212 46 368 82Q376 86 368 92Q212 64 70 98Q60 96 66 88Z" fill="url(#bat)"/><path d="M66 88Q212 46 368 82" fill="none" stroke="#fff" stroke-width="2.500" opacity=".8"/>
+      <!-- guest on the bow -->
+      <g fill="#4a1597"><circle cx="462" cy="136" r="10"/><path d="M446 172C446 153 452 147 462 147C470 147 474 152 484 160L504 162V170L470 172Z"/></g>
+      <!-- bow rail -->
+      <path d="M432 146Q500 140 566 122M432 176V146M466 172V143M500 164V138M534 154V131M566 146V122" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <!-- hull -->
+      <path d="M34 180C200 192 400 184 584 142C556 196 520 234 476 256H84C54 252 40 216 34 180Z" fill="url(#vo)"/>
+      <path d="M34 180C200 192 400 184 584 142L578 152C400 196 200 203 36 191Z" fill="url(#go)"/>
+      <path d="M43 218C200 230 410 226 541 196L530 207C400 236 200 241 48 229Z" fill="#9c2cae"/>
+      <g fill="url(#kinh)" stroke="#fff" stroke-width="2.500"><circle cx="300" cy="211" r="8"/><circle cx="334" cy="210" r="8"/><circle cx="368" cy="208" r="8"/></g>
+      <text x="96" y="219" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#4a1597" letter-spacing="-.5">Nắng Muộn</text>
+      <path d="M22 184H70V192H22Z" fill="#fff"/><path d="M30 192V222M46 192V226" stroke="#fff" stroke-width="3"/>
+      <!-- foam and reflection -->
+      <path d="M44 250Q70 240 96 250T150 250T204 250T258 250T312 250T366 250T420 250T474 249Q500 240 532 252Q480 264 300 264T44 250Z" fill="#fff" opacity=".85"/>
+      <g fill="#6a1c9e" opacity=".34"><rect x="96" y="268" width="390" height="6" rx="3"/><rect x="140" y="280" width="290" height="5" rx="2.500"/><rect x="196" y="291" width="190" height="4" rx="2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap giu">
+  <nav class="nav glass" id="nav" aria-label="Main">
+    <a class="logo" href="#dau">Nắng Muộn</a>
+    <button type="button" class="mn" id="mn" aria-expanded="false" aria-controls="muc">Menu</button>
+    <ul id="muc">
+      <li><a href="#hai-trinh">Route</a></li><li><a href="#thuyen">The boat</a></li><li><a href="#thue-rieng">Private hire</a></li><li><a href="#thoi-tiet">Refunds</a></li><li><a href="#ben">Pier</a></li><li><a class="cta" href="#chuyen">Choose a trip</a></li>
+    </ul>
+  </nav>
+</div>
+<div class="hero" id="dau" data-g="1">
+  <div class="canh" aria-hidden="true">
+    <img src="../hinh/nang-muon.webp" alt="" width="1520" height="950">
+    <div class="bien"><svg id="song" preserveAspectRatio="none" viewBox="0 0 1000 340"></svg></div>
+    <svg class="thuyen" viewBox="0 0 600 300"><use href="#tau"/></svg>
+  </div>
+  <div class="wrap" style="position:static">
+    <div class="say glass">
+      <h1>Be out in the bay before the sun touches the water.</h1>
+      <p>Our 14-seat boat leaves Gió pier in Nha Trang every afternoon for a two-hour trip. <b>From 450,000₫ a seat</b>, or hire the whole boat for your group.</p>
+      <div class="hang"><a class="nut" href="#chuyen">See available trips</a><a class="nut mo" href="#thue-rieng">Hire the whole boat</a></div>
+      <div class="lan"><b id="lan">17:28</b><span>sunset today<br><span id="con">in Nha Trang</span></span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="chuyen">
+    <i class="ball" style="--a:#ffb35c;--b:#e2491f;width:240px;height:240px;right:-90px;top:230px"></i>
+    <i class="ball" style="--a:#8a5cff;--b:#3b0fb5;width:220px;height:220px;left:-90px;bottom:-40px"></i>
+    <h2>Pick a day, pick a sky</h2>
+    <p class="dan">The sun sets at a different time each day, so our departures move with it. Here are the next seven days.</p>
+    <div class="may glass" id="may">
+      <div>
+        <fieldset><legend>Date</legend><div class="ngay" id="ngay"></div></fieldset>
+        <fieldset><legend>Departure</legend><div class="gio" id="gio"></div></fieldset>
+        <fieldset><legend>How you’d like to go</legend><div class="kieu">
+          <label class="o"><input type="radio" name="kieu" value="ghe" checked><span>By the seat<small>shared boat</small></span></label>
+          <label class="o"><input type="radio" name="kieu" value="nguyen" id="nguyen"><span>Whole boat<small id="nguyenChu">up to 14 people</small></span></label>
+        </div>
+        <div class="khach"><span id="nhanKhach"><b>Guests</b></span><div class="dem" role="group" aria-labelledby="nhanKhach"><button type="button" id="bot" aria-label="Remove one guest">−</button><output id="so">2</output><button type="button" id="them" aria-label="Add one guest">+</button></div></div></fieldset>
+      </div>
+      <div class="ve">
+        <h3 id="veTen"></h3>
+        <svg class="ghe" id="ghe" viewBox="0 0 440 158" role="img" aria-label="Seating plan"></svg>
+        <div class="chu"><span><i class="b"></i>yours</span><span><i></i>free</span><span><i class="k"></i>taken</span></div>
+        <output class="gia" id="gia" aria-live="polite"></output>
+        <a class="nut" href="#dat" id="tiep">Book this trip</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="hai-trinh">
+    <h2>Two hours on the bay</h2>
+    <p class="dan" id="trinhLoi"></p>
+    <div class="trinh glass"><ol id="trinh"></ol></div>
+  </section>
+
+  <section id="thuyen">
+    <i class="ball" style="--a:#57e0de;--b:#0f7fa8;width:210px;height:210px;right:-70px;top:32%"></i>
+    <h2>The boat and what’s on board</h2>
+    <div class="tau">
+      <figure><svg viewBox="0 0 600 300" role="img" aria-label="The Nắng Muộn seen from starboard: canopy aft, wheelhouse in the middle, railed bow"><use href="#tau"/></svg></figure>
+      <dl class="so glass"><div><dt>Length</dt><dd>11.5 m</dd></div><div><dt>Carries</dt><dd>14 guests</dd></div><div><dt>Skipper and crew</dt><dd>2 people</dd></div><div><dt>Cruising speed</dt><dd>6 knots</dd></div><div><dt>Covered seats</dt><dd>10 seats</dd></div><div><dt>Bow seats</dt><dd>4 seats</dd></div></dl>
+    </div>
+    <ul class="co"><li>Toilet with a locking door and water for washing hands</li><li>Cut fruit, bottled water and iced tea included in the fare</li><li>Light shawls, as the wind turns chilly after sunset</li><li>A small speaker you can connect to when you hire the whole boat</li><li>An ice box for your own drinks, no charge</li><li>Phone charging points at the centre table</li></ul>
+  </section>
+
+  <section id="thue-rieng">
+    <i class="ball" style="--a:#ff7aa8;--b:#c4124f;width:260px;height:260px;left:-120px;top:30%"></i>
+    <i class="ball" style="--a:#ffd873;--b:#f0832b;width:150px;height:150px;right:-30px;bottom:-40px"></i>
+    <h2>Private hire for an occasion</h2>
+    <p class="dan">These prices are added to the whole-boat rate for your date.</p>
+    <div class="goi glass" id="goi">
+      <article><h3>Proposal</h3><p>Flowers and electric candles on the bow. The skipper cuts the engine just as the sun touches the water. Only the two of you and two crew.</p><div class="cuoi"><strong>+ 1,400,000₫</strong><button type="button" class="nut mo" data-goi="Proposal">Choose this</button></div></article>
+      <article><h3>Birthday</h3><p>Bunting, a 20 cm cake from the bakery by the pier, and the centre table moved so ten people can gather round. Bring your own cake and we take off 350,000₫.</p><div class="cuoi"><strong>+ 950,000₫</strong><button type="button" class="nut mo" data-goi="Birthday">Choose this</button></div></article>
+      <article><h3>Night squid fishing</h3><p>An extra hour at anchor off Hòn Chài island, with lights to draw the squid and eight rods. Whatever you catch is steamed on board.</p><div class="cuoi"><strong>+ 1,800,000₫</strong><button type="button" class="nut mo" data-goi="Night squid fishing">Choose this</button></div></article>
+    </div>
+  </section>
+
+  <section id="thoi-tiet">
+    <i class="ball" style="--a:#57e0de;--b:#0f7fa8;width:230px;height:230px;left:-80px;bottom:-70px"></i>
+    <i class="ball" style="--a:#ff7aa8;--b:#c4124f;width:280px;height:280px;left:46%;top:46%"></i>
+    <h2>If the weather turns, or you change your mind</h2>
+    <div class="gioT">
+      <div class="thang glass"><h3>The wind decides</h3><ol>
+        <li><b>Force 1 to 3</b>We sail as normal, on the full route.</li>
+        <li><b>Force 4</b>We stay in the sheltered part of the bay. If you’d rather avoid waves, you can change your date.</li>
+        <li><b>Force 5 and over, or storms</b>We don’t sail. Choose another date or get all your money back.</li></ol></div>
+      <div class="huy glass"><h3>If you cancel</h3><table><tbody>
+        <tr><td>Over 48 hours before</td><td>100% refund</td></tr><tr><td>48 to 12 hours before</td><td>50% refund</td></tr><tr><td>Under 12 hours</td><td>No refund</td></tr><tr><td>Date change, over 12 hours before</td><td>Free</td></tr></tbody></table>
+        <p>We check the forecast at 14:00 and message you if your trip has to change.</p></div>
+    </div>
+  </section>
+
+  <section id="an-toan">
+    <h2>Safety on board</h2>
+    <div class="an">
+      <div><h3>A life jacket each</h3><p>Children’s sizes from 10 kg. Wear it when boarding, leaving and out on the bow.</p></div>
+      <div><h3>A briefing first</h3><p>Five minutes at the pier: where the life jackets are, where to walk, how to call the skipper.</p></div>
+      <div><h3>Never more than 14</h3><p>Babies count as one person. Larger groups split into two trips.</p></div>
+      <div><h3>Ask us first</h3><p>If you’re pregnant, have serious back pain or get seasick, call us and we’ll find a calm day.</p></div>
+    </div>
+  </section>
+
+  <section id="ben">
+    <i class="ball" style="--a:#ffb35c;--b:#e2491f;width:200px;height:200px;right:-60px;bottom:-50px"></i>
+    <h2>Gió pier, jetty 3</h2>
+    <div class="ben glass">
+      <svg viewBox="0 0 620 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the pier: enter the gate from Bến Gió Street, parking on the left, jetty 3 is the last one">
+        <defs><linearGradient id="nuoc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a92fa6"/><stop offset="1" stop-color="#411289"/></linearGradient></defs>
+        <rect width="620" height="420" fill="url(#nuoc)"/>
+        <g fill="none" stroke="#fff" opacity=".2" stroke-width="2"><path d="M330 60q14-8 28 0t28 0 28 0M380 390q14-8 28 0t28 0M520 90q14-8 28 0t28 0"/></g>
+        <path d="M0 0H230C262 70 214 130 236 200S270 330 226 420H0Z" fill="#f8b08c"/>
+        <path d="M0 0H230C262 70 214 130 236 200S270 330 226 420" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>
+        <path d="M118 -10C140 90 96 160 112 250S136 360 118 430" fill="none" stroke="#fff" stroke-width="30"/>
+        <path d="M112 250L236 232" stroke="#fff" stroke-width="18"/>
+        <rect x="18" y="266" width="70" height="62" rx="10" fill="#7a24b4"/><text x="53" y="308" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">P</text>
+        <g fill="#ffe3cf" stroke="#c14f5d" stroke-width="2"><path d="M226 108H352V122H226ZM228 170H352V184H228ZM238 224H420V242H238Z"/></g>
+        <g font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#fff"><text x="364" y="122">jetty 1</text><text x="364" y="184">jetty 2</text></g>
+        <circle cx="236" cy="232" r="13" fill="#4a1597" stroke="#fff" stroke-width="4"/><path d="M126 248L212 235" stroke="#4a1597" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>
+        <g transform="translate(366 262)"><path d="M0 22C0 6 60 0 104 4C132 8 146 16 154 22C146 28 132 36 104 40C60 44 0 38 0 22Z" fill="#fff"/><path d="M14 22C14 14 50 12 70 12V32C50 32 14 30 14 22Z" fill="#e2497f"/></g>
+        <text x="340" y="336" font-family="Manrope,sans-serif" font-weight="800" font-size="22" fill="#fff">jetty 3, board here</text>
+        <text transform="translate(106 52) rotate(86)" font-family="Manrope,sans-serif" font-weight="800" font-size="19" fill="#4a1597">Bến Gió Street</text>
+      </svg>
+      <div class="loi"><h3>Be here 15 minutes before departure</h3><dl>
+        <div><dt>Address</dt><dd>21 Bến Gió Street, Nha Trang</dd></div>
+        <div><dt>Parking</dt><dd>Inside the gate, motorbikes 5,000₫, cars 30,000₫</dd></div>
+        <div><dt>Running late</dt><dd>The boat waits 10 minutes at most, because the sun won’t. Stuck in traffic? Call 090 000 00 21.</dd></div></dl></div>
+    </div>
+  </section>
+
+  <section id="dat">
+    <i class="ball" style="--a:#ff7aa8;--b:#c4124f;width:230px;height:230px;left:-90px;top:220px"></i>
+    <i class="ball" style="--a:#ffd873;--b:#f0832b;width:170px;height:170px;right:-40px;bottom:-60px"></i>
+    <h2>Book your trip</h2>
+    <div class="dat glass">
+      <div class="tom"><span>Your trip</span><b id="tom"></b><a href="#chuyen">Change trip</a></div>
+      <form id="form" novalidate>
+        <div class="f"><label for="ten">Your name</label><input id="ten" autocomplete="name" aria-describedby="l-ten"><span class="loiO" id="l-ten"></span></div>
+        <div class="f"><label for="dt">Phone number</label><input id="dt" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="l-dt"><span class="loiO" id="l-dt"></span></div>
+        <div class="f rong"><label for="dip">Add a package</label><select id="dip"><option value="">No package</option><option>Proposal</option><option>Birthday</option><option>Night squid fishing</option></select><span class="loiO" id="l-dip"></span></div>
+        <div class="f rong"><label for="nhan">Anything we should know (optional)</label><textarea id="nhan" placeholder="For example: a 14 kg toddler, one person who gets seasick"></textarea></div>
+        <button class="nut rong">Send booking request</button>
+        <div class="xong rong" id="xong" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Nắng Muộn</strong><p>Small-boat sunset cruises on Nha Trang Bay.</p></div>
+  <div><p>21 Bến Gió Street, Nha Trang<br>Phone answered 8:00 to 21:00 every day</p><a href="tel:0900000021">090 000 00 21</a></div>
+  <div style="display:grid"><a href="#chuyen">Choose a trip</a><a href="#thoi-tiet">Refunds and weather</a><a href="#an-toan">Safety</a></div>
+</div></footer>
+
+<script>
+const $=i=>document.getElementById(i), vn=n=>n.toLocaleString('en-GB')+'₫', pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const gio=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+/* Sunset in Nha Trang (12.24 N, 109.19 E) from the day of the year, in minutes after midnight */
+const matTroiLan=n=>{ const rad=Math.PI/180, d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(n.getFullYear(),0,0))/864e5), B=2*Math.PI*(d-81)/364;
+  const eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B), dec=23.44*Math.sin(2*Math.PI*(284+d)/365);
+  const H=Math.acos((Math.cos(90.833*rad)-Math.sin(12.24*rad)*Math.sin(dec*rad))/(Math.cos(12.24*rad)*Math.cos(dec*rad)))/rad;
+  return Math.round(720-4*(109.19-105)-eot+4*H); };
+/* Vietnam time, whatever time zone the visitor is in */
+const vnNow=new Date(Date.now()+(7*60+new Date().getTimezoneOffset())*6e4), phutNay=vnNow.getHours()*60+vnNow.getMinutes();
+const lanNay=matTroiLan(vnNow), con=lanNay-phutNay;
+$('lan').textContent=gio(lanNay);
+$('con').textContent=con>0?`in ${con>59?pl(Math.floor(con/60),'hour')+' ':''}${pl(con%60,'minute')}`:'already set, back tomorrow';
+
+/* TRIPS: edit prices and taken seats here. lech = minutes before sunset that the boat leaves */
+const TONG=14, CUOI_TUAN={ghe:60000,nguyen:800000};
+const chuyen=[
+  {ten:'Golden sun',lech:115,ghe:450000,nguyen:5200000,dung:[[0,'Leave Gió pier','Life jackets on, a quick briefing, lines off.'],[20,'Past the Én rocks','The sun is still high and the water clear, so the reef is easy to see.'],[45,'Anchor and swim','Thirty minutes in a shallow bay, with a ladder on the boat.'],[78,'Fruit on deck','Dry off and sit back as the light starts to slant.'],[100,'Turn for home','Sailing into the sun, everyone sits on the port side.']]},
+  {ten:'Red sun',lech:75,ghe:590000,nguyen:6900000,dung:[[0,'Leave Gió pier','Life jackets on, a quick briefing, lines off.'],[20,'Past the Én rocks','Slow and close in, with sunlight slanting through the gaps.'],[45,'Engine off in the bay','Fruit and iced tea. Pick a good seat.'],[95,'The sky turns purple','String lights on, shawls handed out.'],[120,'Back at the pier','The town lights are on.']]},
+  {ten:'Purple sky',lech:25,ghe:490000,nguyen:5800000,dung:[[0,'Leave Gió pier','Life jackets on, a quick briefing, lines off.'],[45,'Purple sky off Hòn Chài','The fifteen best minutes of colour.'],[70,'Engine off, lights off','Watch the squid boats light up in the distance.'],[95,'Along the shore','The whole seafront glows to starboard.'],[120,'Back at the pier','Still early enough for dinner.']]}];
+/* seats already taken, by weekday (0 is Sunday) and by trip */
+const daCo=[[9,14,6],[0,4,0],[2,7,0],[0,9,3],[4,8,0],[6,12,5],[11,14,8]];
+const THU=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], THUD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], THANG=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+const ngay=Array.from({length:7},(_,i)=>new Date(vnNow.getFullYear(),vnNow.getMonth(),vnNow.getDate()+i));
+const GOI={'Proposal':1400000,'Birthday':950000,'Night squid fishing':1800000};
+const S={n:0,g:1,kieu:'ghe',k:2};
+const di=(n,g)=>matTroiLan(ngay[n])-chuyen[g].lech, daDi=(n,g)=>n===0&&phutNay>=di(n,g)-20, trong=(n,g)=>daDi(n,g)?0:TONG-daCo[ngay[n].getDay()][g];
+if(![0,1,2].some(g=>trong(0,g)>0)) S.n=1;
+const ve=()=>{
+  const d=ngay[S.n], ct=[0,5,6].includes(d.getDay()), lan=matTroiLan(d);
+  if(!trong(S.n,S.g)) S.g=[1,2,0].find(g=>trong(S.n,g)>0)??1;
+  const c=chuyen[S.g], t=trong(S.n,S.g), rieng=t===TONG;
+  if(S.kieu==='nguyen'&&!rieng) S.kieu='ghe';
+  const max=S.kieu==='nguyen'?TONG:t; S.k=Math.max(1,Math.min(S.k,max));
+  $('ngay').innerHTML=ngay.map((x,i)=>{ const h=[0,1,2].every(g=>!trong(i,g)); return `<label class="o"><input type="radio" name="n" value="${i}"${i===S.n?' checked':''}${h?' disabled':''}><span><b>${i?THU[x.getDay()]:'Today'}</b><small>${h?'full':x.getDate()+' '+THANG[x.getMonth()].slice(0,3)}</small></span></label>`; }).join('');
+  $('gio').innerHTML=chuyen.map((x,g)=>{ const r=trong(S.n,g); return `<label class="o"><input type="radio" name="g" value="${g}"${g===S.g&&r?' checked':''}${r?'':' disabled'}><span><b>${gio(di(S.n,g))}</b><span class="tr">${x.ten}<small>${r?`${pl(r,'seat')} left`:daDi(S.n,g)?'departed':'fully booked'}</small></span></span></label>`; }).join('');
+  document.querySelector(`[name=kieu][value=${S.kieu}]`).checked=true;
+  $('nguyen').disabled=!rieng; $('nguyenChu').textContent=rieng?'up to 14 people':'some seats taken';
+  $('so').textContent=S.k; $('bot').disabled=S.k<=1; $('them').disabled=S.k>=max;
+  $('dau').dataset.g=S.g;
+  /* price */
+  const gGhe=c.ghe+(ct?CUOI_TUAN.ghe:0), gNg=c.nguyen+(ct?CUOI_TUAN.nguyen:0), tien=S.kieu==='ghe'?gGhe*S.k:gNg;
+  $('veTen').textContent=`${S.n?THUD[d.getDay()]:'Today,'} ${d.getDate()} ${THANG[d.getMonth()]}, leaving ${gio(di(S.n,S.g))}`;
+  let g=S.kieu==='ghe'?`${pl(S.k,'seat')} at ${vn(gGhe)} each.`:`The whole boat for ${S.k===1?'1 person':S.k+' people'}, about ${vn(Math.round(gNg/S.k/1000)*1000)} per person.`;
+  g+=` Sunset is at ${gio(lan)}.`;
+  if(S.kieu==='ghe'&&rieng&&gGhe*S.k>=gNg) g+=` For ${S.k} people, hiring the whole boat at ${vn(gNg)} is better value.`;
+  else if(S.kieu==='ghe'&&S.k===t) g+=S.k===1?' That’s the last seat.':' That’s all the seats left.';
+  $('gia').innerHTML=`<b>${vn(tien)}</b><em>${g}</em>`;
+  $('tom').textContent=`${$('veTen').textContent}, ${S.kieu==='ghe'?pl(S.k,'seat'):'whole boat, '+(S.k===1?'1 person':S.k+' people')}. ${vn(tien+(GOI[$('dip').value]||0))}`;
+  /* seating plan: taken seats dashed, your seats solid white */
+  const cho=[[52,46],[52,79],[52,112],[96,38],[136,38],[176,38],[96,120],[136,120],[176,120],[216,120],[318,52],[318,106],[356,64],[356,94]], thu=[3,7,4,0,8,10,5,1,9,12,6,2,11,13], nk=TONG-t;
+  $('ghe').innerHTML=`<path d="M22 32Q22 14 44 14H270Q370 18 428 79Q370 140 270 144H44Q22 144 22 126Z" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="2"/><rect x="238" y="42" width="52" height="74" rx="12" fill="rgba(255,255,255,.16)" stroke="#fff"/><text x="264" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">helm</text><rect x="92" y="66" width="104" height="26" rx="9" fill="rgba(255,255,255,.22)"/><text x="144" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">table</text>`+thu.map((s,i)=>`<circle class="g ${i<nk?'kin':(S.kieu==='nguyen'||i<nk+S.k)?'ban':''}" cx="${cho[s][0]}" cy="${cho[s][1]}" r="13.500"/>`).join('');
+  $('ghe').setAttribute('aria-label',`Plan of 14 seats: ${nk} taken, ${t} free, ${S.kieu==='nguyen'?14:S.k} yours`);
+  /* route, with sunset inserted at the right point */
+  const moc=[...c.dung,[c.lech,'The sun meets the water',S.g===2?'We’ve just left the pier, looking due west.':'The skipper turns the bow so everyone can see.',1]].sort((a,b)=>a[0]-b[0]);
+  $('trinhLoi').textContent=`Times for the ${c.ten.toLowerCase()} trip you’ve chosen: leaving at ${gio(di(S.n,S.g))}, back at ${gio(di(S.n,S.g)+120)}. Change the trip above and these times change too.`;
+  $('trinh').innerHTML=moc.map(m=>{ const p=m[0]-c.lech; return `<li class="${p>0?'toi':''}" style="--h:${Math.round(95+p*(p<0?.8:.45))}px"><i></i><b>${gio(di(S.n,S.g)+m[0])}</b> <h3>${m[1]}</h3><p>${m[2]}</p></li>`; }).join('');
+};
+$('may').onchange=e=>{ const i=e.target; if(i.name==='n') S.n=+i.value; else if(i.name==='g') S.g=+i.value; else if(i.name==='kieu') S.kieu=i.value; const k=i.name, v=i.value; if(S.kieu==='ghe') $('dip').value=''; $('l-dip').textContent=''; ve(); document.querySelector(`[name=${k}][value="${v}"]`)?.focus(); };
+$('bot').onclick=()=>{ S.k--; ve(); }; $('them').onclick=()=>{ S.k++; ve(); };
+ve();
+$('dip').onchange=ve;
+$('goi').onclick=e=>{ const b=e.target.closest('[data-goi]'); if(!b) return; $('dip').value=b.dataset.goi;
+  /* packages need the whole boat: find the nearest fully empty trip. Squid fishing must be the evening trip */
+  const ds=b.dataset.goi==='Night squid fishing'?[2]:[S.g,1,2,0], thu=[S.n,0,1,2,3,4,5,6];
+  tim: for(const n of thu) for(const g of ds) if(trong(n,g)===TONG){ S.n=n; S.g=g; break tim; }
+  S.kieu='nguyen'; if(b.dataset.goi==='Proposal') S.k=2; ve(); $('l-dip').textContent=''; $('dat').scrollIntoView(); $('dip').focus({preventScroll:true}); };
+
+$('mn').onclick=()=>{ const m=$('nav').classList.toggle('mo'); $('mn').setAttribute('aria-expanded',m); $('mn').textContent=m?'Close':'Menu'; };
+const dong=()=>{ if($('nav').classList.contains('mo')) $('mn').click(); };
+$('muc').onclick=e=>e.target.closest('a')&&dong();
+$('nav').onkeydown=e=>{ if(e.key==='Escape'){ dong(); $('mn').focus(); } };
+
+const bao=(id,l)=>{ $('l-'+id).textContent=l; $(id).setAttribute('aria-invalid',!!l); return !l; };
+$('form').onsubmit=e=>{ e.preventDefault(); $('xong').textContent='';
+  const a=bao('ten',$('ten').value.trim().length>1?'':'Tell us your name so we can call you at the pier.');
+  const b=bao('dt',/^0\d{9}$/.test($('dt').value.replace(/[\s.]/g,''))?'':'The phone number has 10 digits, starting with 0.');
+  const c=bao('dip',$('dip').value&&S.kieu!=='nguyen'?'This package only comes with the whole boat. Change that where you choose your trip.':$('dip').value==='Night squid fishing'&&S.g!==2?'Squid fishing only runs on the purple sky trip. Change the time where you choose your trip.':'');
+  if(!(a&&b&&c)){ document.querySelector('#form [aria-invalid=true]').focus(); return; }
+  $('xong').textContent=`Request noted for ${$('ten').value.trim()}: ${$('tom').textContent}${$('dip').value?', including the '+$('dip').value.toLowerCase()+' package':''}. This is a sample page, so nothing has been sent.`; };
+
+/* Sun glitter on the water: densest and brightest right below the sun */
+$('song').innerHTML=Array.from({length:90},(_,i)=>{ const r=k=>{ const v=Math.sin(i*k)*43758.5; return v-Math.floor(v); }, y=6+r(12.9)**1.5*250, gan=i%2, x=gan?500+(r(78.2)-.5)*(120+y):r(37.7)*1000, w=(gan?26:16)+y*.16; return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${(1+y*.008).toFixed(1)}" fill="${gan?'#fff0c8':'#fff'}" opacity="${(gan?.62:.26)*(1-y/330)}"/>`; }).join('');
+/* Report the page height to the index.html catalogue */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-glassmorphism', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

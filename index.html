@@ -407,7 +407,9 @@ const dich=()=>{ T=window.NGON_NGU?.[ngu]||null; U=T?.ui||UVI; const u=T?.ui||{}
   mau.forEach(m=>{ const t=T?.mau[m.id], o=q(`.tuong a[href="#${m.id}"] small`), hieu=o.firstChild.textContent; dat(q('span',o),t&&hoa(t.n)); dat(q('.quan',m),t&&`${hieu}, ${t.n}. ${u.congCu}: ${t.cu}`); dat(q('.mo',m),t?.mo);
     qa('dt',m).forEach((e,i)=>dat(e,u.dt5?.[i])); qa('li',m).forEach((e,i)=>dat(e,t?.li[i])); const dd=qa('dd',m); dat(dd[2],t?.hop); dat(dd[3],t?.luu); dat(dd[4],t?.co);
     qa('.bang button',m).forEach((b,i)=>{ const c=b.dataset.m.slice(0,7); dat(b,t&&`${c} ${t.m[i]}`,'data-m'); dat(b,t&&`${u.chepMa} ${c}, ${t.m[i]}`,'aria-label'); });
-    dat(q('[data-prompt]',m),u.xemPrompt); dat(q('.viec a',m),u.moRieng); dat(q('iframe',m),T&&`${u.mau} ${m.dataset.ten}: ${hieu}`,'title'); });
+    dat(q('[data-prompt]',m),u.xemPrompt); dat(q('.viec a',m),u.moRieng);
+    /* Mẫu có bản riêng cho từng ngôn ngữ. Thay hẳn khung mới để nút Quay lại của trình duyệt không bị thêm bước */
+    const tep=`web/${t?ngu+'/':''}${m.id}.html`, f=q('iframe',m); q('.viec a',m).setAttribute('href',tep); if(f.getAttribute('src')!==tep){ const k=f.cloneNode(); k.removeAttribute('style'); delete k.dataset.h; k.src=tep; k.title=`${T?u.mau:'Mẫu'} ${m.dataset.ten}: ${hieu}`; clearTimeout(f.hen); delete cao['web-'+m.id]; f.replaceWith(k); } });
   $('chep').textContent=U.chep; tenMau(); if($('hop').open) hienPrompt(); document.documentElement.classList.remove('cho'); };
 const taiNgu=()=>new Promise(xong=>{ if(ngu==='vi'||window.NGON_NGU?.[ngu]) return xong(); const j=document.createElement('script'); j.src=`ngon-ngu/${ngu}.js`; j.onload=j.onerror=xong; document.head.append(j); });
 document.querySelectorAll('[data-ngu]').forEach(b=>b.onclick=async()=>{ const l=ngu=b.dataset.ngu; await taiNgu(); if(l!==ngu) return; const giu=mau[dang], y=giu?.getBoundingClientRect().top; dich(); xepHet(); if(giu) scrollBy({top:giu.getBoundingClientRect().top-y,behavior:'instant'});

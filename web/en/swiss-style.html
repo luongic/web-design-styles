@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trục | Architects for narrow townhouses</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%23fff'/%3E%3Cpath fill='%230c0c0c' d='M4 4h11v24H4z'/%3E%3Ccircle cx='23' cy='10' r='6' fill='%23e2231a'/%3E%3C/svg%3E">
+<meta name="description" content="An architecture office that only does townhouses 3 to 5 metres wide. Enter your plot size to see a floor plan, the design fee and a likely building cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#0c0c0c;--red:#e2231a;--soft:#5c5c5c;--line:#d9d9d9;--rule:1px solid var(--ink);--gap:20px;--pad:20px}
+*{box-sizing:border-box;margin:0}
+html{background:#fff;scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font:400 16px/24px 'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;font-feature-settings:"tnum","ss01"}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red)}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+ul,ol{list-style:none;padding:0}
+svg{display:block;width:100%;height:auto}
+/* 4-column grid on phones, 12 columns on desktop */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gap)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--ink);color:#fff;border:0;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--red);color:#fff}
+
+.bar{position:sticky;top:0;z-index:5;background:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+.bar .brand{font-weight:700;font-size:27px;line-height:44px;letter-spacing:-.03em}
+.bar button{background:none;border:0;font-weight:700;min-height:44px;padding:0;cursor:pointer}
+.bar nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:4px solid;padding:0 var(--pad)}
+.bar nav.mo{display:block}
+.bar nav a{display:block;padding:12px 0;border-top:var(--rule);font-weight:500}
+
+h1{font-weight:700;font-size:clamp(44px,13.4vw,60px);line-height:1.1;letter-spacing:-.045em;margin:20px 0 28px -.05em}
+.hero p{grid-column:1/-1}
+.lead{font-weight:500}
+.hero .btn{margin-top:20px}
+.cut{margin:36px calc(var(--pad)*-1) 0}
+svg text{font:500 var(--chu,32px) 'Inter Tight',sans-serif;fill:var(--ink);font-feature-settings:"tnum"}
+.k{fill:var(--ink)}.t{fill:none;stroke:var(--ink);stroke-width:var(--net,3)}.w{fill:#fff;stroke:var(--ink);stroke-width:var(--net,3)}.d{fill:var(--red)}.r{fill:none;stroke:var(--red);stroke-width:calc(var(--net,3)*1.7)}.g{fill:none;stroke:var(--line);stroke-width:var(--net,3)}
+.cap{padding-top:12px}
+
+section{margin-top:88px;border-top:4px solid var(--ink);padding-top:12px}
+h2{grid-column:1/-1;font-size:27px;line-height:32px;font-weight:700;letter-spacing:-.02em;margin-bottom:28px}
+.body{grid-column:1/-1;min-width:0}
+.two{display:grid;gap:36px var(--gap)}
+.two li{border-top:var(--rule);padding:11px 0 12px}
+h3{font-size:16px;line-height:24px;font-weight:700;margin-bottom:12px}
+.soft{color:var(--soft)}
+
+/* Calculator */
+.do{display:grid;gap:24px var(--gap);border-bottom:var(--rule);padding-bottom:28px}
+.so{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px}
+.so label{font-weight:500}
+.so span{font-size:27px;line-height:32px;font-weight:700}
+.so input[type=number]{width:84px;height:44px;border:0;border-bottom:var(--rule);font-size:27px;font-weight:700;text-align:right;background:none;appearance:textfield;letter-spacing:-.02em}
+.so input[type=number]::-webkit-inner-spin-button{display:none}
+.so input[type=range]{grid-column:1/-1;width:100%;height:44px;appearance:none;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat;cursor:pointer;margin:0}
+.so input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:32px;background:var(--ink)}
+.so input[type=range]::-moz-range-thumb{width:14px;height:32px;background:var(--ink);border:0;border-radius:0}
+.so input[type=range]:hover::-webkit-slider-thumb{background:var(--red)}
+.loi{grid-column:1/-1;color:var(--red);font-weight:500}
+.loi:empty{display:none}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:500;padding:0;margin-bottom:8px}
+.chon{display:flex;border:var(--rule)}
+.chon label{flex:1;position:relative;cursor:pointer;border-left:var(--rule);text-align:center}
+.chon label:first-child{border:0}
+.chon input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:inherit}
+.chon span{display:block;padding:11px 4px;font-weight:700}
+.chon input:checked+span{background:var(--ink);color:#fff}
+.chon input:focus-visible+span{outline:3px solid var(--red);outline-offset:3px;position:relative;z-index:1}
+.chon input:disabled{cursor:not-allowed}
+.chon input:disabled+span{color:#6b6b6b;text-decoration:line-through;font-weight:400}
+.plan{margin:24px 0}
+.kq{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap)}
+.kq div{border-top:var(--rule);padding:10px 0 20px}
+.kq dt{font-weight:500}
+.kq dd{margin:0;white-space:pre-line;font-size:27px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+details{border-top:var(--rule);border-bottom:var(--rule)}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:27px;font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:16px;max-width:64ch}
+#ct .btn{margin-top:24px}
+
+/* Projects: every drawing at the same scale */
+.loc{max-width:560px;margin-bottom:24px}
+.ct{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gap);border-top:var(--rule);padding:11px 0 16px}
+.ct:last-child{border-bottom:var(--rule)}
+.ct svg{grid-column:1/-1;margin-top:10px}
+.ct b{grid-column:1/3}.ct .so-do{grid-column:1/3}.ct .tt{grid-column:3/5}
+.ct .nam{grid-column:3/5;grid-row:1}
+.ct.dau{display:none}
+
+/* Weeks */
+.tuan{display:grid;row-gap:0}
+.viec{border-top:var(--rule);padding:11px 0 16px}
+.viec b{display:block}
+.thanh{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin-top:10px}
+.thanh i{height:16px;background:#ececec}
+.thanh i.x{background:var(--ink)}
+.thanh i.y{background:var(--red)}
+.truc{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;font-weight:500;padding-bottom:4px}
+.sau{border-top:var(--rule);padding-top:12px;max-width:62ch}
+
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{border-top:var(--rule);padding:11px 0 12px;vertical-align:top;font-weight:400}
+tbody tr:last-child>*{border-bottom:var(--rule)}
+thead th{border:0;font-weight:500;padding-top:0}
+tbody th{font-weight:700;padding-right:14px}
+td:last-child,th:last-child{text-align:right}
+.hs th+td,.hs td+td,.hs th+th+th{text-align:right;width:76px}
+.hs .kh{width:38px;font-weight:700}
+.dot{margin-top:44px}
+.chia{display:grid;grid-template-columns:3fr 3fr 3fr 1fr;gap:2px;margin-bottom:12px}
+.chia b{background:var(--ink);color:#fff;padding:8px;min-height:88px;font-size:27px;line-height:32px;letter-spacing:-.03em}
+.chia b:last-child{background:#ececec;color:var(--ink);padding-inline:2px;text-align:center;font-size:16px}
+.ng li{border-top:var(--rule);padding:11px 0 20px}
+.ng b{display:block;font-size:27px;line-height:32px;letter-spacing:-.02em;margin-bottom:6px}
+
+form.lh{display:grid;gap:24px var(--gap)}
+.o label{font-weight:500;display:block}
+.o input,.o select,.o textarea{width:100%;min-height:48px;border:0;border-bottom:var(--rule);background:#fff;padding:8px 0;font-weight:500}
+.o textarea{min-height:104px;resize:vertical;line-height:24px}
+.o [aria-invalid=true]{border-bottom:4px solid var(--red)}
+.o .loi{display:block;padding-top:6px}
+.o .loi:empty{display:none}
+.xong{font-weight:700;min-height:24px;display:block;margin-top:16px}
+
+footer{margin-top:96px;background:var(--red);color:#fff;font-weight:700}
+footer .grid{padding-top:16px;padding-bottom:56px;row-gap:24px}
+footer strong{grid-column:1/-1;font-size:clamp(50px,14.6vw,60px);line-height:1.1;letter-spacing:-.045em;margin-bottom:20px}
+footer .grid>*{grid-column:span 4}
+footer .grid>span{grid-column:span 2}
+footer a{display:inline-block;padding:10px 0;margin:-10px 0}
+footer a:hover{color:var(--ink)}
+footer :focus-visible{outline-color:#fff}
+
+@media (min-width:900px){
+  :root{--pad:32px}
+  .grid{grid-template-columns:repeat(12,1fr)}
+  .bar .wrap{display:grid;grid-template-columns:3fr 9fr;column-gap:var(--gap);min-height:72px}
+  .bar button{display:none}
+  .bar nav,.bar nav.mo{display:flex;position:static;border:0;padding:0;justify-content:space-between}
+  .bar nav a{border:0;padding:10px 0}
+  .hero h1{grid-column:1/10;font-size:clamp(96px,10.4vw,136px);line-height:1.06;margin:16px 0 0 -.05em;grid-row:1/3}
+  .hero .lead{grid-column:10/-1;align-self:end}
+  .hero .cta{grid-column:10/-1;align-self:end;padding-bottom:14px}
+  .hero{grid-template-rows:1fr auto}
+  .cut{margin:32px 0 0}
+  section{margin-top:112px}
+  h2{grid-column:1/4;margin:0}
+  .body{grid-column:4/-1}
+  .two{grid-template-columns:1fr 1fr}
+  .do{grid-template-columns:1fr 1fr}
+  .kq{grid-template-columns:repeat(4,1fr)}
+  .ct{align-items:center;padding:10px 0;column-gap:16px}
+  .ct>*{grid-row:1;grid-column:auto!important}
+  .ct{grid-template-columns:minmax(0,1fr) 150px 116px 124px 92px}
+  .ct svg{margin:0;order:-1}
+  .ct.dau{display:grid;font-weight:500;border:0;padding-top:0}
+  .viec,.hangtuan{display:grid;grid-template-columns:3fr 6fr;column-gap:var(--gap);align-items:start}
+  .hangtuan .truc{grid-column:2}
+  .thanh{margin-top:4px}
+  .hs th+td,.hs td+td,.hs th+th+th{width:110px}
+  .hs .kh{width:72px}
+  .ng{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gap)}
+  form.lh{grid-template-columns:1fr 1fr}
+  .rong{grid-column:1/-1}
+  footer strong{font-size:clamp(96px,10.4vw,136px);line-height:1.06}
+  footer .grid>*,footer .grid>span{grid-column:span 3}
+  footer .grid>strong{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#dau">Trục</a>
+  <button type="button" aria-expanded="false" aria-controls="muc" id="nut">Menu</button>
+  <nav id="muc" aria-label="Page sections">
+    <a href="#thu">Try your plot</a><a href="#cong-trinh">Projects</a><a href="#tuan">Process</a><a href="#ho-so">Drawings</a><a href="#phi">Fees</a><a href="#nguoi">People</a><a href="#lien-he">Contact</a>
+  </nav>
+</div></div>
+
+<main class="wrap" id="dau">
+  <div class="grid hero">
+    <h1 class="body">4 metres wide, <br>light at its core</h1>
+    <p class="lead">Trục is an architecture office that only does townhouses 3 to 5 metres wide, in the inner city and the alleys around it. Design from 230,000₫ per square metre of floor.</p>
+    <p class="cta"><a class="btn" href="#thu">Try your plot</a></p>
+  </div>
+  <figure class="cut"><svg id="cat" role="img" aria-label="Long section through a 4 × 16 metre house on three storeys. A light well in the middle brings sun down through each level to the ground floor."></svg></figure>
+  <p class="cap">Section of a 4 × 16 m house, three storeys. In every drawing on this page, red marks where the sun enters the middle of the house.</p>
+
+  <section class="grid" id="nhan">
+    <h2>What Trục takes on</h2>
+    <div class="body two">
+      <div><h3>Yes</h3><ul>
+        <li>Plots 3 to 5 m wide and 10 to 25 m deep</li>
+        <li>New builds of 2 to 6 storeys</li>
+        <li>Houses in alleys a cargo trike can get down</li>
+        <li>Homes with a shop on the ground floor</li></ul></div>
+      <div><h3>No</h3><ul>
+        <li>Villas, garden houses, flats</li>
+        <li>Renovations that keep the old foundations</li>
+        <li>Façade-only jobs</li>
+        <li>Design and build. Trục draws and supervises, you choose the builder</li></ul></div>
+    </div>
+  </section>
+
+  <section class="grid" id="thu">
+    <h2>Try your plot</h2>
+    <form class="body" id="ct" novalidate>
+      <div class="do">
+        <div class="so"><label for="w">Width</label><span><input type="number" id="w" min="3" max="5" step="0.1" value="4" inputmode="decimal" aria-describedby="lw"> m</span><input type="range" id="wr" min="3" max="5" step="0.1" value="4" aria-label="Drag to set the width"><p class="loi" id="lw" aria-live="polite"></p></div>
+        <div class="so"><label for="d">Depth</label><span><input type="number" id="d" min="10" max="25" step="0.5" value="18" inputmode="decimal" aria-describedby="ld"> m</span><input type="range" id="dr" min="10" max="25" step="0.5" value="18" aria-label="Drag to set the depth"><p class="loi" id="ld" aria-live="polite"></p></div>
+        <fieldset><legend>Storeys</legend><div class="chon" id="tang"></div><p class="soft" id="lt" aria-live="polite"></p></fieldset>
+        <fieldset><legend>Level of finish</legend><div class="chon"><label><input type="radio" name="muc" value="0"><span>Basic</span></label><label><input type="radio" name="muc" value="1" checked><span>Medium</span></label><label><input type="radio" name="muc" value="2"><span>Full</span></label></div><p class="soft" id="lm"></p></fieldset>
+      </div>
+      <div class="plan"><svg id="mb" role="img" aria-label="Floor plan"></svg></div>
+      <output id="kq" for="w d"><dl class="kq">
+        <div><dt>Floor area</dt><dd id="k1"></dd></div><div><dt>Design fee</dt><dd id="k2"></dd></div><div><dt>Building cost</dt><dd id="k3"></dd></div><div><dt>Drawing + building</dt><dd id="k4"></dd></div>
+      </dl></output>
+      <details><summary>How it is worked out</summary><p id="cach"></p><p>These figures give you an estimate before we meet. Soft ground, an alley so narrow that materials must be carried in, or planning limits on height will change them.</p></details>
+      <a class="btn" href="#lien-he" id="gui">Send these figures to Trục</a>
+    </form>
+  </section>
+
+  <section class="grid" id="cong-trinh">
+    <h2>Projects</h2>
+    <div class="body">
+      <fieldset class="loc"><legend>Filter by width</legend><div class="chon"><label><input type="radio" name="loc" value="3-5" checked><span>All</span></label><label><input type="radio" name="loc" value="3-3.5"><span>3–3.5 m</span></label><label><input type="radio" name="loc" value="3.6-4.4"><span>3.6–4.4 m</span></label><label><input type="radio" name="loc" value="4.5-5"><span>4.5–5 m</span></label></div></fieldset>
+      <p class="soft" id="dem" aria-live="polite"></p>
+      <div id="ds"></div>
+    </div>
+  </section>
+
+  <section class="grid" id="tuan">
+    <h2>Ten weeks on paper</h2>
+    <div class="body tuan" id="lich"></div>
+  </section>
+
+  <section class="grid" id="ho-so">
+    <h2>The drawings you take home</h2>
+    <div class="body"><table class="hs">
+      <thead><tr><th scope="col" class="kh">Set</th><th scope="col">Drawings</th><th scope="col">Basic, Medium</th><th scope="col">Full</th></tr></thead>
+      <tbody>
+        <tr><td class="kh">PA</td><th scope="row">Building permit</th><td>5 sheets</td><td>5 sheets</td></tr>
+        <tr><td class="kh">AR</td><th scope="row">Architecture: plans, sections, doors and windows, stairs, bathrooms</th><td>22 sheets</td><td>28 sheets</td></tr>
+        <tr><td class="kh">ST</td><th scope="row">Structure: foundations, columns, beams, slabs, steel schedule</th><td>14 sheets</td><td>14 sheets</td></tr>
+        <tr><td class="kh">ME</td><th scope="row">Electricity, water, air conditioning, light well drainage</th><td>10 sheets</td><td>12 sheets</td></tr>
+        <tr><td class="kh">IN</td><th scope="row">Interiors: kitchen, wardrobes, beds, lighting</th><td>No</td><td>18 sheets</td></tr>
+        <tr><td class="kh">BQ</td><th scope="row">Bill of quantities for getting builders' quotes</th><td>Yes</td><td>Yes</td></tr>
+      </tbody></table>
+      <p style="margin-top:16px;max-width:62ch">Sheet counts are for a 4-storey house. You get one signed A3 set and all source files.</p></div>
+  </section>
+
+  <section class="grid" id="phi">
+    <h2>Fees</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Per square metre of floor</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Basic<br><span style="font-weight:400">Common materials that any builder can handle</span></th><td>230,000₫</td></tr>
+          <tr><th scope="row">Medium<br><span style="font-weight:400">Louvres, doors and stairs drawn for your house</span></th><td>260,000₫</td></tr>
+          <tr><th scope="row">Full<br><span style="font-weight:400">Adds interior drawings and material samples</span></th><td>320,000₫</td></tr>
+          <tr><th scope="row">Site supervision by the architect<br><span style="font-weight:400">Twice a week until handover</span></th><td>6,000,000₫ a&nbsp;month</td></tr>
+        </tbody></table>
+      <p style="margin-top:16px">The minimum design fee per house is 45,000,000₫. Permit application fees are charged at cost, by receipt.</p>
+      <div class="dot"><h3>Paid in four parts</h3>
+        <div class="chia" aria-hidden="true"><b>30%</b><b>30%</b><b>30%</b><b>10%</b></div>
+        <p>30% on signing, 30% when the scheme is agreed, 30% when all drawings are delivered, 10% when the roof slab is poured. If you are not happy with the scheme in week 3, we stop there and you pay only the first part.</p></div>
+    </div>
+  </section>
+
+  <section class="grid" id="nguoi">
+    <h2>People</h2>
+    <ul class="body ng">
+      <li><b>Lê Thục Quyên</b>Lead architect. She measures your plot and sits with you at every design meeting.</li>
+      <li><b>Trần Đông</b>Structural engineer. Works out foundations for plots squeezed between two existing houses, and phones the builders directly on concrete days.</li>
+      <li><b>Phạm Mẫn</b>Site supervisor. On site every Tuesday and Friday, and sends you photos and three lines of notes the same day.</li>
+    </ul>
+  </section>
+
+  <section class="grid" id="lien-he">
+    <h2>Book a site survey</h2>
+    <div class="body">
+      <p style="max-width:62ch;margin-bottom:28px">The first survey takes an hour and is free in the inner city. Trục starts only two houses a month, so the people who draw still have time to be on site.</p>
+      <form class="lh" id="lh" novalidate>
+        <p class="o"><label for="ten">Your name</label><input id="ten" autocomplete="name" aria-describedby="e-ten"><span class="loi" id="e-ten"></span></p>
+        <p class="o"><label for="dt">Phone number</label><input id="dt" type="tel" autocomplete="tel" aria-describedby="e-dt"><span class="loi" id="e-dt"></span></p>
+        <p class="o"><label for="dc">Where is the plot</label><input id="dc" aria-describedby="e-dc"><span class="loi" id="e-dc"></span></p>
+        <p class="o"><label for="th">When to start drawing</label><select id="th"></select></p>
+        <p class="o rong"><label for="gc">Measurements and notes</label><textarea id="gc"></textarea></p>
+        <div class="rong"><button class="btn">Book a survey</button><output class="xong" id="xong"></output></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap grid">
+  <strong>Trục</strong>
+  <span>38 Hẻm Thước Thợ<br>Lò Vôi ward</span>
+  <span>Monday to Friday 8:30–17:30<br>Saturday by appointment</span>
+  <p><a href="tel:0900000038">090 000 00 38</a><br><a href="mailto:chao@truc.example">chao@truc.example</a></p>
+  <p><a href="#thu">Try your plot</a></p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id), to=matchMedia('(min-width:900px)'), so=(n,k=1)=>n.toLocaleString('en-GB',{maximumFractionDigits:k}), dong=n=>Math.round(n).toLocaleString('en-GB')+'₫';
+
+/* Split a W × D plot (cm) into bays. The drawings, areas and project list all share this function */
+const chia=(W,D)=>{ const san=D>=1400?120:0, sau=D>=1400?120:D>=1200?90:0, thang=300, gieng=D<1200?120:D<2000?200:280, con=D-san-sau-thang-gieng, truoc=Math.round(con*.54);
+  return {san,sau,thang,gieng,truoc,a:san+truoc,b:san+truoc+thang,c:san+truoc+thang+gieng,e:D-sau,rg:W-28-90}; };
+const dienTich=(w,d,n)=>{ const k=chia(w*100,d*100), tret=w*(d-k.sau/100), lo=k.rg*k.gieng/1e4; return {tret,san:tret+(n-1)*(tret-lo)}; };
+
+/* Draw a floor plan; ngang=true puts the street on the left. ox, oy is the origin */
+const veMB=(W,D,lau,ngang,ox,oy,gon)=>{ const k=chia(W,D), t=14, R=W-t, m=(x,y)=>ngang?[ox+y,oy+x]:[ox+x,oy+y]; let s='';
+  const o=(x,y,w,h,c)=>{ const [a,b]=m(x,y); s+=`<rect x="${a}" y="${b}" width="${ngang?h:w}" height="${ngang?w:h}" class="${c}"/>`; };
+  const l=(c,...p)=>{ s+=`<path class="${c}" d="M${p.map(q=>m(...q).join(' ')).join('L')}"/>`; };
+  const cua=(x,y,dx,dy)=>{ const [a,b]=m(x,y),[c,d]=m(x+dx,y),[e,f]=m(x,y+dy),[g,h]=m(x+dx,y+dy); s+=`<path class="t" d="M${a} ${b}L${e} ${f}Q${g} ${h} ${c} ${d}"/>`; };
+  const tron=(x,y,r,c='w')=>{ const [a,b]=m(x,y); s+=`<circle cx="${a}" cy="${b}" r="${r}" class="${c}"/>`; };
+  const chu=(x,y,v)=>{ const [a,b]=m(x,y); s+=`<text x="${a}" y="${b}" text-anchor="middle" dominant-baseline="central">${v}</text>`; };
+  o(0,0,W,D,'w');
+  o(t,k.b+5,k.rg,k.gieng-10,'d');
+  o(0,0,t,D,'k'); o(R,0,t,D,'k'); o(0,D-t,W,t,'k');
+  if(lau) o(t,0,W-2*t,8,'k');
+  // cross walls, with door gaps
+  const st=W>=350?180:150, tuong=(y,x1,x2)=>o(x1,y-5,x2-x1,10,'k');
+  if(k.san) { tuong(k.san,t,lau?t+60:t+30); tuong(k.san,lau?R-60:R-30,R); l('t',[t,k.san-3],[R,k.san-3]); l('t',[t,k.san+4],[R,k.san+4]); }
+  if(k.sau){ tuong(k.e,t,R-100); if(!gon) cua(R-12,k.e,-84,-84); }
+  if(lau){ tuong(k.a,t,R-88); tuong(k.c,t,R-88); if(!gon){ cua(R,k.a,-84,-84); cua(R,k.c,-84,84); } }
+  else l('t',[t,k.c],[R-90,k.c]);
+  // two-flight stairs
+  const n=9; for(let i=0;i<=n;i++) l('t',[t,k.a+20+i*20],[t+st,k.a+20+i*20]);
+  l('t',[t+st/2,k.a+20],[t+st/2,k.a+200]); l('t',[t+st,k.a+5],[t+st,k.b]);
+  if(!gon){ l('t',[t+st*.75,k.a+36],[t+st*.75,k.a+250],[t+st*.25,k.a+250],[t+st*.25,k.a+60],[t+st*.25-12,k.a+78]); l('t',[t+st*.25,k.a+60],[t+st*.25+12,k.a+78]);
+    const giua=(t+R)/2, y0=k.san, h=k.e-k.c;
+    if(lau){ // front bedroom, back bedroom, bathroom
+      const vs=(y)=>{ o(t,y,150,8,'k'); o(t+150,y,8,50,'k'); o(t+150,y+120,8,40,'k'); o(t+10,y+22,34,58,'w'); tron(t+44,y+51,21); o(t+84,y+18,52,36,'w'); tron(t+110,y+36,11); };
+      vs(k.a-165); const g=(y)=>{ o(t+6,y,190,160,'w'); o(t+14,y+14,46,60,'w'); o(t+14,y+86,46,60,'w'); l('t',[t+78,y],[t+78,y+160]); };
+      if(k.truoc>335) g(y0+14); else o(t+6,y0+14,190,Math.max(90,k.truoc-190),'w');
+      if(h>345){ g(k.c+14); if(h>400) vs(k.e-165); } else { o(t+6,k.c+16,190,130,'w'); l('t',[t+78,k.c+16],[t+78,k.c+146]); }
+      if(k.truoc>335) chu(R-66,y0+k.truoc/2,'Bed'); else chu(t+136,y0+14+Math.max(90,k.truoc-190)/2,'Bed');
+      if(h>345) chu(R-66,k.c+Math.min(h/2,200),'Bed'); else chu(t+137,k.c+81,'Bed');
+    } else { // motorbikes, living; kitchen, dining, bathroom
+      const xe=(x,y)=>{ o(x-9,y,18,52,'w'); o(x-9,y+118,18,52,'w'); o(x-15,y+40,30,86,'w'); l('t',[x-32,y+40],[x+32,y+40]); };
+      const yx=k.san?y0+22:20; xe(R-48,yx); if(W>=380) xe(R-122,yx);
+      if(k.truoc>330){ o(t+8,k.a-190,76,170,'w'); l('t',[t+30,k.a-190],[t+30,k.a-20]); l('t',[t+30,k.a-105],[t+84,k.a-105]); o(t+112,k.a-150,48,90,'w'); }
+      else o(t+8,k.a-110,70,95,'w');
+      chu(k.truoc>400?giua+10:t+78,k.truoc>400?k.a-232:yx+62,'Living');
+      o(t,k.c+14,60,h>330?230:h-90,'w'); o(t+12,k.c+34,36,46,'w'); tron(t+30,k.c+112,11); tron(t+30,k.c+146,11);
+      const bx=Math.min(R-86,t+150), by=k.c+(h>330?52:30); o(bx,by,70,130,'w'); for(const q of [22,72]) { o(bx-24,by+q,20,34,'w'); }
+      if(h>330){ o(t,k.e-140,150,8,'k'); o(t+150,k.e-140,8,42,'k'); o(t+10,k.e-112,34,58,'w'); tron(t+44,k.e-83,21); }
+      if(h>330) chu(R-60,k.e-150,'Kit.'); else if(ngang) chu(R-34,k.c+80,'Kit.'); else chu(t+46,k.e-36,'Kit.');
+    }
+    // tree in the light well
+    if(!lau){ const [a,b]=m(t+k.rg/2,k.b+k.gieng/2); const r=Math.min(k.rg,k.gieng)/2-22; let p=''; for(let i=0;i<12;i++){ const q=i*Math.PI/6; p+=`M${a} ${b}L${(a+Math.cos(q)*r).toFixed(1)} ${(b+Math.sin(q)*r).toFixed(1)}`; } s+=`<path d="${p}" stroke="#fff" stroke-width="4" fill="none"/>`; }
+  }
+  return s; };
+
+/* Long section in the header: y axis points up, units in cm */
+const veCat=()=>{ const lon=to.matches, [x0,x1]=lon?[-700,2360]:[-130,1770], cao=lon?1500:1560; let s='';
+  const o=(x,y,w,h,c='k')=>s+=`<rect x="${x}" y="${-y-h}" width="${w}" height="${h}" class="${c}"/>`, l=(c,...p)=>s+=`<path class="${c}" d="M${p.map(([x,y])=>x+' '+-y).join('L')}"/>`, tr=(x,y,r,c='w')=>s+=`<circle cx="${x}" cy="${-y}" r="${r}" class="${c}"/>`, chu=(x,y,v,a='middle')=>s+=`<text x="${x}" y="${-y}" text-anchor="${a}">${v}</text>`, d=(c,p)=>s+=`<path class="${c}" d="${p}"/>`;
+  const nguoi=(x,y,h=165)=>{ const k=h/165; s+=`<g transform="translate(${x} ${-y}) scale(${k})" class="k"><circle cx="0" cy="-153" r="12"/><path d="M-15 -134Q0 -142 15 -134L20 -84L12 -82L10 -108L11 0L2 0L0 -72L-3 0L-12 0L-10 -108L-14 -80L-21 -83Z"/></g>`; };
+  const cay=(x,y,h,r)=>{ l('t',[x,y],[x,y+h]); l('t',[x,y+h*.45],[x-r*.55,y+h*.8]); l('t',[x,y+h*.55],[x+r*.5,y+h*.85]); for(const [a,b,c] of [[0,1,.62],[-.62,.82,.46],[.6,.86,.48],[-.2,.72,.4],[.28,.7,.36]]) tr(x+a*r,y+h*b,r*c,'t'); };
+  // ground, foundations, house next door
+  o(x0,-14,x1-x0,14); for(const x of [120,560,860,1060,1480]) o(x-35,-74,70,60);
+  if(lon){ l('t',[1600,0],[1600,760],[2220,760],[2220,0]); l('g',[1600,300],[2220,300]); l('g',[1600,530],[2220,530]); cay(-240,0,470,170); nguoi(-420,0); nguoi(-90,0,118); l('t',[-700,8],[-330,8]); }
+  l('g',[-20,0],[-20,0]);
+  // fence, yard
+  o(0,0,14,210); o(1586,0,14,240);
+  // cut slabs and walls
+  const tang=[0,360,690,1020];
+  tang.slice(1).forEach((y,i)=>{ o(i==2?60:20,y-20,840,20); o(1060,y-20,i==2?470:420,20); o(120,y-50,18,30); o(1062,y-50,18,30); o(1462,y-50,18,30); });
+  // façade: tall glazing and louvres
+  [[0,310],[360,280],[690,280]].forEach(([y,h],i)=>{ l('t',[126,y],[126,y+h]); l('t',[134,y],[134,y+h]); o(1470,y,10,90); l('t',[1470,y+90],[1470,y+h]); l('t',[1478,y+90],[1478,y+h]); if(i){ l('t',[24,y],[24,y+100]); for(let q=1;q<6;q++) l('t',[24,y+q*17],[120,y+q*17]); } });
+  for(let q=0;q<13;q++) o(22,1000-q*24,12,8); 
+  // stair head and glass roof
+  o(556,1020,14,230); o(846,1020,14,130); o(530,1240,346,16); 
+  l('t',[856,1150],[1076,1090]); l('t',[854,1140],[1074,1080]); o(1066,1020,14,66);
+  // stairs: cut flight solid, far flight in thin line
+  tang.slice(0,3).forEach((y,i)=>{ const H=(tang[i+1]-y)/2, n=9, bx=22, by=H/n; let p=`M600 ${-y}`, q=`M800 ${-(y+H)}`; for(let j=0;j<n;j++){ p+=`v${-by}h${bx}`; q+=`v${-by}h${-bx}`; } p+=`H846v14h-52L616 ${-y}Z`; d('k',p); d('t',q); l('t',[600,y+92],[800,y+H+92]); l('t',[800,y+H+92],[600,y+2*H+92]); });
+  // walkways beside the light well
+  [360,690].forEach(y=>{ l('t',[860,y],[1060,y]); l('t',[860,y-12],[1060,y-12]); l('t',[860,y+90],[1060,y+90]); for(let x=880;x<1060;x+=20) l('g',[x,y],[x,y+90]); });
+  cay(985,0,230,74); o(930,0,110,24,'w'); 
+  // ground-floor furniture
+  tr(196,28,28); tr(318,28,28); tr(196,28,16); tr(318,28,16); d('t','M196 -28L228 -74L290 -74L318 -28M228 -74L212 -104L196 -108M240 -78Q286 -96 322 -78L318 -66');
+  o(400,0,130,42,'w'); o(400,42,24,46,'w'); o(506,42,24,46,'w'); o(424,42,82,16,'w'); nguoi(372,0);
+  o(1080,0,110,88,'w'); o(1080,88,110,8,'k'); o(1080,150,110,90,'w'); l('t',[1135,0],[1135,88]); l('t',[1135,150],[1135,240]); l('t',[1330,310],[1330,200]); d('w','M1300 -190L1360 -190L1346 -214L1314 -214Z'); o(1250,70,160,8); l('t',[1264,70],[1264,0]); l('t',[1396,70],[1396,0]); for(const x of [1226,1412]){ o(x,42,34,6); l('t',[x+3,42],[x+3,0]); l('t',[x+31,42],[x+31,0]); } l('t',[1226,42],[1226,92]); l('t',[1446,42],[1446,92]); nguoi(1210,0,158);
+  // beds and desk upstairs
+  [[170,360],[1230,360],[1230,690]].forEach(([x,y])=>{ o(x,y,200,26,'w'); o(x,y+26,200,20,'w'); o(x+(x>1000?186:-8),y,14,96,'w'); o(x+(x>1000?136:16),y+46,46,14,'w'); });
+  o(170,690,180,10,'w'); o(180,760,150,7); l('t',[190,690],[190,760]); l('t',[320,690],[320,760]); o(500,690,46,220,'w'); l('t',[500,745],[546,745]); l('t',[500,800],[546,800]); l('t',[500,855],[546,855]); nguoi(410,690,160); nguoi(1130,690,162); nguoi(500,360,120); cay(1410,1020,110,46); o(1376,1020,68,28,'w'); l('t',[120,1020],[120,1120]); l('t',[120,1120],[556,1120]); for(let x=160;x<556;x+=40) l('g',[x,1022],[x,1118]);
+  // sun: parallel rays, each stopping at one level
+  const he=.145; [[892,824],[945,506],[1000,146],[1040,24]].forEach(([x,y])=>{ const xe=x-(1100-y)*he; l('r',[Math.max(864,xe),y],[x+(cao-150-1100)*he,cao-150]); tr(Math.max(864,xe),y,9,'d'); });
+  tr(lon?1330:1290,1330,lon?100:120,'d');
+  // levels and dimensions
+  if(lon){ [['±0.00',0],['+3.60',360],['+6.90',690],['+10.20',1020]].forEach(([v,y])=>{ l('t',[2230,y],[2360,y]); d('k',`M2243 ${-y}l-11 -18h22Z`); chu(2360,y+26,v,'end'); });
+    for(const [x,y,v] of [[300,250,'Bikes, living'],[290,560,'Bed'],[1300,560,'Bed'],[330,890,'Study'],[1300,890,'Bed'],[1905,400,'Next door'],[1250,262,'Kitchen']]) chu(x,y,v); }
+  const moc=[0,120,560,860,1060,1480,1600], yd=lon?-120:-150; l('t',[0,yd],[1600,yd]); moc.forEach((x,i)=>{ l('t',[x-12,yd-12],[x+12,yd+12]); l('t',[x,yd+16],[x,yd-46]); if(i) chu((x+moc[i-1])/2,yd-(lon?38:78),so((x-moc[i-1])/100)); });
+  const day=lon?200:260, v=$('cat'); v.setAttribute('viewBox',`${x0} ${-cao+20} ${x1-x0} ${cao+day-20}`); v.style.cssText=`--chu:${lon?39:66}px;--net:${lon?3:5}`; v.innerHTML=s; };
+
+/* Calculator */
+const donGia=[[6.2,6.8],[7.2,8.2],[9.2,11]], phi=[230e3,260e3,320e3], moTa=['Ceramic tiles, emulsion paint, aluminium windows.','Adds louvres, stone stair treads, a fitted kitchen.','Timber, stone, custom-drawn interiors.'];
+$('tang').innerHTML=[2,3,4,5,6].map(n=>`<label><input type="radio" name="n" value="${n}"${n==4?' checked':''}><span>${n}</span></label>`).join('');
+const f=$('ct'); let tom='';
+const tinh=()=>{ const w=+$('w').value, d=+$('d').value, hw=w>=3&&w<=5, hd=d>=10&&d<=25;
+  $('lw').textContent=hw?'':'Trục takes plots 3 to 5 m wide.'; $('ld').textContent=hd?'':'Trục takes plots 10 to 25 m deep.';
+  $('w').setAttribute('aria-invalid',!hw); $('d').setAttribute('aria-invalid',!hd);
+  const sau=f.n[4], hep=w<3.5; sau.disabled=hep; if(hep&&sau.checked) f.n[3].checked=true; $('lt').textContent=hep?'Under 3.5 m wide, Trục goes no higher than 5 storeys.':'';
+  if(!hw||!hd){ tom=''; for(const i of [1,2,3,4]) $('k'+i).textContent='·'; $('cach').textContent='Correct the measurements to see the working.'; return; }
+  const n=+f.n.value, m=+f.muc.value, s=dienTich(w,d,n), xay=s.san+s.tret*.7, p=Math.max(45e6,Math.round(s.san*phi[m]/5e5)*5e5), tuan=s.san<=200?10:s.san<=300?12:14, thang=Math.round(2.5+n*.8+[0,.5,1.5][m]), ty=v=>so(xay*v/1000,2);
+  $('lm').textContent=moTa[m]; $('k1').textContent=so(s.san,0)+' m²'; $('k2').textContent=so(p/1e6)+' million\u00a0₫'; $('k3').textContent=`${ty(donGia[m][0])}–${ty(donGia[m][1])} billion\u00a0₫`; $('k4').textContent=`${tuan} weeks +\n${thang} months`;
+  $('cach').textContent=`Floor area: ${so(s.tret)} m² on the ground floor, plus the upper floors less the light well, ${so(s.san)} m² in all. Design: ${so(s.san)} × ${dong(phi[m])}, rounded, minimum 45 million ₫. Building: add 40% of the ground floor area for foundations and 30% for the roof, making ${so(xay)} m², at ${so(donGia[m][0])} to ${so(donGia[m][1])} million ₫ per square metre.`;
+  tom=`Plot ${so(w)} × ${so(d)} m, ${n} storeys, ${['Basic','Medium','Full'][m]} level, about ${so(s.san,0)} m² of floor.`;
+  const W=w*100, D=d*100, L=to.matches, v=$('mb'), rx=L?2620:1240, ry=L?1330:2790; let g='';
+  // one-metre grid, same scale for every size
+  for(let i=0;i<=25;i++) g+=L?`<path class="g" d="M${60+i*100} 60V560M${60+i*100} 760V1260"/>`:`<path class="g" d="M20 ${100+i*100}H520M700 ${100+i*100}H1200"/>`;
+  for(let i=0;i<=5;i++) g+=L?`<path class="g" d="M60 ${60+i*100}H2560M60 ${760+i*100}H2560"/>`:`<path class="g" d="M${20+i*100} 100V2600M${700+i*100} 100V2600"/>`;
+  if(L){ g+=veMB(W,D,0,1,60,60)+veMB(W,D,1,1,60,760)+`<text x="60" y="36">Ground floor, street on the left</text><text x="60" y="736">Upper floor</text><path class="t" d="M60 640H${60+D}M60 620V660M${60+D} 620V660"/><rect x="${60+D/2-80}" y="610" width="160" height="60" fill="#fff"/><text x="${60+D/2}" y="655" text-anchor="middle">${so(d)} m</text>`; if(D<2350) g+=`<text x="${80+D}" y="${60+W/2+14}">${so(w)} m</text>`; }
+  else g+=veMB(W,D,0,0,20,100)+veMB(W,D,1,0,700,100)+`<text x="20" y="66">Ground floor</text><text x="700" y="66">Upper floor</text><path class="t" d="M610 100V${100+D}M590 100H630M590 ${100+D}H630"/><rect x="540" y="${100+D/2-40}" width="140" height="70" fill="#fff"/><text x="610" y="${100+D/2+16}" text-anchor="middle">${so(d)} m</text><path class="t" d="M20 ${140+D}H${20+W}M20 ${122+D}V${158+D}M${20+W} ${122+D}V${158+D}"/><text x="${20+W/2}" y="${206+D}" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:24px">${so(w)} m</text>`;
+  v.setAttribute('viewBox',`${L?57:17} 0 ${rx-(L?57:17)} ${L?ry:Math.max(2000,D+240)}`); v.style.cssText=`--chu:${L?42:50}px;--net:${L?4.2:4.6}`; v.innerHTML=g; v.setAttribute('aria-label',`Ground and upper floor plans of a ${so(w)} × ${so(d)} m house. The red block is the light well in the middle.`); };
+for(const k of ['w','d']){ $(k+'r').oninput=()=>{ $(k).value=$(k+'r').value; }; $(k).oninput=()=>{ $(k+'r').value=$(k).value; }; }
+f.addEventListener('input',tinh); f.onsubmit=e=>e.preventDefault();
+$('gui').onclick=()=>{ if(tom) $('gc').value=tom; };
+
+/* Project list: to add one, add a row [name, width, depth, storeys, status] */
+const ds=[['Lò Vôi alley house',3,12.5,4,'Built 2023'],['Mother-and-child house',3.4,15,3,'Built 2024'],['End-of-alley house',3.6,10.5,4,'On site'],['Starfruit tree house',4,16,3,'Built 2025'],['Tailor shop house',4.2,20,4,'Built 2024'],['Three-generation house',4.8,22,5,'Built 2025'],['House for later',5,24,2,'On paper']];
+const liet=()=>{ const [a,b]=document.querySelector('[name=loc]:checked').value.split('-').map(Number), x=ds.filter(c=>c[1]>=a&&c[1]<=b);
+  $('dem').textContent=`${x.length} ${x.length==1?'house':'houses, all drawn to the same scale'}`;
+  $('ds').innerHTML='<div class="ct dau"><span>Ground floor plan</span><span>Name</span><span>Width × depth</span><span>Storeys, floor</span><span>Status</span></div>'+x.map(([t,w,d,n,s])=>`<div class="ct"><b>${t}</b><span class="so-do">${so(w)} × ${so(d)} m</span><span class="tt">${n} storeys, ${so(dienTich(w,d,n).san,0)} m²</span><span class="nam">${s}</span><svg viewBox="0 0 2420 ${w*100+8}" style="--net:7" aria-hidden="true">${veMB(w*100,d*100,0,1,4,4,1)}</svg></div>`).join(''); };
+document.querySelectorAll('[name=loc]').forEach(r=>r.onchange=liet);
+
+/* Ten weeks */
+const viec=[['Measure the plot, hear how you live',1,1],['Two schemes, in plan and section',2,3],['Agree the scheme, build a paper model',4,4,1],['Permit drawings, filed with the district',5,6],['Architecture, structure and services drawings',5,9],['Bill of quantities, quotes from three builders',9,10]];
+$('lich').innerHTML=`<div class="hangtuan"><div class="truc" aria-hidden="true">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<span>${i}</span>`).join('')}</div></div>`+viec.map(([t,a,b,r])=>`<div class="viec"><div><b>${t}</b>${a==b?'Week '+a:`Weeks ${a} to ${b}`}${r?', your decision':''}</div><div class="thanh" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i+1>=a&&i+1<=b?(r?'y':'x'):''}"></i>`).join('')}</div></div>`).join('')+'<p class="sau">Ten weeks is for a house under 200 m² of floor, not counting the district\'s review of the permit. From week 5, moving the stairs or the light well means redrawing, so the whole family should be there in week 4.</p>';
+
+/* Contact */
+const nay=new Date(); $('th').innerHTML=[1,2,3,4].map(i=>{ const m=(nay.getMonth()+i)%12+1; return `<option${i==1?' disabled':i==2?' selected':''}>${'January February March April May June July August September October November December'.split(' ')[m-1]}${i==1?', both slots taken':i==2?', one slot left':', two slots left'}</option>`; }).join('');
+const kiem={ten:v=>v.trim()?'':'Please tell us your name.',dt:v=>/^0\d{9}$/.test(v.replace(/[\s.]/g,''))?'':'A phone number needs 10 digits, starting with 0.',dc:v=>v.trim()?'':'Give the street or the ward.'};
+const xet=k=>{ const e=kiem[k]($(k).value); $('e-'+k).textContent=e; $(k).setAttribute('aria-invalid',!!e); return !e; };
+$('lh').onsubmit=e=>{ e.preventDefault(); const sai=Object.keys(kiem).filter(k=>!xet(k)); if(sai[0]){ $(sai[0]).focus(); $('xong').textContent=''; return; } $('xong').textContent=`Survey request noted for ${$('ten').value.trim()}, to start drawing in ${$('th').value.split(',')[0]}. This is a sample page, so nothing has been sent.`; };
+Object.keys(kiem).forEach(k=>$(k).oninput=()=>$(k).getAttribute('aria-invalid')=='true'&&xet(k));
+
+const nut=$('nut'), muc=$('muc'), mo=b=>{ muc.classList.toggle('mo',b); nut.setAttribute('aria-expanded',b); nut.textContent=b?'Close':'Menu'; };
+nut.onclick=()=>mo(!muc.classList.contains('mo')); muc.onclick=e=>e.target.closest('a')&&mo(false); addEventListener('keydown',e=>{ if(e.key=='Escape'&&muc.classList.contains('mo')){ mo(false); nut.focus(); } });
+const ve=()=>{ veCat(); tinh(); liet(); }; to.onchange=ve; ve();
+/* Report the page height to the index.html catalogue */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-swiss-style', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

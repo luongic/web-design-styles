@@ -3,7 +3,7 @@
 ui: {
   title: "Website design styles",
   moTa: "Sample websites in plain HTML, each with its own design style and its own industry. Try them, then take the palette, fonts and prompt to make your own.",
-  dau: "Each style is built as a complete website for a different industry, with a working price calculator or booking tool. Pick a tile to see the sample, how to recognise the style, its palette, its fonts and a prompt for making your own. The sample sites themselves are in Vietnamese.",
+  dau: "Each style is built as a complete website for a different industry, with a working price calculator or booking tool. Pick a tile to see the sample, how to recognise the style, its palette, its fonts and a prompt for making your own.",
   cuoi: "Business names, addresses and phone numbers are all made up. Every picture in the samples was drawn for this collection. Fonts need an internet connection to load.",
   nav: "Styles", danhSach: "All samples", moDanhSach: "Open the list of styles", truoc: "Previous sample", sau: "Next sample",
   kieuMay: "Screen size for samples", mt: "Desktop", dt: "Phone", ngonNgu: "Language",
@@ -118,7 +118,7 @@ mau: {
  m: ["paper background", "text", "patina green accent", "flower yellow accent"],
  hop: "Small hotels, homestays, publishers, bookshops, farms, wedding photographers, conservation groups, charities.",
  luu: "The slip of paper holding the headline easily covers the main figure in the picture, so position the picture separately for phone and desktop.",
- co: "Masthead and cover picture, Lead story, What each month brings, Three days with the water, Tours and prices, Dinner at Aunt Út's, What's included, cancelling and changing, The guides, Book.",
+ co: "Masthead and cover picture, Lead story, What each month brings, Three days with the water, Tours and prices, A meal at Aunt Út's, What's included, cancelling and changing, The guides, Book.",
  y: "The lead feature of a printed magazine: the story comes first, prices and booking come later.",
  chu: "Headings in Playfair Display 900, from 47 to 104px, line-height 1.12. Reading text in Newsreader 400, 18px, line-height 1.6. Lead paragraph in 22px italics. Drop cap three lines tall, set fully into the text block.",
  k: "1px rules, with a 5px rule at the top of each major section. Newspaper columns separated by a 1px vertical line in #bdb5a3. No rounded corners, no shadows.",

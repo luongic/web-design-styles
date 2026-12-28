@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trọ Gọn | Software for managing rented rooms</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181d'/%3E%3Crect x='5' y='5' width='13' height='22' rx='3' fill='%23fff'/%3E%3Crect x='20' y='5' width='7' height='9' rx='3' fill='%23ff7a3c'/%3E%3Crect x='20' y='16' width='7' height='11' rx='3' fill='%232fa06c'/%3E%3C/svg%3E">
+<meta name="description" content="Room rental software for landlords with 5 to 100 rooms: record electricity and water, make a bill for each room, send payment reminders. From 59,000₫ a month, with a 30-day free trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;800&display=swap">
+<style>
+:root{--ink:#16181d;--bg:#e9ecef;--leaf:#0d6f43;--orange:#ff7a3c;--butter:#ffd75e;--sky:#bfe0ff;--r:24px;--gap:12px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:500 16px/1.5 Onest,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+h1,h2,h3,.n{font-weight:800;letter-spacing:-.035em;line-height:1.14;text-wrap:balance}
+h2{font-size:clamp(32px,8.6vw,50px)}
+h3{font-size:22px;letter-spacing:-.025em}
+a{color:inherit}
+ul,ol{list-style:none;padding:0}
+svg{display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.toi :focus-visible{outline-color:var(--butter)}
+.wrap{max-width:1204px;margin:0 auto;padding:0 12px}
+.in{padding:0 8px}
+.btn{display:inline-block;font:600 17px/1.2 Onest,sans-serif;color:#fff;background:var(--leaf);border:0;border-radius:99px;padding:15px 26px 16px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#0a5735}
+.btn.den{background:var(--ink)}.btn.den:hover{background:#363b45}
+.so{font-variant-numeric:tabular-nums}
+
+header{position:sticky;top:0;z-index:9;background:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.035em;text-decoration:none;display:flex;align-items:center;gap:10px;line-height:44px;padding-left:8px}
+.logo svg{width:30px}
+header button{font:600 16px/1 Onest;color:inherit;background:#fff;border:0;border-radius:99px;height:44px;padding:0 20px;cursor:pointer}
+header nav{width:100%}
+header ul{display:none;background:#fff;border-radius:var(--r);padding:10px 20px;margin-top:10px}
+header ul.mo{display:block}
+header li a{display:block;padding:11px 0;font-weight:600;text-decoration:none}
+header li a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+.dau{padding:22px 8px 24px}
+h1{font-size:clamp(39px,10.8vw,62px)}
+.dau p{font-size:18px;margin:16px 0 22px;max-width:46ch}
+.dau small{display:block;font-size:16px;margin-top:14px}
+
+/* Room tray: one floor of rooms seen from above, one compartment per room */
+.khay{background:var(--ink);border-radius:32px;padding:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.phong{font:inherit;color:inherit;border:0;border-radius:18px;padding:0;text-align:left;cursor:pointer;background:var(--c);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:168px;transition:transform .15s}
+.phong:hover{transform:scale(1.015)}
+.phong svg{width:100%;flex:1;min-height:104px;padding:8px 4px 0}
+.phong span{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;padding:8px 12px 10px;font-size:15px;line-height:1.25;font-weight:600;flex-wrap:wrap}
+.phong b{font-weight:800;font-size:17px}
+.phong[aria-pressed=true]{outline:4px solid var(--sky);outline-offset:-4px}
+.phong:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.loi{grid-column:1/-1;background:#3a3f49;border-radius:18px;height:74px;overflow:hidden}
+.loi svg{width:100%;height:100%}
+.xem{grid-column:1/-1;background:#fff;border-radius:18px;padding:18px 18px 20px;min-height:236px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.xem .n{font-size:38px}
+.xem dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.xem dd{margin:0;text-align:right;font-weight:600}
+.xem .ct{border-top:2px solid var(--bg);border-bottom:2px solid var(--bg);padding:9px 0;margin-top:8px;font-size:15px}
+.xem .tt{align-self:start;border-radius:99px;padding:5px 14px 6px;font-weight:600;font-size:15px;background:var(--c)}
+
+/* Feature bento: each cell has its own small interface */
+.muc{padding:64px 0 0}
+.muc .in p.d{font-size:18px;margin-top:10px;max-width:52ch}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:24px}
+.t{background:#fff;border-radius:var(--r);padding:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:18px;grid-column:1/-1}
+.t p{margin-top:6px;max-width:42ch}
+.nua{grid-column:span 1;padding:18px}
+.ds li{display:grid;grid-template-columns:auto 1fr 128px;gap:12px;align-items:center;padding:10px 0;font-weight:600}
+.ds li+li{border-top:2px solid var(--bg)}
+.ds b{white-space:nowrap}
+.ds span{text-align:right}
+.ds .o{font-size:15px;color:#4d525c}
+.ds i{display:block;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--w),var(--bg) 0)}
+.tin{display:grid;gap:8px}
+.tin p{background:#fff;border-radius:18px 18px 18px 5px;padding:12px 16px 13px;margin:0;font-size:15.5px;justify-self:start}
+.tin p.ta{background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px;justify-self:end}
+.tin small{font-size:15px;font-weight:600;margin-top:4px}
+.cot{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:172px;text-align:center;font-size:14px;font-weight:600}
+.cot i{display:block;background:#fff;border-radius:9px;height:calc(var(--h)*1px);margin:3px 0 5px}
+.cot li:last-child i{background:var(--ink)}
+.lich{display:grid;gap:6px;font-size:15px;font-weight:600}
+.lich li{background:var(--bg);border-radius:10px;padding:7px 12px;display:flex;flex-wrap:wrap;justify-content:space-between}
+.lich .den{background:var(--orange)}
+.quyen li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;font-weight:600;font-size:15px}
+.quyen i{flex:none;width:42px;height:24px;border-radius:99px;background:var(--leaf);position:relative}
+.quyen i::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.quyen .tat i{background:#8a909b}.quyen .tat i::after{right:21px}
+.sua{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.sua svg{width:96px;border-radius:16px}
+.sua b{display:block;font-weight:600}
+
+/* Bill tool: white band, inputs on the left, the bill on the right */
+.tinh{background:#fff;margin-top:72px;padding:56px 0 60px}
+.haiben{display:grid;gap:28px;margin-top:26px}
+.o2{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.full{grid-column:1/-1}
+label.l,legend{font-weight:600;display:block;margin-bottom:6px;padding:0}
+input[type=text],input[type=tel],input[type=number]{width:100%;font:600 18px/1.3 Onest;color:var(--ink);background:var(--bg);border:2px solid #7d838e;border-radius:14px;padding:12px 14px;min-height:50px;font-variant-numeric:tabular-nums}
+[aria-invalid=true]{border-color:#b52c00!important;box-shadow:0 0 0 2px #b52c00}
+.err{display:block;color:#a62900;font-weight:600;margin-top:5px}
+.err:empty{display:none}
+.tick{display:flex;gap:10px 24px;flex-wrap:wrap}
+.tick label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+input[type=checkbox],input[type=radio]{accent-color:var(--leaf);width:22px;height:22px;margin:0;flex:none}
+fieldset{border:0;padding:0;min-width:0}
+.to{background:var(--butter);border-radius:var(--r);padding:22px 22px 24px;align-self:start}
+.to dl{margin:16px 0 0}
+.to dl div{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:10px 0;border-top:2px solid var(--ink)}
+.to dt{font-weight:600}.to dd{margin:0;font-weight:600;text-align:right}
+.to small{grid-column:1/-1;font-size:15px}
+.to output{border-top:2px solid var(--ink);display:block;padding-top:12px;margin-bottom:14px}
+.to .n{font-size:clamp(40px,11.4vw,58px);display:block}
+.to .duoi{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px}
+
+/* Pricing: dark band, one slider for the number of rooms */
+.gia{background:var(--ink);color:#fff;padding:60px 0 64px}
+.gia output{display:block;margin:22px 0 8px}
+.gia output .n{font-size:clamp(52px,15vw,96px);line-height:1.1;display:block;color:var(--butter)}
+.gia output p{font-size:18px}
+.doi{display:inline-flex;background:#363b45;border-radius:99px;padding:5px;margin-top:20px}
+.doi label{cursor:pointer;position:relative}
+.doi input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.doi span{display:block;padding:10px 18px 11px;border-radius:99px;font-weight:600}
+.doi input:checked+span{background:#fff;color:var(--ink)}
+.doi input:focus-visible+span{outline:3px solid var(--butter);outline-offset:3px}
+.gia label.l{font-size:20px;margin-top:22px}
+input[type=range]{appearance:none;width:100%;height:46px;background:none;margin:0;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:9px;background:linear-gradient(90deg,var(--sky) 5.8%,var(--butter) 0 26.8%,var(--orange) 0 58.4%,#8fd3ae 0)}
+input[type=range]::-moz-range-track{height:16px;border-radius:9px;background:linear-gradient(90deg,var(--sky) 5.8%,var(--butter) 0 26.8%,var(--orange) 0 58.4%,#8fd3ae 0)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:38px;height:38px;margin-top:-11px;border-radius:50%;background:#fff;border:9px solid var(--ink);box-shadow:0 0 0 3px #fff}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:9px solid var(--ink)}
+.goi{margin-top:20px}
+.goi tr[data-on]{background:#363b45}
+table{width:100%;border-collapse:collapse}
+.goi th,.goi td{text-align:left;padding:13px 10px;border-top:2px solid #363b45}
+.goi th:first-child{border-radius:12px 0 0 12px}.goi td:last-child{border-radius:0 12px 12px 0}
+.goi th{font-weight:600}.goi thead th{font-size:15px;border:0}
+.goi td:last-child,.goi th:last-child{text-align:right}
+.goi i{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:9px}
+.gia .kem{margin-top:22px;max-width:62ch}
+
+/* Excel: a real sheet, columns matched to field names */
+.sheet{overflow-x:auto;background:#fff;border-radius:var(--r);padding:0 0 6px;margin-top:22px}
+.sheet table{min-width:520px;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{padding:11px 14px;text-align:left;border-left:2px solid var(--bg);border-top:2px solid var(--bg);white-space:nowrap}
+.sheet tr>*:first-child{border-left:0}
+.sheet thead tr:first-child th{border-top:0;background:var(--c);font-weight:600}
+.sheet tbody tr:first-child td{font-weight:600}
+.sheet .bo{color:#5b616c}
+.buoc{display:grid;gap:18px;margin-top:26px;counter-reset:b}
+.buoc li{counter-increment:b;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.buoc li::before{content:counter(b);font:800 20px/44px Onest;text-align:center;width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff}
+.buoc b{font-weight:600;font-size:18px;display:block}
+
+.khoa{background:var(--leaf);color:#fff;margin-top:72px;padding:58px 0 62px}
+.khoa dl{display:grid;gap:22px;margin-top:26px}
+.khoa dt{font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.25}
+.khoa dd{margin:6px 0 0;max-width:52ch}
+.khoa :focus-visible{outline-color:#fff}
+
+details{border-top:2px solid #c3c9d0}
+details:last-child{border-bottom:2px solid #c3c9d0}
+.hoi h2{margin-bottom:18px}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:16px 40px 17px 0;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:25px;width:18px;height:3px;background:var(--ink);box-shadow:0 0 0 0 var(--ink)}
+summary::before{content:"";position:absolute;right:13.5px;top:17.5px;width:3px;height:18px;background:var(--ink)}
+[open] summary::before{display:none}
+details p{padding:0 30px 20px 0;max-width:64ch}
+
+.thu{background:var(--sky);border-radius:32px;margin-top:64px;padding:28px 20px 30px;display:grid;gap:26px}
+.thu ul{margin-top:16px;display:grid;gap:8px}
+.thu li{padding-left:28px;position:relative}
+.thu li::before{content:"";position:absolute;left:2px;top:5px;width:8px;height:13px;border:solid var(--leaf);border-width:0 4px 4px 0;transform:rotate(40deg)}
+.thu input[type=text],.thu input[type=tel],.thu input[type=number]{background:#fff}
+.xong .n{font-size:34px}.xong p{margin-top:10px}
+footer{padding:38px 8px 40px;display:grid;gap:16px}
+footer a{display:inline-block;line-height:44px}
+
+@media (min-width:860px){
+  .wrap{padding:0 24px}
+  header button{display:none}
+  header nav{width:auto}
+  header ul{display:flex;background:none;padding:0;margin:0;gap:26px}
+  header li a{padding:10px 0}
+  header li:last-child a{background:var(--ink);color:#fff;border-radius:99px;padding:10px 20px}
+  .dau{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:end;padding:34px 8px 34px}
+  .dau p{margin-top:0}
+  .khay{grid-template-columns:repeat(10,1fr) 290px;grid-template-rows:196px 70px 196px}
+  .phong{min-height:0}
+  .phong:nth-of-type(1),.phong:nth-of-type(3),.phong:nth-of-type(6),.phong:nth-of-type(8){grid-column:span 3}
+  .phong:nth-of-type(2),.phong:nth-of-type(4),.phong:nth-of-type(5),.phong:nth-of-type(7){grid-column:span 2}
+  .loi{grid-column:1/11;grid-row:2;height:auto}
+  .xem{grid-column:11;grid-row:1/4;padding:24px}
+  .khay>*{order:0!important}.xem .n{font-size:41px}
+  .muc{padding-top:96px}
+  .bento{grid-template-columns:repeat(12,1fr);grid-template-areas:"a a a a a a a b b b b b" "c c c c c d d d d e e e" "c c c c c f f f f f f f";margin-top:32px}
+  .t{grid-column:auto;padding:24px}
+  .a{grid-area:a}.b{grid-area:b}.c{grid-area:c}.d{grid-area:d}.e{grid-area:e}.f{grid-area:f}
+  .t h3{font-size:26px}.c h3{font-size:32px}
+  .cot{height:300px;font-size:15px}.cot i{height:calc(var(--h)*2px)}
+  .sua{grid-template-columns:150px 1fr;gap:22px}.sua svg{width:150px}
+  .tinh{padding:84px 0 88px;margin-top:100px}
+  .haiben{grid-template-columns:1.15fr 1fr;gap:64px;margin-top:36px}
+  .o2{gap:20px 16px}
+  .to{padding:30px 32px 32px}
+  .gia{padding:84px 0 90px}
+  .gia .hai{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:end}
+  .excel{display:grid;grid-template-columns:1fr 1.5fr;gap:20px 60px;align-items:center}
+  .excel>div:first-child{align-self:end}.excel .sheet{grid-column:2;grid-row:1/3}.excel .buoc{align-self:start;margin-top:6px}
+  .khoa{margin-top:100px;padding:84px 0 88px}
+  .khoa .wrap{display:grid;grid-template-columns:1fr 1.9fr;gap:60px}
+  .khoa dl{grid-template-columns:1fr 1fr;gap:34px 44px;margin:6px 0 0}
+  .hoi{display:grid;grid-template-columns:1.9fr 1fr;gap:60px}.hoi h2{order:2;text-align:right}
+  .thu{grid-template-columns:1fr 1.25fr;gap:64px;padding:52px;margin-top:96px}
+  footer{grid-template-columns:1.4fr 1.2fr 1fr;gap:40px;padding:48px 8px 52px}footer a{margin-top:-10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#dau"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#16181d"/><rect x="4" y="4" width="13" height="10" rx="3" fill="#fff"/><rect x="19" y="4" width="7" height="10" rx="3" fill="#ffd75e"/><rect x="4" y="16" width="7" height="10" rx="3" fill="#ff7a3c"/><rect x="13" y="16" width="13" height="10" rx="3" fill="#bfe0ff"/></svg>Trọ Gọn</a>
+  <button type="button" aria-expanded="false" aria-controls="muc">Menu</button>
+  <nav aria-label="Main"><ul id="muc"><li><a href="#tinhnang">Features</a></li><li><a href="#hoadon">Try a bill</a></li><li><a href="#gia">Pricing</a></li><li><a href="#excel">Moving from Excel</a></li><li><a href="#hoi">Q&amp;A</a></li><li><a href="#thu">Free trial</a></li></ul></nav>
+</div></header>
+
+<main id="dau">
+<div class="wrap">
+  <div class="dau">
+    <h1>Bill every room for power and water in one evening</h1>
+    <div><p>Trọ Gọn is a phone app for landlords with 5 to 100 rented rooms. Record the meters, make a bill for each room, remind tenants to pay. From 59,000₫ a month.</p>
+    <a class="btn" href="#thu">Try it free for 30 days</a><small>No bank card needed. Tap a room below to see how it works.</small></div>
+  </div>
+  <div class="khay toi" id="khay" role="group" aria-label="Ground floor plan, seen from above"><div class="xem" id="xem" aria-live="polite"></div></div>
+</div>
+
+<section class="muc" id="tinhnang"><div class="wrap">
+  <div class="in"><h2>Leave the <span style="white-space:nowrap">month-end</span> jobs to the app</h2><p class="d">Every plan has all six of these. Only the number of rooms differs.</p></div>
+  <div class="bento">
+    <article class="t a"><div><h3>Record readings right at the meter</h3><p>Walk round the building and type in the new numbers. If a room uses one and a half times last month's amount, the app asks you to check.</p></div>
+      <ul class="ds so"><li><b>Rm 101</b><i style="--c:var(--leaf);--w:44%"></i><span>87 kWh</span></li><li><b>Rm 102</b><i style="--c:var(--leaf);--w:31%"></i><span>62 kWh</span></li><li><b>Rm 103</b><i style="--c:var(--orange);--w:92%"></i><span>184 kWh, check</span></li><li><b>Rm 105</b><i style="--c:var(--leaf);--w:0%"></i><span class="o">empty</span></li></ul></article>
+    <article class="t b" style="background:var(--butter)"><div><h3>Payment reminders without the awkwardness</h3><p>The app writes the message, you send it by Zalo (chat app) or SMS.</p></div>
+      <div class="tin"><p>Hi Thu, the December bill for room 104 is 2,638,500₫, due on the 5th.</p><p class="ta">I've just sent it, thanks</p><small>3 days late: a second reminder is ready</small></div></article>
+    <article class="t c" style="background:var(--sky)"><div><h3>A ledger that shows what is left this month</h3><p>Income less electricity, water and repairs. In millions of&nbsp;₫, for a sample 8-room building.</p></div>
+      <ol class="cot so" id="cot"></ol></article>
+    <article class="t d nua"><h3>Contracts ending soon</h3><ul class="lich so"><li class="den"><b>Rm 102</b>Jan</li><li><b>Rm 101</b>Mar</li><li><b>Rm 108</b>May</li><li><b>Rm 104</b>Jun</li></ul></article>
+    <article class="t e nua" style="background:var(--orange)"><h3>Print the tenant registration form</h3><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="22" width="76" height="86" rx="8" fill="#fff"/><path d="M34 16H70M34 32H86M34 44H86M34 56H62" stroke="#16181d" stroke-width="5" stroke-linecap="round"/><rect x="70" y="54" width="18" height="20" rx="4" fill="#bfe0ff"/></svg></article>
+    <article class="t f"><div class="sua"><svg viewBox="0 0 150 120" aria-hidden="true"><rect width="150" height="120" fill="#bfe0ff"/><path d="M0 34H62V22H88V52H104V66H72V50H0Z" fill="#8a909b"/><rect x="66" y="8" width="18" height="16" rx="4" fill="#ff7a3c"/><path d="M88 78q10 14 0 20-10-6 0-20zM88 102q7 9 0 14-7-5 0-14z" fill="#0d6f43"/></svg><div><h3>Tenants report faults, the caretaker gets them</h3><p>Rm 106: dripping tap, photo sent at 8:12.</p></div></div>
+      <ul class="quyen"><li>Caretaker can record meters <i></i></li><li class="tat">Caretaker can see income <i></i></li></ul></article>
+  </div>
+</div></section>
+
+<section class="tinh" id="hoadon"><div class="wrap"><div class="in">
+  <h2>Try making a bill for one room</h2>
+  <div class="haiben">
+    <form id="hd" class="o2" novalidate>
+      <div class="full"><label class="l" for="phong">Monthly rent</label><input type="text" inputmode="numeric" id="phong" value="2,200,000" data-tien></div>
+      <div><label class="l" for="dc">Electricity, last month</label><input type="number" id="dc" value="1284" min="0"></div>
+      <div><label class="l" for="dm">Electricity, this month</label><input type="number" id="dm" value="1371" min="0"></div>
+      <div class="full"><label class="l" for="dg">Electricity price per kWh</label><input type="text" inputmode="numeric" id="dg" value="3,500" data-tien></div>
+      <div><label class="l" for="nc">Water, last month</label><input type="number" id="nc" value="212" min="0"></div>
+      <div><label class="l" for="nm">Water, this month</label><input type="number" id="nm" value="218" min="0"></div>
+      <div class="full"><label class="l" for="ng">Water price per m³</label><input type="text" inputmode="numeric" id="ng" value="18,000" data-tien></div>
+      <fieldset class="full"><legend>Extras</legend><div class="tick"><label><input type="checkbox" value="80000" data-ten="Wi-Fi" checked>Wi-Fi 80,000₫</label><label><input type="checkbox" value="20000" data-ten="Rubbish" checked>Rubbish 20,000₫</label><label><input type="checkbox" value="100000" data-ten="Parking">Parking 100,000₫</label></div></fieldset>
+    </form>
+    <div class="to">
+      <h3>Bill for room 101, December</h3>
+      <dl class="so" id="dong"></dl>
+      <output for="phong dc dm dg nc nm ng" aria-live="polite"><span class="n so" id="tong"></span></output>
+      <div class="duoi"><button type="button" class="btn den" id="chep">Copy as a message</button><span id="chepxong" role="status"></span></div>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="gia toi" id="gia"><div class="wrap"><div class="in">
+  <div class="hai"><div>
+    <h2>Pay for the rooms you have</h2>
+    <div class="doi" role="radiogroup" aria-label="Billing period"><label><input type="radio" name="ky" value="1" checked><span>Monthly</span></label><label><input type="radio" name="ky" value="10"><span>Yearly, 2 months off</span></label></div>
+    <label class="l" for="sp">I have <span id="spn">24</span> rooms</label>
+    <input type="range" id="sp" min="5" max="100" value="24">
+    <output for="sp" aria-live="polite"><span class="n so" id="tiengoi"></span><p id="cau"></p></output>
+  </div>
+  <div class="goi"><table class="so"><thead><tr><th scope="col">Plan</th><th scope="col">Rooms</th><th scope="col" id="coltien">Per month</th></tr></thead><tbody id="bang"></tbody></table></div></div>
+  <p class="kem">Every plan has all features and unlimited shared users. With more than 100 rooms, call 090&nbsp;000&nbsp;00&nbsp;70 for a quote. On monthly billing you can stop at any time.</p>
+</div></div></section>
+
+<section class="muc" id="excel"><div class="wrap"><div class="in excel">
+  <div><h2>Using Excel now? Drop the whole file in</h2><p class="d">Column names can be anything. You just tell the app which column is the room and which is the money.</p></div>
+  <div class="sheet" tabindex="0" role="region" aria-label="Example of a landlord's Excel sheet"><table>
+    <thead><tr><th style="--c:var(--sky)">Room</th><th style="--c:var(--butter)">Tenant</th><th style="--c:#ffb48f">Rent</th><th style="--c:#a8dcc0">Electricity</th><th style="--c:#fff" class="bo">Skip</th></tr></thead>
+    <tbody><tr><td>room</td><td>tenant name</td><td>price</td><td>elec nov</td><td class="bo">notes</td></tr><tr><td>101</td><td>Bảo, Khang</td><td>2200000</td><td>1284</td><td class="bo">Wave motorbike</td></tr><tr><td>102</td><td>Diễm</td><td>1900000</td><td>877</td><td class="bo"></td></tr><tr><td>103</td><td>Tú's family</td><td>2400000</td><td>2310</td><td class="bo">small child</td></tr><tr><td>104</td><td>Thu</td><td>2200000</td><td>1502</td><td class="bo">1 month deposit</td></tr></tbody>
+  </table></div>
+  <ol class="buoc"><li><div><b>Send the file</b>An xlsx or csv file, or a photo of a clearly written notebook.</div></li><li><div><b>Match the columns</b>The app guesses first and you correct it. A 30-room file takes about ten minutes.</div></li><li><div><b>Run both for a month</b>Keep the old records to compare. If anything is off, we call and fix it with you.</div></li></ol>
+</div></div></section>
+
+<section class="khoa" id="khoa"><div class="wrap"><h2 class="in">The data is yours, not Trọ Gọn's</h2>
+  <dl class="in"><div><dt>Download it at any time</dt><dd>One button exports every room, tenant and bill to Excel. If you stop using it, the data is erased for good after 30 days.</dd></div>
+  <div><dt>Tenants' documents are kept private</dt><dd>Only the landlord can open ID card photos. The caretaker sees just the name and room number.</dd></div>
+  <div><dt>Lose your phone, keep your records</dt><dd>The server backs up every night and keeps the last 30 copies. Sign in on a new phone and it is all there.</dd></div>
+  <div><dt>Our staff can't just look</dt><dd>When you need help, we can get in only after you tap Allow, and access switches off after 24 hours.</dd></div></dl>
+</div></section>
+
+<section class="muc" id="hoi"><div class="wrap"><div class="in hoi">
+  <h2>Landlords often ask</h2>
+  <div>
+    <details open><summary>I'm not young any more. Is it hard to use?</summary><p>The text is large and each screen does one thing. In the first week someone phones to guide you step by step, as many times as you like.</p></details>
+    <details><summary>Can it handle tiered electricity prices?</summary><p>Yes. Set one price for every kWh, or enter each tier, where the rate rises with use. Water is the same: charge by the cubic metre or per person.</p></details>
+    <details><summary>Do tenants need to install the app?</summary><p>No. They get a message with a link to the bill and your bank transfer code. The money goes straight to your account. Trọ Gọn never holds it.</p></details>
+    <details><summary>What happens after the 30 days?</summary><p>You can still view and download your data, you just can't make new bills. Nothing is charged, because we never ask for a card.</p></details>
+    <details><summary>What if I have two buildings in different places?</summary><p>Add all the rooms together on one plan. In the app, each building has its own floor plan and ledger.</p></details>
+  </div>
+</div></div></section>
+
+<div class="wrap"><section class="thu" id="thu">
+  <div><h2>Free for 30 days</h2><ul><li>Every feature, up to 100 rooms</li><li>We import your Excel file in the first week</li><li>Phone guidance, 8:00 to 20:00</li></ul></div>
+  <form id="dk" class="o2" novalidate>
+    <div class="full"><label class="l" for="ten">Your name</label><input type="text" id="ten" autocomplete="name"></div>
+    <div><label class="l" for="dt">Phone</label><input type="tel" id="dt" autocomplete="tel"></div>
+    <div><label class="l" for="sl">Rooms</label><input type="number" id="sl" value="24" min="1"></div>
+    <fieldset class="full"><legend>What you use now</legend><div class="tick"><label><input type="radio" name="ghi" checked>Notebook</label><label><input type="radio" name="ghi">Excel</label><label><input type="radio" name="ghi">Other software</label></div></fieldset>
+    <div class="full"><button class="btn" type="submit">Open a trial account</button></div>
+  </form>
+</section>
+<footer><div><b class="n" style="font-size:24px">Trọ Gọn</b><p>Software for managing rented rooms, made in Ho Chi Minh City</p></div><p>70 Đường Số Nhà, Dãy Trọ ward<br>Monday to Saturday, 8:00 to 20:00</p><p><b><a href="tel:0900000070">090 000 00 70</a></b><br>Call or text, a person will answer</p></footer></div>
+</main>
+
+<script>
+const $=i=>document.getElementById(i), tien=n=>Math.round(n).toLocaleString('en-GB')+'₫';
+/* ---------- Furniture seen from above, drawn in a 200 x 116 frame ---------- */
+const at=(x,y,g,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})">${g}</g>`, R=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`, C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const giuong=(c,w=46)=>R(0,0,w,84,8,'#c9a57f')+R(3,3,w-6,78,6,'#fff')+(w>50?R(8,7,w/2-11,16,5,'#dfe5ea')+R(w/2+3,7,w/2-11,16,5,'#dfe5ea'):R(9,7,w-18,16,5,'#dfe5ea'))+`<path d="M3 34H${w-3}V75a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Z" fill="${c}"/><path d="M3 34H${w-3}V44H3Z" fill="#fff" opacity=".45"/>`;
+const ban=(c='#e0b98d')=>R(0,0,54,28,5,c)+R(15,4,24,15,3,'#16181d')+R(17,6,20,9,2,'#bfe0ff')+R(44,5,6,9,2,'#ff7a3c')+R(17,32,20,16,7,'#5b616c');
+const nguoi=(ao,toc='#16181d')=>`<ellipse rx="17" ry="10" fill="${ao}"/>`+C(0,-1,8.5,'#f1c9a0')+`<path d="M-9-1a9 9 0 0 1 18 0q-4-4-9-3-5-1-9 3Z" fill="${toc}"/>`;
+const bep=R(0,0,62,22,5,'#aab1bb')+C(16,11,8,'#16181d')+C(16,11,5,'#ff7a3c')+C(42,11,9,'#16181d')+R(50,9,16,4,2,'#16181d')+C(42,11,5,'#ffd75e');
+const tu=R(0,0,24,52,4,'#a9764c')+R(3,3,18,22,2,'#c08b5e')+R(3,27,18,22,2,'#c08b5e');
+const cay=R(-8,-8,16,16,5,'#a9764c')+[0,60,120,180,240,300].map(a=>`<ellipse rx="4.500" ry="10" cy="-8" fill="${a%120?'#0d6f43':'#3b9a69'}" transform="rotate(${a})"/>`).join('');
+const quat=C(0,0,13,'#fff')+[0,120,240].map(a=>`<ellipse cy="-6" rx="4" ry="6.500" fill="#7fbdf3" transform="rotate(${a})"/>`).join('')+C(0,0,3,'#16181d');
+const meo=`<ellipse rx="13" ry="9" fill="#ff7a3c"/>`+C(-12,-5,7,'#ff7a3c')+`<path d="M-18-9-17-15-12-11ZM-9-11-5-15-5-8Z" fill="#ff7a3c"/><path d="M12 2q10 0 8-10" stroke="#ff7a3c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-2-8V-1M4-8V-1" stroke="#c2501c" stroke-width="2.500"/>`;
+const dan=`<path d="M-7-26h4v-26h6v26h4q9 5 5 14 6 14-12 14T-12-12q-4-9 5-14Z" fill="#a9764c"/>`+C(0,-12,5,'#16181d');
+const phoi=`<path d="M0 0H84" stroke="#16181d" stroke-width="2.500"/>`+[['#ff7a3c',6],['#fff',32],['#7fbdf3',58]].map(([c,x])=>`<path d="M${x} 0H${x+20}L${x+25} 8 ${x+20} 12V24H${x}V12L${x-5} 8Z" fill="${c}"/>`).join('');
+const xe=c=>`<g><rect x="-6" y="-30" width="12" height="14" rx="5" fill="#16181d"/><rect x="-6" y="14" width="12" height="17" rx="5" fill="#16181d"/><path d="M-9-14Q0-22 9-14L10 14Q0 24-10 14Z" fill="${c}"/><rect x="-7" y="-1" width="14" height="22" rx="6" fill="#16181d"/><path d="M-15-17H15" stroke="#aab1bb" stroke-width="4" stroke-linecap="round"/>${C(0,-20,3.500,'#ffd75e')}</g>`;
+const tham=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+const mau={dong:['#fff','Paid'],no:['#ffa070','Unpaid'],trong:['#dfe3e7','Empty'],sua:['#ffd75e','Repair']};
+const phong=[
+  ['101','Bảo, Khang',[2200000,87,6],'dong','Lease to March 2027','Paid 2 December',at(8,12,giuong('#0d6f43'))+at(60,12,giuong('#7fbdf3'))+tham(150,82,34,20,'#e9ecef')+at(140,6,ban())+at(152,80,nguoi('#ff7a3c'))+at(122,60,quat)],
+  ['102','Diễm',[1900000,62,4],'no','Lease to January 2027','3 days late',at(20,14,giuong('#fff0b8',50))+at(96,8,tu)+at(136,14,ban())+at(108,86,meo)+at(172,88,cay)+at(44,16,C(0,2,8,'#f1c9a0')+`<path d="M-9 4Q-10-9 0-9T9 4Q6-3 0-3T-9 4Z" fill="#5b2e16"/>`)],
+  ['103','Tú\'s family',[2400000,184,11],'dong','Lease to August 2027','Paid 1 December',at(6,14,giuong('#ff7a3c',74))+tham(122,76,34,26,'#bfe0ff')+at(130,6,bep)+at(110,72,nguoi('#0d6f43'))+at(140,84,`<g transform="scale(.72)">${nguoi('#ffd75e')}</g>`)+C(120,96,6,'#ff7a3c')+at(180,70,cay)+at(92,24,quat)],
+  ['104','Thu',[2200000,71,5],'dong','Lease to June 2027','Paid 3 December',at(14,14,giuong('#f7b48f'))+at(76,8,ban('#fff0c9'))+at(103,58,nguoi('#7fbdf3','#5b2e16'))+at(150,8,tu)+at(172,96,dan,20)+at(90,92,cay)],
+  ['105','Looking for a tenant',[2000000],'trong','Empty since 10 December','Listed at 2,000,000₫',`<path d="M20 20H180V100H20Z" fill="none" stroke="#8a909b" stroke-width="3" stroke-dasharray="9 8"/>`+at(92,60,`<circle r="13" fill="none" stroke="#16181d" stroke-width="7"/><path d="M13 0H46M34 0V11M45 0V13" stroke="#16181d" stroke-width="7" fill="none"/>`)],
+  ['106','Lộc, Phát',[2200000,54,5],'sua','Dripping tap','Plumber 28 December, 14:00',at(8,14,giuong('#16181d'))+at(60,14,giuong('#ff7a3c'))+at(124,6,bep)+`<path d="M196 40q-34-6-42 18-8 28 20 32 20 2 24-12Z" fill="#7fbdf3"/>`+at(180,56,R(-12,-10,24,20,6,'#fff')+C(0,0,4,'#aab1bb'))+at(126,84,nguoi('#0d6f43'))],
+  ['107','Yến',[1900000,48,4],'dong','Lease to November 2027','Paid 2 December',tham(118,80,36,22,'#ffd9c4')+at(18,14,giuong('#a8dcc0',48))+at(92,12,phoi)+at(116,78,nguoi('#fff','#5b2e16'))+at(178,92,cay)],
+  ['108','Quân, Hải, Đạt',[2400000,120,9],'no','Lease to May 2027','1 day late',at(4,14,giuong('#0d6f43',42))+at(50,14,giuong('#7fbdf3',42))+at(96,14,giuong('#fff0b8',42))+at(144,6,ban())+at(171,48,nguoi('#16181d'))+at(160,96,quat)]];
+$('xem').insertAdjacentHTML('beforebegin',phong.map(([p,t,,s,,,ve],i)=>`<button type="button" class="phong" data-i="${i}" style="--c:${mau[s][0]}"><svg viewBox="0 0 200 116" aria-hidden="true">${ve}</svg><span><b>Rm ${p}</b>${mau[s][1]}</span></button>${i==3?`<div class="loi" aria-hidden="true"><svg viewBox="0 0 860 74" preserveAspectRatio="xMinYMid slice"><path d="M0 37H860" stroke="#5b616c" stroke-width="3" stroke-dasharray="20 14"/>${[['#ff7a3c',36],['#bfe0ff',84],['#fff',132],['#ffd75e',190],['#3b9a69',238],['#ff7a3c',560],['#fff',606]].map(([c,x],k)=>at(x,37,xe(c),k%3*7-6)).join('')}${at(330,38,cay)}${at(430,40,nguoi('#ffd75e'),90)}${at(478,42,R(-14,-10,28,20,4,'#c9a57f')+R(-14,-2,28,4,0,'#a9764c'))}${at(690,37,cay)}${[0,1,2,3,4,5].map(k=>R(752+k*18,8,14,58,3,k%2?'#aab1bb':'#c9ced5')).join('')}</svg></div>`:''}`).join(''));
+const nut=[...document.querySelectorAll('.phong')];
+const xem=i=>{ const [p,t,g,s,a,b]=phong[i]; nut.forEach((n,k)=>n.setAttribute('aria-pressed',k==i));
+  $('xem').innerHTML=`<div><h3>Room ${p}</h3><p>${t}</p></div><span class="tt" style="--c:${mau[s][0]=='#fff'?'#a8dcc0':mau[s][0]}">${mau[s][1]}</span><div><div class="n so">${tien(g[0]+(g[1]?g[1]*3500+g[2]*18000+1e5:0))}</div>${g[1]?`<dl class="so ct"><dt>Rent</dt><dd>${tien(g[0])}</dd><dt>Power ${g[1]} kWh</dt><dd>${tien(g[1]*3500)}</dd><dt>Water ${g[2]} m³</dt><dd>${tien(g[2]*18000)}</dd><dt>Wi-Fi, rubbish</dt><dd>100,000₫</dd></dl>`:''}</div><dl><dt>${s=='trong'?'Rent':'December'}</dt><dd>${b}</dd><dt>Note</dt><dd>${a}</dd></dl>`; };
+/* On phones the detail cell sits right below the tapped row; keep the tapped room still */
+nut.forEach((n,i)=>{ n.style.order=i*10; n.onclick=()=>{ const y=n.getBoundingClientRect().top; xem(i); $('xem').style.order=(i|1)*10+1; scrollBy({top:n.getBoundingClientRect().top-y,behavior:'instant'}); }; }); document.querySelector('.loi').style.order=32; $('xem').style.order=11; xem(0);
+
+$('cot').innerHTML=[['Jul',13.2],['Aug',12.6],['Sep',14.1],['Oct',14.8],['Nov',12.9],['Dec',15.4]].map(([t,v])=>`<li>${v}<i style="--h:${v*7.4}"></i>${t}</li>`).join('');
+
+/* ---------- Bill ---------- */
+const baoLoi=(o,t)=>{ let e=$(o.id+'-loi'); if(!e){ if(!t) return; e=document.createElement('span'); e.className='err'; e.id=o.id+'-loi'; o.after(e); o.setAttribute('aria-describedby',e.id); } e.textContent=t; o.setAttribute('aria-invalid',!!t); };
+const dongTien=i=>+$(i).value.replace(/\D/g,'');
+let tin='';
+const hoaDon=()=>{ let sai=false; const so=(cu,moi,ten)=>{ const a=$(cu), b=$(moi); const t=a.value===''||b.value===''?'Fill in both readings.':+b.value<+a.value?`This is lower than last month (${a.value}).`:''; baoLoi(b,t); if(t) sai=true; return b.value-a.value; };
+  const d=so('dc','dm'), n=so('nc','nm'), them=[...$('hd').querySelectorAll(':checked')], P=dongTien('phong'), dg=dongTien('dg'), ng=dongTien('ng');
+  $('chep').disabled=sai; $('chep').style.opacity=sai?.45:''; $('chepxong').textContent='';
+  if(sai){ $('tong').textContent='Not yet'; $('dong').innerHTML=''; return; }
+  const ds=[['Rent',P],['Electricity',d*dg,`${d.toLocaleString('en-GB')} kWh x ${tien(dg)}`],['Water',n*ng,`${n.toLocaleString('en-GB')} m³ x ${tien(ng)}`],...them.map(o=>[o.dataset.ten,+o.value])], T=ds.reduce((a,x)=>a+x[1],0);
+  $('dong').innerHTML=ds.map(([t,v,c])=>`<div><dt>${t}</dt><dd>${tien(v)}</dd>${c?`<small>${c}</small>`:''}</div>`).join(''); $('tong').textContent=tien(T);
+  tin=`Room 101, December: `+ds.map(([t,v,c])=>`${t=='Wi-Fi'?t:t.toLowerCase()} ${tien(v)}${c?` (${c})`:''}`).join(', ')+`. Total ${tien(T)}, due on the 5th.`; };
+$('hd').oninput=e=>{ if('tien' in e.target.dataset){ const v=e.target.value.replace(/\D/g,'').slice(0,9); e.target.value=v?(+v).toLocaleString('en-GB'):''; } hoaDon(); };
+$('hd').onsubmit=e=>e.preventDefault();
+$('chep').onclick=async()=>{ try{ await navigator.clipboard.writeText(tin); $('chepxong').textContent='Copied. Paste it into Zalo to send.'; }catch{ $('chepxong').textContent=tin; } };
+
+/* ---------- Pricing ---------- */
+const goi=[['Small',10,59000,'var(--sky)'],['Medium',30,119000,'var(--butter)'],['Large',60,199000,'var(--orange)'],['Extra large',100,299000,'#8fd3ae']];
+const gia=()=>{ const n=+$('sp').value, k=+document.querySelector('[name=ky]:checked').value, i=goi.findIndex(g=>n<=g[1]), g=goi[i], nam=k==10;
+  $('spn').textContent=n; $('sl').value=n; $('tiengoi').textContent=tien(g[2]*k); $('coltien').textContent=nam?'Per year':'Per month';
+  $('cau').textContent=nam?`${g[0]} plan, one payment for 12 months, ${tien(g[2]*2)} less than paying monthly.`:`${g[0]} plan, per month. That is about ${tien(g[2]/n)} a room.`;
+  $('bang').innerHTML=goi.map(([t,m,p,c],j)=>`<tr${j==i?' data-on':''}><th scope="row"><i style="--c:${c}"></i>${t}</th><td>${j?goi[j-1][1]+1:5} to ${m}</td><td>${tien(p*k)}</td></tr>`).join(''); };
+$('gia').oninput=gia; hoaDon(); gia();
+
+/* ---------- Sign-up ---------- */
+$('dk').onsubmit=e=>{ e.preventDefault(); const n=+$('sl').value; const loi=[[$('ten'),$('ten').value.trim()?'':'Please tell us your name.'],[$('dt'),/^0\d{9}$/.test($('dt').value.replace(/[\s.]/g,''))?'':'Enter 10 digits, starting with 0.'],[$('sl'),!(n>=1)?'Enter the number of rooms.':n>100?'For more than 100 rooms, please call 090 000 00 70.':'']];
+  loi.forEach(l=>baoLoi(...l)); const s=loi.find(l=>l[1]); if(s) return s[0].focus();
+  const d=document.createElement('div'); d.className='xong'; d.tabIndex=-1; d.setAttribute('role','status'); d.innerHTML='<h3 class="n">All done</h3><p></p><p>This is a sample page, so nothing has been sent.</p>'; d.children[1].textContent=`Trial account for ${$('ten').value.trim()}, ${n} ${n==1?'room':'rooms'}. We will call ${$('dt').value} during working hours to guide you.`; e.target.replaceWith(d); d.focus(); };
+$('dk').oninput=e=>{ if(e.target.getAttribute('aria-invalid')=='true') baoLoi(e.target,''); };
+{ const b=document.querySelector('header button'), dong=m=>{ b.setAttribute('aria-expanded',m); b.textContent=m?'Close':'Menu'; $('muc').classList.toggle('mo',m); }; b.onclick=()=>dong(b.getAttribute('aria-expanded')!='true'); $('muc').onclick=()=>dong(false); document.addEventListener('keydown',e=>{ if(e.key=='Escape'&&b.getAttribute('aria-expanded')=='true'){ dong(false); b.focus(); } }); }
+/* Report the page height to the index.html catalogue */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-bento-grid', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

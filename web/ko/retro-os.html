@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cứu Máy | 컴퓨터 수리와 데이터 복구</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%23008080'/%3E%3Cpath fill='%23c0c0c0' stroke='%23000' d='M4.5 5.5h23v21h-23z'/%3E%3Cpath fill='%23000080' d='M6 7h20v6H6z'/%3E%3Cpath fill='%23fff' d='M8 15h16v9H8z'/%3E%3C/svg%3E">
+<meta name="description" content="Cứu Máy는 노트북과 데스크톱을 고치고 고장 난 드라이브에서 데이터를 되살려요. 자가 진단, 수리 가격, 접수증 조회, 방문 수거 예약까지 한곳에서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Nanum+Gothic:wght@400;700&display=swap">
+<style>
+:root{--face:#c0c0c0;--navy:#000080;
+  /* Raised and sunken edges: all the depth of the interface is in these two lines */
+  --out:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
+  --in:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #000;
+  --ranh:inset 1px 1px #808080,inset -1px -1px #fff}
+*{box-sizing:border-box;margin:0}
+html{background:#008080;scroll-behavior:smooth;scroll-padding-top:14px}
+body{font:400 16px/1.5 Tahoma,Verdana,Arimo,Gulim,Dotum,'Nanum Gothic',sans-serif;color:#000;background:#008080;overflow-x:clip}
+svg{shape-rendering:crispEdges;display:block;flex:none}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.desk{max-width:1320px;margin:0 auto;padding:14px 10px 26px;display:grid;gap:20px}
+
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.icons a{color:#fff;text-decoration:none;padding:6px 0;display:grid;justify-items:center;gap:5px;font-size:14px;line-height:1.25;text-align:center}
+.icons svg{width:48px;height:48px}
+.icons span{padding:1px 4px;border:1px dotted transparent}
+.icons a:focus-visible{outline:0}
+.icons a:hover span,.icons a:focus-visible span{background:var(--navy);border-color:#ffff80}
+
+/* Windows */
+.o{display:grid;gap:20px;min-width:0;align-content:start}
+.win{background:var(--face);box-shadow:var(--out);padding:4px;min-width:0;position:relative}
+.bar{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#5a5a5a,#707070);color:#fff;font-weight:700;padding:3px 3px 3px 6px;font-size:15px;user-select:none}
+.win.on .bar{background:linear-gradient(90deg,var(--navy),#1a67a8)}
+.bar svg{width:18px;height:18px}
+.bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{background:var(--face);color:#000;border:0;box-shadow:var(--out);width:44px;height:30px;padding:0;font:700 16px/1 Tahoma,Arimo,Gulim,Dotum,'Nanum Gothic',sans-serif;cursor:pointer;position:relative}
+.bar button::after{content:"";position:absolute;inset:-8px -4px}
+.gon>:not(.bar){display:none!important}
+.in{padding:18px 14px 16px}
+h1{font-size:30px;line-height:1.18;letter-spacing:-.01em}
+h2{font-size:23px;line-height:1.25}
+h2+p,h1+p{margin-top:8px}
+.btn{background:var(--face);color:#000;border:0;box-shadow:var(--out);cursor:pointer;padding:9px 18px 10px;min-width:104px;min-height:44px;text-decoration:none;display:inline-block;text-align:center}
+.btn:active{box-shadow:var(--in)}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-7px}
+.btn:disabled{color:#4a4a4a;text-shadow:1px 1px #fff;cursor:default}
+/* The default button has an extra black outline, as in old dialog boxes */
+.chinh{outline:2px solid #000;font-weight:700}.chinh:focus-visible{outline:2px solid #000;outline-offset:0;text-decoration:underline dotted}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.menu-bar{display:flex;flex-wrap:wrap;padding:2px 4px 0}
+.menu-bar a{color:#000;text-decoration:none;padding:8px 10px;min-height:42px}
+.menu-bar a:hover{background:var(--navy);color:#fff}
+.menu-bar u{text-underline-offset:3px}
+.status{display:flex;gap:3px;padding-top:4px;font-size:14px;flex-wrap:wrap}
+.status span{box-shadow:var(--ranh);padding:4px 8px;flex:1 1 auto}
+.canh{box-shadow:var(--in);padding:2px;background:#004c4c;overflow:hidden}
+canvas{display:block;flex:none;width:392px;height:224px;image-rendering:pixelated}
+.paper{background:#fff;box-shadow:var(--in);padding:14px 14px 16px;overflow-x:auto}
+
+/* Diagnosis box */
+.setup{display:grid}
+.side{background:#006a6a repeating-conic-gradient(#005c5c 0 25%,#006a6a 0 50%) 0 0/4px 4px;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:var(--in)}
+.side svg{width:56px;height:56px}.side h2{font-size:21px}
+.step{padding:16px 12px 10px;min-height:384px}
+.step h3{font-size:19px;line-height:1.3}
+.step h4{font-size:16px;margin-top:14px}
+.step ul{list-style:square;padding-left:20px}
+.pick{border:0;padding:0;margin-top:10px;min-width:0}
+.pick label{display:flex;gap:10px;align-items:center;padding:8px 4px;min-height:44px;cursor:pointer}
+.pick label:has(:focus-visible){outline:1px dotted #000}
+.pick input{appearance:none;flex:none;width:20px;height:20px;border-radius:50%;margin:0;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #000;cursor:pointer;outline:0}
+.pick input:checked{background:radial-gradient(circle,#000 0 4px,#fff 4.6px)}
+.pick label:has(:disabled){color:#4a4a4a;text-shadow:1px 1px #fff;cursor:default}
+.pick input:disabled{background:var(--face)}
+.nut{display:flex;justify-content:flex-end;gap:8px;padding:12px 10px 10px;border-top:1px solid #808080;box-shadow:inset 0 1px #fff}
+.gia{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
+.gia p{flex:1 1 150px;background:#fff;box-shadow:var(--in);padding:8px 12px}
+.gia b{display:block;font-size:18px;line-height:1.35}
+
+/* Tabbed price list */
+.tabs{display:flex;margin-top:16px;position:relative;z-index:1;padding-left:2px}
+.tabs button{background:var(--face);border:0;box-shadow:inset 1px 1px #fff,inset -1px 0 #000,inset -2px 0 #808080;padding:9px 8px;white-space:nowrap;min-height:44px;cursor:pointer;margin-bottom:-2px;flex:0 1 auto}
+.tabs [aria-selected=true]{font-weight:700;margin:-3px -2px -2px;padding-top:12px;padding-bottom:12px;z-index:2;position:relative}
+.tabs button:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+.trang{box-shadow:var(--out);padding:12px 10px}
+table{border-collapse:collapse;width:100%}
+.luoi{background:#fff;box-shadow:var(--in);padding:2px;overflow-x:auto}
+.luoi th,.luoi td{border:1px solid #c0c0c0;padding:9px 9px;text-align:left;vertical-align:top;font-weight:400}
+.luoi thead th{background:var(--face);box-shadow:inset 1px 1px #fff,inset -1px -1px #808080;font-weight:700;border-color:#808080}
+.luoi td{white-space:nowrap}.luoi td:nth-child(2){text-align:right;font-weight:700}
+
+/* Ticket look-up */
+.tim{display:flex;gap:8px;margin-top:14px;align-items:center}
+.f{background:#fff;border:0;box-shadow:var(--in);padding:10px 10px;min-height:44px;width:100%;display:block}
+.f:focus-visible,.f[aria-invalid=true]{outline:2px solid var(--navy);outline-offset:0}
+.f[aria-invalid=true]{outline-color:#b00000}
+.ma{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin-top:6px}
+.ma button{background:none;border:0;color:var(--navy);text-decoration:underline;padding:10px 0;min-height:44px;cursor:pointer}
+.buoc{margin-top:14px;padding:14px;background:#fff;box-shadow:var(--in)}
+.buoc li{display:grid;grid-template-columns:26px 1fr;padding:5px 0}
+.buoc li::before{content:"";width:14px;height:14px;margin-top:5px;background:#fff;box-shadow:var(--in)}
+.buoc .roi::before{background:#00803c}.buoc .dang::before{background:#ffe000}
+.buoc .dang{font-weight:700}.buoc .chua{color:#555}
+
+.msg{padding:18px 14px 16px;display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start}
+.warn{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid #000;color:#0000c0;font:700 28px/38px Georgia,serif;text-align:center}
+
+/* Disk block map */
+.cuu{display:grid;gap:18px;margin-top:14px}
+.dia{background:#fff;box-shadow:var(--in);padding:8px;display:grid;grid-template-columns:repeat(20,1fr);gap:2px}
+.dia i{aspect-ratio:1/1.25;border:1px solid #808080;background:#fff}
+.dia .a{background:#1a67a8}.dia .b{background:#ffe000}.dia .c{background:#d40000}.dia .d{background:#00a050}
+.chu{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px}
+.chu span::before{content:"";display:inline-block;width:13px;height:16px;border:1px solid #808080;background:var(--c);vertical-align:-3px;margin-right:6px}
+.pro{height:28px;box-shadow:var(--in);padding:4px;margin:12px 0 10px;background:#fff}
+.pro i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--navy) 0 13px,transparent 13px 16px)}
+
+.note{font:400 16px/1.6 'Courier New',Courier,GulimChe,Gulim,Dotum,'Nanum Gothic',monospace}
+.note h3{font:700 17px/1.5 Tahoma,Arimo,Gulim,Dotum,'Nanum Gothic',sans-serif}.note ul+h3{margin-top:14px}
+.note li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-family:Tahoma,Arimo,Gulim,Dotum,'Nanum Gothic',sans-serif}
+.note li b{white-space:nowrap}
+.note .kh li{display:list-item;list-style:"- ";margin-left:14px}
+
+/* Pick-up map: each block is a ward */
+.do{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#fff repeating-conic-gradient(#d8d8d8 0 25%,#fff 0 50%) 0 0/4px 4px;box-shadow:var(--in);padding:9px;margin-top:14px}
+.do button{background:#ffffd0;border:0;box-shadow:var(--out);min-height:78px;padding:6px 4px;cursor:pointer;line-height:1.3}
+.do button b{display:block}
+.do button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:var(--in)}
+.do button:disabled{background:var(--face);color:#444;cursor:default}
+.do .song{grid-column:1/-1;height:26px;background:#1a67a8 repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 26px) 0 11px/100% 2px no-repeat;color:#fff}
+.lcd{background:#000;color:#3dff5a;box-shadow:var(--in);font:700 17px/1.45 'Courier New',GulimChe,Gulim,Dotum,'Nanum Gothic',monospace;padding:10px 14px;margin-top:12px;min-height:69px;display:block}
+
+.hoi summary{font-weight:700;cursor:pointer;padding:9px 0;min-height:44px}.hoi details{border-top:1px solid #808080;box-shadow:inset 0 1px #fff;padding-bottom:4px}.hoi h2{margin-bottom:10px}.hoi p{padding-bottom:8px}
+
+/* Mail */
+.thu{display:grid;gap:12px}
+.thu .h{display:grid;gap:4px 12px}
+.thu label.k,.thu legend{font-weight:700;padding:0}
+.loi{color:#8e0000;font-weight:700;display:block}.loi:empty{display:none}
+.lich{display:grid;grid-template-columns:repeat(2,1fr)}
+#xong{background:#ffffd0;border:1px solid #000;padding:10px 12px}#xong:empty{display:none}
+
+footer{color:#fff;padding:4px 14px 30px;max-width:1320px;margin:0 auto}
+
+/* Taskbar */
+.task{position:sticky;bottom:0;background:var(--face);box-shadow:inset 0 1px #fff,inset 0 2px #dfdfdf;padding:5px 5px 4px;display:flex;gap:5px;z-index:99}
+.task>a,.start{background:var(--face);color:#000;border:0;box-shadow:var(--out);padding:6px 10px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:7px;text-decoration:none;min-width:0}
+.task svg{width:22px;height:22px}
+.start{font-weight:700;flex:none}.start[aria-expanded=true]{box-shadow:var(--in)}
+.task>a{display:none;flex:0 1 180px}
+.task>a[aria-current]{box-shadow:var(--in);background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px;font-weight:700}
+.gio{margin-left:auto;box-shadow:var(--ranh);padding:9px 12px;white-space:nowrap;font-size:15px}
+.start:focus-visible,.task a:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+.menu{position:absolute;left:4px;bottom:calc(100% - 2px);background:var(--face);box-shadow:var(--out);padding:4px 4px 4px 36px;width:268px}
+.menu::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:28px;background:linear-gradient(#1a67a8,var(--navy))}
+.menu a{display:flex;gap:12px;align-items:center;color:#000;text-decoration:none;padding:8px 10px;min-height:44px}
+.menu a:hover,.menu a:focus-visible{background:var(--navy);color:#fff;outline:0}
+.menu svg{width:26px;height:26px}
+
+@media (max-width:599px){.luoi thead{display:none}.luoi tr{display:flex;flex-wrap:wrap;justify-content:space-between;padding:9px 8px;gap:0 10px}.luoi tr+tr{border-top:1px solid #c0c0c0}.luoi th,.luoi td{border:0;padding:0}.luoi th{flex-basis:100%}.luoi .x{display:none}}
+@media (min-width:600px){.tabs button{padding-inline:14px}.setup{grid-template-columns:150px 1fr}.side{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:16px 14px}.side svg{width:112px;height:112px}
+  .thu .h.hai{grid-template-columns:1fr 1fr}.lich{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){
+  .desk{grid-template-columns:96px minmax(0,1fr);gap:22px;padding:22px 26px 44px 14px}
+  .icons{grid-template-columns:1fr;align-content:start;gap:8px;position:sticky;top:20px;align-self:start}
+  .khu{display:grid;align-items:start;grid-template-columns:repeat(24,minmax(0,1fr));gap:34px 26px}
+  canvas{width:588px;height:336px}
+  .in{padding:22px 22px 20px}
+  h1{font-size:38px}h2{font-size:26px}
+  .bar{cursor:grab;touch-action:none}
+  /* Offset windows with overlapping edges, like a screen with many windows open */
+  .c1{grid-column:1/15}.c1 .in{padding-right:40px}.c1 .status{padding-right:24px}.c2{grid-column:15/25;margin:64px 0 0 -48px;z-index:2}
+  footer{padding-left:132px}
+  .c3{grid-column:1/15}.c4{grid-column:15/25;margin-top:26px}
+  .c5{grid-column:3/25}
+  .c6{grid-column:1/12;margin-top:22px}.c7{grid-column:12/25}
+  .c4 .riengtu{margin:-6px 22px 0 -44px;z-index:3}
+  .cuu{grid-template-columns:270px 1fr;gap:26px}
+  .dia{grid-template-columns:repeat(30,1fr)}
+  .task>a{display:flex}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Korean: system fonts on purpose, Nanum Gothic when the machine has no Gulim or Dotum */
+body{word-break:keep-all;overflow-wrap:break-word;font-size:15px;line-height:1.6}
+h1{font-size:26px;line-height:1.32;text-wrap:balance}h2{font-size:21px;line-height:1.35}
+label[for=ma]{white-space:nowrap}
+@media (min-width:1000px){h1{font-size:33px}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="kho">
+  <symbol id="may" viewBox="0 0 16 16"><path fill="#000" d="M1 0h13v1h-13zM1 1h1v1h-1zM13 1h1v1h-1zM1 2h1v1h-1zM3 2h9v1h-9zM13 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM3 8h9v1h-9zM13 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM1 10h13v1h-13zM4 11h1v1h-1zM10 11h1v1h-1zM0 12h15v1h-15zM0 13h1v1h-1zM14 13h1v1h-1zM0 14h1v1h-1zM14 14h1v1h-1zM0 15h15v1h-15z"/><path fill="#c0c0c0" d="M2 1h11v1h-11zM2 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM2 9h8v1h-8zM11 9h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM1 14h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h2v1h-2z"/><path fill="#808080" d="M14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM5 11h5v1h-5z"/><path fill="#008080" d="M4 3h7v1h-7zM4 4h1v1h-1zM6 4h5v1h-5zM4 5h2v1h-2zM7 5h4v1h-4zM4 6h7v1h-7zM4 7h7v1h-7z"/><path fill="#fff" d="M5 4h1v1h-1zM6 5h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1z"/><path fill="#00a000" d="M10 9h1v1h-1z"/></symbol>
+  <symbol id="txt" viewBox="0 0 16 16"><path fill="#000" d="M3 0h1v1h-1zM5 0h1v1h-1zM7 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM1 1h13v1h-13zM1 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM10 11h4v1h-4zM1 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM1 13h1v1h-1zM10 13h2v1h-2zM1 14h10v1h-10z"/><path fill="#fff" d="M2 2h11v1h-11zM2 3h1v1h-1zM10 3h3v1h-3zM2 4h11v1h-11zM2 5h1v1h-1zM8 5h5v1h-5zM2 6h11v1h-11zM2 7h1v1h-1zM11 7h2v1h-2zM2 8h11v1h-11zM2 9h1v1h-1zM8 9h5v1h-5zM2 10h11v1h-11zM2 11h8v1h-8zM2 12h8v1h-8zM2 13h8v1h-8z"/><path fill="#808080" d="M14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM13 12h2v1h-2zM12 13h2v1h-2zM11 14h2v1h-2zM2 15h10v1h-10z"/><path fill="#000080" d="M3 3h7v1h-7zM3 5h5v1h-5zM3 7h8v1h-8zM3 9h5v1h-5z"/><path fill="#c0c0c0" d="M11 12h1v1h-1z"/></symbol>
+  <symbol id="gio" viewBox="0 0 16 16"><path fill="#000" d="M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM7 2h2v1h-2zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM7 8h5v1h-5zM13 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM7 13h2v1h-2zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z"/><path fill="#fff" d="M5 1h6v1h-6zM3 2h4v1h-4zM9 2h4v1h-4zM2 3h12v1h-12zM2 4h5v1h-5zM8 4h6v1h-6zM1 5h6v1h-6zM8 5h7v1h-7zM1 6h6v1h-6zM8 6h7v1h-7zM1 7h1v1h-1zM3 7h4v1h-4zM8 7h5v1h-5zM14 7h1v1h-1zM1 8h1v1h-1zM3 8h4v1h-4zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h14v1h-14zM1 10h14v1h-14zM2 11h12v1h-12zM2 12h12v1h-12zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z"/><path fill="#d40000" d="M7 4h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1z"/></symbol>
+</defs></svg>
+
+<main class="desk" id="dau">
+  <nav class="icons" aria-label="페이지 섹션">
+    <a href="#chan-doan"><svg aria-hidden="true"><use href="#kinh"/></svg><span>고장 진단</span></a>
+    <a href="#bang-gia"><svg aria-hidden="true"><use href="#txt"/></svg><span>가격표</span></a>
+    <a href="#theo-doi"><svg aria-hidden="true"><use href="#phieu"/></svg><span>수리 조회</span></a>
+    <a href="#cuu-du-lieu"><svg aria-hidden="true"><use href="#ocung"/></svg><span>데이터 복구</span></a>
+    <a href="#bao-hanh"><svg aria-hidden="true"><use href="#khien"/></svg><span>보증</span></a>
+    <a href="#tan-noi"><svg aria-hidden="true"><use href="#xe"/></svg><span>방문 수거</span></a>
+    <a href="#lien-he"><svg aria-hidden="true"><use href="#thu"/></svg><span>수리 예약</span></a>
+  </nav>
+
+  <div class="khu o">
+    <section class="win on c1" data-ten="Cứu Máy">
+      <div class="bar"><svg aria-hidden="true"><use href="#may"/></svg><span>Cứu Máy - 컴퓨터 수리점</span></div>
+      <nav class="menu-bar" aria-label="창 메뉴"><a href="#bang-gia">가격(<u>P</u>)</a><a href="#cuu-du-lieu">데이터(<u>D</u>)</a><a href="#bao-hanh">보증(<u>W</u>)</a><a href="#lien-he">연락(<u>C</u>)</a></nav>
+      <div class="canh"><canvas id="ban" width="196" height="112" role="img" aria-label="수리대: 고장 난 드라이브에서 새 드라이브로 파일을 복사하는 화면과 그 옆의 뚜껑 열린 본체"></canvas></div>
+      <div class="in">
+        <h1>고장 난 컴퓨터는 고쳐요. 사진과 문서는 먼저 구해요.</h1>
+        <p>Ngõ Ổ Cứng 골목의 작은 가게예요. 노트북과 데스크톱을 고치고 고장 난 드라이브에서 데이터를 되살려요. 점검은 무료예요. 가격을 먼저 알려 드리고, 좋다고 하셔야 컴퓨터를 열어요.</p>
+        <div class="act"><a class="btn chinh" href="#chan-doan">내 컴퓨터, 왜 이럴까?</a><a class="btn" href="#lien-he">가져올 시간 예약</a></div>
+      </div>
+      <div class="status"><span id="tt">영업 8:30~19:30, 일요일 휴무</span><span>12 Ngõ Ổ Cứng</span><span>090 000 00 95</span></div>
+    </section>
+
+    <section class="win c2" id="chan-doan" data-ten="고장 진단">
+      <div class="bar"><svg aria-hidden="true"><use href="#kinh"/></svg><span>진단 마법사</span></div>
+      <div class="setup"><div class="side"><svg aria-hidden="true"><use href="#kinh"/></svg><h2>증상을 알려 주세요</h2></div>
+      <form class="step" id="buoc"></form></div>
+      <div class="nut"><button type="button" class="btn" id="lui" disabled>&lt; 뒤로</button><button type="button" class="btn chinh" id="toi">다음 &gt;</button></div>
+    </section>
+
+    <section class="win c3" id="bang-gia" data-ten="가격표">
+      <div class="bar"><svg aria-hidden="true"><use href="#txt"/></svg><span>가격표.xls</span></div>
+      <div class="in"><h2>수리 가격표</h2><p>"공임"이라고 적힌 줄을 빼면 모두 공임과 부품이 포함된 가격이에요. 최종 가격은 접수증에 적고, 나중에 더 받지 않아요.</p>
+        <div class="tabs" role="tablist" aria-label="서비스 분류" id="the"></div>
+        <div class="trang" role="tabpanel" id="trang" tabindex="0"></div></div>
+      <div class="status"><span>점검: 0동</span><span>수리 안 함: 0동</span></div>
+    </section>
+
+    <div class="o c4">
+      <section class="win" id="theo-doi" data-ten="수리 조회">
+        <div class="bar"><svg aria-hidden="true"><use href="#phieu"/></svg><span>수리 접수증 조회</span></div>
+        <div class="in"><h2>내 컴퓨터, 어디까지 됐나요?</h2>
+          <form id="tra" novalidate><div class="tim"><label for="ma">접수 번호</label><input class="f" id="ma" autocomplete="off" placeholder="CM-0000" aria-describedby="l-ma"><button class="btn" style="min-width:76px">찾기</button></div><span class="loi" id="l-ma" role="alert"></span></form>
+          <div class="ma"><span>예시:</span><button type="button">CM-0412</button><button type="button">CM-0398</button><button type="button">CM-0377</button></div>
+          <div id="kqp" aria-live="polite"></div></div>
+      </section>
+      <section class="win riengtu" data-ten="개인 정보">
+        <div class="bar"><span>컴퓨터를 맡기기 전에</span></div>
+        <div class="msg"><span class="warn" aria-hidden="true">i</span><div><h2 style="font-size:19px">고객님의 파일은 열지 않아요</h2><p>컴퓨터를 시험할 때는 가게 전용 계정을 써요. 살린 파일이 열리는지 볼 때는 옆에 앉아 직접 파일을 고르시면 돼요.</p></div></div>
+      </section>
+    </div>
+
+    <section class="win c5" id="cuu-du-lieu" data-ten="데이터 복구">
+      <div class="bar"><svg aria-hidden="true"><use href="#ocung"/></svg><span>데이터 복구 마법사</span></div>
+      <div class="in"><h2>잃어버린 방식에 맞춰 되살려요</h2><p>필요한 파일을 살리지 못하면 돈을 받지 않아요.</p>
+        <div class="cuu"><fieldset class="pick" id="kieu" style="margin:0"><legend><b>드라이브에 무슨 일이 있었나요?</b></legend></fieldset>
+          <div><div class="dia" id="dia" aria-hidden="true"></div>
+            <div class="chu"><span style="--c:#fff">아직 안 읽음</span><span style="--c:#1a67a8">읽힘</span><span style="--c:#ffe000">여러 번 다시 읽음</span><span style="--c:#d40000">완전히 손상</span></div>
+            <div class="pro" aria-hidden="true"><i id="tien"></i></div>
+            <div id="kqd" aria-live="polite"></div></div></div></div>
+      <div class="status"><span>디스크 그림은 예시예요. 실제 상태는 측정해 봐야 알 수 있어요.</span></div>
+    </section>
+
+    <div class="o c6">
+      <section class="win" id="bao-hanh" data-ten="보증">
+        <div class="bar"><svg aria-hidden="true"><use href="#khien"/></svg><span>보증.txt - 메모장</span></div>
+        <div class="paper note"><h2 style="font-family:Tahoma,Arimo,Gulim,Dotum,'Nanum Gothic',sans-serif">보증</h2>
+          <ul style="margin-top:8px"><li>수리 작업 <b>3개월</b></li><li>배터리, 키보드, 화면 <b>6개월</b></li><li>데스크톱 전원, 팬 <b>12개월</b></li><li>SSD, RAM <b>36개월</b></li><li>살린 데이터 <b>사본 14일 보관</b></li></ul>
+          <h3>보증이 안 되는 경우</h3><ul class="kh"><li>찾아가신 뒤 떨어뜨리거나 물이 들어간 경우</li><li>가게 봉인이 찢어졌거나 다른 사람이 연 경우</li><li>출처 모를 프로그램을 다시 깔거나 악성코드에 또 걸린 경우</li></ul>
+          <p style="margin-top:12px;font-family:Tahoma,Arimo,Gulim,Dotum,'Nanum Gothic',sans-serif">기간 안에 같은 고장이 다시 나면 접수증 없이 가져오세요. 전화번호로 찾아 드려요.</p></div>
+      </section>
+      <section class="win" id="tan-noi" data-ten="방문 수거">
+        <div class="bar"><svg aria-hidden="true"><use href="#xe"/></svg><span>방문 수거</span></div>
+        <div class="in"><h2>어느 동에 계세요?</h2><p>요금은 한 번만 내요. 수리 후 다시 가져다드리는 것까지 포함이에요.</p>
+          <div class="do" id="do" role="group" aria-label="동 선택"></div>
+          <output class="lcd" id="phi" aria-live="polite">지도에서 한 칸을 고르세요.</output></div>
+      </section>
+    </div>
+
+    <div class="o c7"><section class="win" id="lien-he" data-ten="수리 예약">
+      <div class="bar"><svg aria-hidden="true"><use href="#thu"/></svg><span>새 메일 - 받는 사람 Cứu Máy</span></div>
+      <div class="in"><h2>가져올 시간 예약</h2><p>예약하시면 바로 점검해서 20분쯤이면 가격이 나와요. 예약 없이 오셔도 받지만 기다리실 수 있어요.</p>
+        <form class="thu" id="don" novalidate style="margin-top:16px">
+          <div class="h hai"><div><label class="k" for="ten">이름</label><input class="f" id="ten" autocomplete="name" aria-describedby="l-ten"><span class="loi" id="l-ten"></span></div>
+          <div><label class="k" for="so">전화번호</label><input class="f" id="so" type="tel" autocomplete="tel" aria-describedby="l-so"><span class="loi" id="l-so"></span></div></div>
+          <div><label class="k" for="benh">어떤 기기이고, 증상은 무엇인가요?</label><textarea class="f" id="benh" rows="4" aria-describedby="l-benh"></textarea><span class="loi" id="l-benh"></span></div>
+          <fieldset class="pick" style="margin:0" aria-describedby="l-hen"><legend>언제가 편하세요?</legend><div class="lich" id="lich"></div><span class="loi" id="l-hen"></span></fieldset>
+          <p id="xong" role="status"></p>
+          <div><button class="btn chinh">보내기</button></div>
+        </form></div>
+      <div class="status"><span>주소: Bàn Phím동, Ngõ Ổ Cứng 12</span><span>전화: 090 000 00 95</span></div>
+    </section>
+    <section class="win" data-ten="자주 묻는 질문"><div class="bar"><svg aria-hidden="true"><use href="#gio"/></svg><span>도움말</span></div>
+      <div class="in hoi"><h2>자주 묻는 질문</h2>
+        <details open><summary>수리가 길어지면 무엇으로 일하나요?</summary><p>이틀 넘게 맡기시면 빌려 드리는 오래된 노트북이 몇 대 있어요. 보증금은 500,000동이고, 돌려주시면 전액 돌려 드려요.</p></details>
+        <details><summary>가격을 듣고 수리하지 않으면요?</summary><p>원래대로 조립해서 돌려 드리고, 점검비는 받지 않아요.</p></details>
+        <details><summary>아주 오래된 컴퓨터도 고칠 만한가요?</summary><p>수리비가 같은 기종 중고 가격의 절반을 넘으면, 고치지 말고 데이터만 옮기시라고 권해 드려요.</p></details></div>
+    </section></div>
+  </div>
+</main>
+<footer><p><b>Cứu Máy</b>, Bàn Phím동, Ngõ Ổ Cứng 12. 월~토요일 8:30~19:30 영업. 전화 090 000 00 95.<br>오토바이로 오시면 마당에 세우세요. 컴퓨터는 저희가 함께 들어 드려요.</p></footer>
+
+<nav class="task" aria-label="작업 표시줄">
+  <button type="button" class="start" id="start" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#may"/></svg>시작</button>
+  <a href="#chan-doan"><svg aria-hidden="true"><use href="#kinh"/></svg>고장 진단</a><a href="#bang-gia"><svg aria-hidden="true"><use href="#txt"/></svg>가격표</a><a href="#theo-doi"><svg aria-hidden="true"><use href="#phieu"/></svg>수리 조회</a><a href="#lien-he"><svg aria-hidden="true"><use href="#thu"/></svg>수리 예약</a>
+  <span class="gio"><time id="dh">08:30</time></span>
+  <div class="menu" id="menu" hidden><a href="#dau"><svg aria-hidden="true"><use href="#may"/></svg>맨 위로</a><a href="#chan-doan"><svg aria-hidden="true"><use href="#kinh"/></svg>고장 진단</a><a href="#bang-gia"><svg aria-hidden="true"><use href="#txt"/></svg>가격표</a><a href="#theo-doi"><svg aria-hidden="true"><use href="#phieu"/></svg>수리 접수증 조회</a><a href="#cuu-du-lieu"><svg aria-hidden="true"><use href="#ocung"/></svg>데이터 복구</a><a href="#bao-hanh"><svg aria-hidden="true"><use href="#khien"/></svg>보증</a><a href="#tan-noi"><svg aria-hidden="true"><use href="#xe"/></svg>방문 수거</a><a href="#lien-he"><svg aria-hidden="true"><use href="#thu"/></svg>예약, 연락</a></div>
+</nav>
+
+<script>
+const $=i=>document.getElementById(i), $$=(s,e=document)=>[...e.querySelectorAll(s)], ngan=n=>n.toLocaleString('ko-KR')+',000동', gia=([a,b])=>{ const f=n=>(n*1000).toLocaleString('ko-KR')+'동'; return a===b?f(a):f(a)+' ~ '+f(b); }, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- 16x16 icons, each letter is a colour ---- */
+const MAU={k:'#000',w:'#fff',g:'#c0c0c0',d:'#808080',n:'#000080',b:'#1a67a8',r:'#d40000',y:'#ffe000',e:'#00a050',c:'#a8e8f0',o:'#d08a3c'};
+const IC={
+kinh:'....kkkkk.......|..kkcccwwkk.....|.kccwwcccwck....|.kcwcccccwck....|kccwccckcccck...|kcccckckcccck...|kckkkccckkkck...|kcccccccccccck..|.kccccccccck....|.kccccccccck....|..kkcccccckkk...|....kkkkk.kook..|...........kook.|............kook|.............kok|..............k.',
+phieu:'..kkkkkkkkkkk...|..kwwwwwwwwwk...|..kwnnnnnwwwkd..|..kwwwwwwwwwkd..|..kwkkwkwkkwkd..|..kwkkwkwkkwkd..|..kwkkwkwkkwkd..|..kwwwwwwwwwkd..|kkkkkkkkkkkkkkk.|kyyyyyyyyyyyyyk.|kyrrryyyyyyyyyk.|kyyyyyykkkkkyyk.|kyrrrryyyyyyyyk.|kyyyyyyyyyyyyyk.|kkkkkkkkkkkkkkk.|.ddddddddddddddd',
+ocung:'.kkkkkkkkkkkkkk.|kggggggggggggggk|kggkkkkkkkkkkggk|kgkcwwwccccccckk|kgkwwccccccccckk|kgkcccckkkcccckk|kgkccckwwwkccckk|kgkccckwkwkccckk|kgkccckwwwkccckk|kgkcccckkkkcccgk|kgkccccccckdccgk|kggkkccccckddkgk|kgggkkkkkkkddkgk|kgegggggggkkkkgk|kggggggggggggggk|.kkkkkkkkkkkkkk.',
+khien:'.......kk.......|.....kkeekk.....|.kkkkeeeewkkkkk.|.keeeeeeewwwwwk.|.keeeeeeewwwwwk.|.keeeeeeewwkwwk.|.keeeeeeewkkwwk.|.kekeeeewkkwwwk.|.kekkeekkkwwwwk.|..keekkkkwwwwk..|..keeekkewwwwk..|...keeeeewwwk...|...kkeeeewwkk...|.....keeewk.....|......kewk......|.......kk.......',
+xe:'................|kkkkkkkkkkk.....|kyyyyyyyyyk.....|kyrryrryyykkkk..|kyyyyyyyyykcck..|kyrrrrryyykccck.|kyyyyyyyyykcccck|kyyyyyyyyykkkkkk|kyyyyyyyyykyyyyk|kyyyyyyyyykyyywk|kykkkyyyyykykkkk|kkdddkkkkkkkdddk|.kdwdk....kkdwdk|..ddd.......ddd.|...k.........k..|................',
+thu:'................|................|kkkkkkkkkkkkkkkk|kkwwwwwwwwwwwwkk|kwkwwwwwwwwwwkwk|kwwkwwwwwwwwkwwk|kwwwkwwwwwwkwwwk|kwwwwkwwwwkwwwwk|kwwwkwkwwkwkwwwk|kwwkwwwkkwwwkwwk|kwkwwwwwwwwwwkwk|kkwwwwwwwwwwwwkk|kkkkkkkkkkkkkkkk|.ddddddddddddddd|................|................'};
+$('kho').insertAdjacentHTML('beforeend',Object.entries(IC).map(([id,s])=>`<symbol id="${id}" viewBox="0 0 16 16">${s.split('|').map((r,y)=>[...r].map((c,x)=>MAU[c]?`<path fill="${MAU[c]}" d="M${x} ${y}h1v1h-1z"/>`:'').join('')).join('')}</symbol>`).join(''));
+
+/* ---- Repair bench: drawn square by square on a 196x112 grid ---- */
+const g=$('ban').getContext('2d'), R=(x,y,w,h,c)=>{ g.fillStyle=c; g.fillRect(x,y,w,h); }, hop=(x,y,w,h,m,s,t)=>{ R(x-1,y-1,w+2,h+2,'#000'); R(x,y,w,h,m); R(x,y,w,1,s); R(x,y,1,h,s); R(x,y+h-1,w,1,t); R(x+w-1,y,1,h,t); }, ro=(x,y,w,h,c)=>{ for(let j=0;j<h;j++) for(let i=j%2;i<w;i+=2) R(x+i,y+j,1,1,c); }, duong=(p,c,k=1)=>{ for(let i=1;i<p.length;i++){ let [a,b]=p[i-1],[u,v]=p[i],n=Math.max(Math.abs(u-a),Math.abs(v-b)); for(let t=0;t<=n;t++) R(Math.round(a+(u-a)*t/n),Math.round(b+(v-b)*t/n),k,k,c); } };
+const giay=(x,y)=>{ R(x,y,8,10,'#000'); R(x+1,y+1,6,8,'#fff'); R(x+2,y+3,4,1,'#1a67a8'); R(x+2,y+5,4,1,'#1a67a8'); R(x+2,y+7,3,1,'#1a67a8'); };
+const ve=f=>{
+  R(0,0,196,112,'#006a6a'); for(let y=3;y<78;y+=5) for(let x=3;x<196;x+=5) R(x,y,1,1,'#004848');
+  /* Desk lamp light and shade */
+  for(let y=20;y<82;y++){ const w=Math.round((y-16)*.62); for(let x=134-w+(y%2);x<134+w;x+=2) R(x,y,1,1,'#3f9a8a'); }
+  duong([[173,82],[173,34],[160,10],[146,10]],'#000',4); duong([[174,82],[174,35],[161,11],[146,11]],'#d40000',2);
+  R(128,8,22,3,'#000'); R(124,11,30,6,'#000'); R(129,9,20,3,'#ff5a4a'); R(125,12,28,4,'#d40000'); R(125,12,8,1,'#fff'); R(127,17,24,2,'#ffe000'); R(131,19,16,1,'#fff');
+  /* Tools on the wall */
+  [[98,'#d40000',9],[105,'#ffe000',12],[112,'#1a67a8',10]].forEach(([x,c,h])=>{ R(x,6,5,8,'#000'); R(x+1,7,3,6,c); R(x+1,7,1,6,'#fff'); R(x+1,14,3,h+1,'#000'); R(x+2,14,1,h,'#dfdfdf'); });
+  /* Small shelf on the left: screw boxes, cable reel */
+  R(4,17,84,3,'#000'); R(5,17,82,1,'#d08a3c'); R(5,18,82,1,'#8a5a20');
+  [[7,'#1a67a8'],[20,'#d40000'],[33,'#ffe000']].forEach(([x,c])=>{ hop(x,8,10,8,'#dfdfdf','#fff','#808080'); R(x+1,12,8,3,c); });
+  hop(49,5,5,11,'#fffff0','#fff','#808080'); hop(55,7,4,9,'#1a67a8','#7ab8e8','#000080'); hop(60,4,6,12,'#00803c','#50c080','#004820');
+  R(72,7,12,9,'#000'); R(73,8,10,7,'#d08a3c'); R(75,8,1,7,'#8a5a20'); R(78,8,1,7,'#8a5a20'); R(81,8,1,7,'#8a5a20');
+  /* Bench top */
+  R(0,82,196,30,'#8a5a20'); R(0,82,196,1,'#000'); R(0,83,196,2,'#d08a3c'); R(0,106,196,6,'#5a3810'); R(0,105,196,1,'#000'); ro(0,88,196,3,'#a06a28'); ro(0,97,196,2,'#744a18');
+  /* Waiting tickets pinned to the wall */
+  [[179,20,'#ffe000'],[182,38,'#fff'],[179,56,'#ffe000']].forEach(([x,y,c])=>{ R(x,y,13,14,'#000'); R(x+1,y+1,11,12,c); R(x+5,y-1,3,3,'#d40000'); R(x+3,y+5,7,1,'#808080'); R(x+3,y+7,7,1,'#808080'); R(x+3,y+9,4,1,'#808080'); });
+  hop(8,87,88,16,'#1a67a8','#7ab8e8','#000080'); ro(9,88,86,14,'#2f7cbc');
+  /* CRT monitor */
+  R(12,79,72,6,'#000'); R(34,76,30,8,'#808080'); R(24,83,50,3,'#a8a48c'); hop(10,24,78,52,'#dcd8c0','#fffff0','#8f8b74'); R(12,72,74,1,'#a8a48c'); hop(16,29,66,40,'#808080','#404040','#fff');
+  R(17,30,64,38,'#008080'); R(78,72,5,2,f%2?'#3dff5a':'#00803c'); R(16,72,12,1,'#8f8b74'); R(16,74,8,1,'#8f8b74');
+  hop(21,34,56,30,'#c0c0c0','#fff','#808080'); R(22,35,54,5,'#000080'); R(24,37,16,1,'#fff'); R(71,36,4,3,'#c0c0c0');
+  /* A file flies from the bad drive to the good one, eight frames per loop */
+  hop(25,48,12,7,'#808080','#c0c0c0','#404040'); R(27,51,4,1,'#000'); duong([[33,48],[31,51],[34,53]],'#d40000'); hop(61,48,12,7,'#dfdfdf','#fff','#808080'); R(63,51,4,1,'#000'); R(70,52,2,2,'#00a050');
+  const u=(f%8)/7; g.save(); g.translate(Math.round(28+u*34),Math.round(45-Math.sin(u*Math.PI)*4)); g.scale(1,1); R(0,0,7,8,'#000'); R(1,1,5,6,'#fff'); R(2,3,3,1,'#1a67a8'); R(2,5,3,1,'#1a67a8'); g.restore();
+  R(25,58,48,4,'#808080'); R(26,59,46,2,'#fff'); for(let i=0;i<Math.min(11,2+(f>>2)%11);i++) R(26+i*4,59,3,2,'#000080');
+  /* Keyboard and mouse */
+  hop(14,90,60,9,'#dcd8c0','#fffff0','#8f8b74'); for(let y=0;y<3;y++) for(let x=0;x<14;x++) if(!(y===2&&x>3&&x<9)) R(16+x*4,91+y*2.6|0,3,2,'#fff'); R(32,96,20,2,'#fff'); hop(80,91,8,9,'#dcd8c0','#fffff0','#8f8b74'); R(84,91,1,4,'#000'); duong([[84,90],[84,84]],'#404040');
+  /* Open computer case */
+  hop(100,28,60,54,'#dcd8c0','#fffff0','#8f8b74'); R(103,31,42,48,'#000'); R(104,32,40,46,'#404040');
+  hop(105,33,18,12,'#808080','#c0c0c0','#404040'); R(109,35,8,8,'#000'); f%2?(R(112,35,2,8,'#c0c0c0'),R(109,38,8,2,'#c0c0c0')):(duong([[110,36],[115,41]],'#c0c0c0',2),duong([[115,36],[110,41]],'#c0c0c0',2));
+  hop(105,48,26,29,'#00803c','#50c080','#004820'); hop(109,52,9,9,'#c0c0c0','#fff','#808080'); R(111,54,5,5,'#808080'); [121,124,127].forEach((x,i)=>{ R(x,51,2,14,'#000'); R(x,52,1,12,i===2?'#ffe000':'#a8e8f0'); }); R(108,65,10,1,'#ffe000'); R(108,68,18,2,'#000'); R(108,68,17,1,'#fff'); R(108,72,18,2,'#000'); R(108,72,17,1,'#fff'); R(120,66,3,1,'#d40000');
+  [33,44,55].forEach((y,i)=>{ hop(133,y,10,8,i===1?'#202020':'#808080',i===1?'#404040':'#c0c0c0','#000'); }); duong([[123,38],[129,38],[129,47]],'#ffe000'); duong([[123,40],[127,40],[127,50]],'#d40000');
+  R(147,33,11,4,'#8f8b74'); R(147,40,11,4,'#8f8b74'); R(148,41,9,1,'#000'); R(148,34,9,1,'#000'); R(150,68,4,4,'#000'); R(151,69,2,2,f%2?'#3dff5a':'#00803c'); for(let y=50;y<64;y+=3) R(148,y,9,1,'#8f8b74');
+  /* Cable from the case to the drive being rescued, lid off, platter showing */
+  duong([[138,60],[138,70],[126,80],[126,90]],'#000',4); duong([[139,60],[139,71],[127,81],[127,90]],'#d40000',2);
+  hop(112,90,38,15,'#c0c0c0','#fff','#808080'); R(117,91,22,13,'#000'); R(118,92,20,11,'#dfdfdf'); R(120,92,16,11,'#fff'); R(f%2?122:126,93,4,2,'#a8e8f0'); R(126,96,4,3,'#000'); R(127,97,2,1,'#fff'); duong([[145,102],[142,99],[f%4<2?134:131,97]],'#000',2); R(144,100,4,4,'#808080'); R(114,93,1,1,'#000'); R(114,102,1,1,'#000'); R(148,92,1,1,'#000');
+  /* Tea mug and screwdriver on the bench */
+  hop(160,90,9,11,'#fff','#fff','#c0c0c0'); R(161,91,7,2,'#8a5a20'); R(170,92,3,1,'#000'); R(172,92,1,6,'#000'); R(170,97,3,1,'#000'); R(162,96,5,2,'#008080'); R(163,86-f%2,1,2,'#c0c0c0'); R(166,85+f%2,1,2,'#c0c0c0');
+  R(99,99,7,4,'#000'); R(100,100,5,2,'#d40000'); R(90,100,10,2,'#000'); R(91,100,9,1,'#dfdfdf');
+};
+let khung=20; ve(khung); if(!calm) setInterval(()=>ve(++khung),220);
+
+/* ---- Symptoms, causes, prices (thousand dong) ---- */
+const LOAI=[['l','노트북'],['b','데스크톱'],['d','외장 하드, USB, 메모리 카드']];
+const BENH={
+ nguon:{ten:'전원을 눌러도 아무 반응이 없음',cho:'lb',vi:['충전기나 전원 장치 고장: 가장 흔해요','메인보드의 전원 회로 고장'],nen:['다른 콘센트와 다른 충전 케이블로 해 보기','충전기를 빼고 전원 버튼을 30초 누른 뒤 다시 꽂아 켜기'],dung:['전원 버튼을 계속 누르지 마세요','전압이 다른 충전기를 쓰지 마세요'],gia:{l:[250,1800],b:[450,1100]},ngay:{l:'1~5일',b:'당일'}},
+ den:{ten:'불도 들어오고 팬도 도는데 화면이 검음',cho:'lb',vi:['RAM이나 화면 케이블이 헐거움: 가장 흔해요','화면 패널이나 그래픽 카드 고장'],nen:['다른 모니터나 TV에 연결해 보기','최근에 떨어뜨린 적이 있는지 떠올려 보기'],dung:['화면을 손으로 누르지 마세요'],gia:{l:[250,2600],b:[100,900]},ngay:{l:'당일~2일',b:'당일'}},
+ cham:{ten:'아주 느리고 자주 멈춤',cho:'lb',vi:['오래된 하드가 느리게 읽힘: 가장 흔해요','저장 공간이나 RAM 부족, 또는 악성코드'],nen:['중요한 파일을 오늘 바로 다른 드라이브에 복사하기','남은 저장 공간 확인하기'],dung:['인터넷에서 받은 청소 프로그램을 깔지 마세요'],gia:{l:[200,1600],b:[200,1600]},ngay:{l:'당일',b:'당일'}},
+ nong:{ten:'뜨거워지다가 저절로 꺼짐',cho:'lb',vi:['통풍구 먼지, 말라붙은 서멀 구리스: 가장 흔해요','팬 고장'],nen:['전원을 끄고 식힌 다음 가져오기'],dung:['이불이나 매트리스 위에 올려 두지 마세요','에어 컴프레서로 팬을 불지 마세요'],gia:{l:[250,900],b:[200,700]},ngay:{l:'2시간~1일',b:'2시간~1일'}},
+ xanh:{ten:'파란 화면이 뜨고 저절로 재시작됨',cho:'lb',vi:['운영체제나 드라이버 오류','RAM이나 하드가 고장 나기 시작함'],nen:['오류 화면을 사진으로 찍어 두기','직전에 무엇을 설치했는지 떠올려 보기'],dung:['데이터를 복사하기 전에 다시 설치하지 마세요'],gia:{l:[200,1600],b:[200,1600]},ngay:{l:'당일',b:'당일'}},
+ nuoc:{ten:'방금 물을 쏟음',cho:'l',vi:['물이 기판을 부식시키는 중이에요. 오래 둘수록 심해져요'],nen:['바로 충전기를 빼고 완전히 끄기','V자로 뒤집어 물이 빠지게 하기','오늘 안에 가져오기'],dung:['되는지 보려고 켜지 마세요','뜨거운 바람으로 말리거나 쌀에 묻지 마세요'],gia:{l:[500,1500]},ngay:{l:'2~4일'}},
+ khong:{ten:'꽂아도 드라이브가 보이지 않음',cho:'d',vi:['케이블이나 케이스 안 회로 고장: 가장 흔해요','드라이브 제어 회로 고장'],nen:['다른 케이블, 다른 컴퓨터로 해 보기'],dung:['포맷하겠냐고 물으면 "아니요"를 누르세요'],gia:{d:[500,3500]},ngay:{d:'1~5일'}},
+ lach:{ten:'딸깍거리는 소리가 남',cho:'d',vi:['헤드가 고장 나 디스크 표면을 긁고 있을 수 있어요'],nen:['바로 드라이브를 뽑고 그대로 두기','부드러운 수건에 싸서 가져오기'],dung:['한 번이라도 다시 꽂지 마세요','두드리거나 냉장고에 넣지 마세요'],gia:{d:[3500,7500]},ngay:{d:'7~15일'}},
+ xoa:{ten:'실수로 지우거나 포맷함',cho:'d',vi:['파일은 드라이브에 남아 있고 목록만 사라졌어요'],nen:['드라이브를 뽑고 더 쓰지 않기','가장 필요한 파일 이름을 적어 두기'],dung:['드라이브에 아무것도 더 복사하지 마세요','같은 드라이브에 복구 프로그램을 깔지 마세요'],gia:{d:[600,1500]},ngay:{d:'1~3일'}},
+ gay:{ten:'단자가 부러지거나 떨어져 깨짐',cho:'d',vi:['접점은 끊어졌지만 메모리 칩은 대개 멀쩡해요'],nen:['떨어진 조각을 모두 챙겨 두기'],dung:['직접 납땜하거나 접착제를 붙이지 마세요'],gia:{d:[500,2000]},ngay:{d:'2~5일'}}};
+const THEM=300, chon={}; let i=0;
+const buoc3=()=>chon.loai==='d'?['데이터가 급하게 필요하세요?',[['1',`급해요, 먼저 해 주세요 (${ngan(THEM)} 추가)`],['0','급하지 않아요']]]:['백업하지 않은 자료가 있나요?',[['1',`네, 꼭 지켜야 해요 (먼저 복사, ${ngan(THEM)} 추가)`],['0','없어요, 또는 없어져도 괜찮아요']]];
+const veBuoc=()=>{ const f=$('buoc'), hoi=(n,t,ds)=>`<p>질문 ${n}/3</p><h3 id="hoi" tabindex="-1">${t}</h3><fieldset class="pick" aria-labelledby="hoi">${ds.map(([v,s])=>`<label><input type="radio" name="b" value="${v}" ${chon[['loai','benh','du'][i]]===v?'checked':''}>${s}</label>`).join('')}</fieldset><span class="loi" id="l-buoc" role="alert"></span>`;
+  $('lui').disabled=i===0; $('toi').textContent=i===2?'결과 보기':i===3?'수리 예약':'다음 >';
+  if(i===0) f.innerHTML=hoi(1,'무엇이 고장 났나요?',LOAI);
+  else if(i===1) f.innerHTML=hoi(2,'어떤 증상이 있나요?',Object.entries(BENH).filter(([,b])=>b.cho.includes(chon.loai)).map(([k,b])=>[k,b.ten]));
+  else if(i===2) f.innerHTML=hoi(3,...buoc3());
+  else { const b=BENH[chon.benh], du=chon.du==='1'?THEM:0, d=b.gia[chon.loai].map(x=>x+du), ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    f.innerHTML=`<h3 id="hoi" tabindex="-1">${b.ten}</h3><h4>예상 원인</h4>${ul(b.vi)}<h4>할 일</h4>${ul(b.nen)}<h4>하지 말 일</h4>${ul(b.dung)}<div class="gia"><p>예상 가격<b id="kg">${gia(d)}</b></p><p>걸리는 시간<b>${b.ngay[chon.loai]}</b></p></div><p style="margin-top:10px">${du?`${chon.loai==='d'?'급행료':'데이터 먼저 복사하는 비용'} ${ngan(THEM)} 포함. `:''}말씀만 듣고 짐작한 값이에요. 정확한 가격은 점검 후에 나와요.</p>`; } };
+$('buoc').onsubmit=e=>e.preventDefault();
+$('buoc').onchange=e=>{ const k=['loai','benh','du'][i]; if(k==='loai'&&chon.loai!==e.target.value){ delete chon.benh; delete chon.du; } chon[k]=e.target.value; $('l-buoc').textContent=''; };
+$('toi').onclick=()=>{ if(i<3&&!chon[['loai','benh','du'][i]]){ $('l-buoc').textContent='한 줄을 고른 다음 "다음"을 누르세요.'; return; }
+  if(i===3){ const b=BENH[chon.benh]; $('benh').value=`${LOAI.find(l=>l[0]===chon.loai)[1]}: ${b.ten.toLowerCase()}. ${chon.du==='1'?(chon.loai==='d'?'급해요.':'데이터를 지켜야 해요.'):''} 사이트 예상 가격: ${$('kg').textContent}.`.replace('  ',' '); location.hash='lien-he'; $('ten').focus({preventScroll:true}); return; }
+  i++; veBuoc(); $('hoi').focus({preventScroll:true}); };
+$('lui').onclick=()=>{ i--; veBuoc(); $('hoi').focus({preventScroll:true}); }; veBuoc();
+
+/* ---- Price list ---- */
+const BG={'노트북':[['청소, 서멀 구리스 교체',[250,250],'2시간'],['냉각 팬 교체',[350,900],'1일'],['배터리 교체',[650,1400],'1시간'],['키보드 교체',[350,900],'2시간'],['화면 교체, 13~16인치',[1350,2600],'당일'],['메인보드 수리',[600,1800],'3~5일'],['침수 처리',[500,1500],'2~4일']],
+ '데스크톱':[['청소, 배선 정리',[200,200],'2시간'],['전원 장치 교체',[450,1100],'1시간'],['SSD로 교체, SSD 포함',[900,1600],'2시간'],['RAM 추가 장착 (공임)',[100,100],'30분'],['직접 산 부품으로 조립 (공임)',[300,300],'3시간']],
+ '소프트웨어':[['운영체제 재설치, 파일 유지',[250,250],'3시간'],['악성코드 제거',[200,350],'당일'],['새 컴퓨터로 모두 옮기기',[300,300],'당일'],['수리 전 데이터 복사',[300,300],'용량에 따라']],
+ '데이터':[['실수로 삭제, 포맷',[600,1500],'1~3일'],['부러진 USB, 메모리 카드',[500,2000],'2~5일'],['인식되지 않는 드라이브',[500,3500],'1~5일'],['딸깍거리는 드라이브',[3500,7500],'7~15일']]};
+const TEN=Object.keys(BG), veThe=k=>{ $$('#the button').forEach((b,n)=>{ b.setAttribute('aria-selected',n===k); b.tabIndex=n===k?0:-1; }); $('trang').setAttribute('aria-labelledby','the'+k); $('trang').innerHTML=`<div class="luoi"><table><thead><tr><th scope="col">작업</th><th scope="col">가격</th><th scope="col">소요 시간</th></tr></thead><tbody>${BG[TEN[k]].map(([t,d,n])=>`<tr><th scope="row">${t}</th><td>${gia(d).replace(' ~ ',' <br class="x">~ ')}</td><td>${n}</td></tr>`).join('')}</tbody></table></div>`; };
+$('the').innerHTML=TEN.map((t,k)=>`<button type="button" role="tab" id="the${k}" aria-controls="trang">${t}</button>`).join('');
+$$('#the button').forEach((b,k)=>{ b.onclick=()=>veThe(k); b.onkeydown=e=>{ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d){ const n=(k+d+4)%4; veThe(n); $('the'+n).focus(); } }; }); veThe(0);
+
+/* ---- Ticket look-up ---- */
+const CHANG=['접수, 상태 기록','점검','고객님 가격 승인','수리','24시간 시험 가동','찾아가기'], PH={'0412':['14인치 노트북, 화면 깨짐',3,'화면이 내일 낮에 들어와요. 내일 오후에 끝날 예정이에요.'],'0398':['외장 하드, 실수로 삭제',5,'사진 폴더를 되살렸어요. 19:30 전에 접수증을 가지고 찾으러 오세요.'],'0377':['데스크톱, 전원이 안 켜짐',2,'전원 장치 고장, 새것으로 교체하면 650,000동이에요. 승인을 기다리고 있어요.']};
+const tra=v=>{ const m=v.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/^CM/,'').padStart(4,'0'), p=PH[m]; $('ma').setAttribute('aria-invalid',!p); $('l-ma').textContent=p?'':v.trim()?`"${v.trim().slice(0,14)}" 접수증을 찾을 수 없어요. 접수증 오른쪽 모서리의 번호를 확인해 주세요.`:'접수증의 번호를 입력하세요. 예: CM-0412';
+  $('kqp').innerHTML=p?`<div class="buoc"><p><b>CM-${m}</b>: ${p[0]}</p><ol>${CHANG.map((c,k)=>`<li class="${k<p[1]?'roi':k===p[1]?'dang':'chua'}">${c}</li>`).join('')}</ol><p>${p[2]}</p></div>`:''; };
+$('tra').onsubmit=e=>{ e.preventDefault(); tra($('ma').value); }; $$('.ma button').forEach(b=>b.onclick=()=>{ $('ma').value=b.textContent; tra(b.textContent); }); $('ma').value='CM-0412'; tra('CM-0412');
+
+/* ---- Data recovery: a map of 240 blocks ---- */
+const KIEU=[['실수로 삭제, 포맷',[.02,0],'드라이브 전체를 훑어 목록을 다시 만들고, 파일을 새 드라이브로 복사해요.','덮어쓰지만 않았다면 대개 거의 다 살릴 수 있어요.',[600,1500],'1~3일'],['아주 느리고 자주 멈추는 드라이브',[.22,.05],'멀쩡한 곳부터 읽고, 손상된 곳은 맨 나중에 조금씩 읽어요.','파일 대부분은 남아 있어요. 손상된 자리에 있던 몇 개는 잃을 수 있어요.',[900,2500],'2~6일'],['딸깍거리는 드라이브',[.3,.2],'클린 부스에서 열어 헤드를 바꾸고, 단 한 번에 복사해요.','미리 말하기 어려워요. 측정한 뒤 얼마나 남았는지 솔직하게 말씀드려요.',[3500,7500],'7~15일'],['인식되지 않는 USB, 메모리 카드',[.12,.07],'메모리 칩을 떼어 직접 읽은 뒤 다시 맞춰요.','칩에 금이 가지 않았다면 희망이 있어요.',[500,2000],'2~5일']];
+BG['데이터'].splice(1,0,['느리고 자주 멈추는 드라이브',[900,2500],'2~6일']);
+$('kieu').insertAdjacentHTML('beforeend',KIEU.map((k,n)=>`<label><input type="radio" name="k" value="${n}" ${n===1?'checked':''}>${k[0]}</label>`).join('')); $('dia').innerHTML='<i></i>'.repeat(240);
+let chay; const quet=n=>{ clearInterval(chay); const [,[v,d],cach,kn,gi,ng]=KIEU[n], o=$$('#dia i'); let s=n*97+11; const L=o.map((_,x)=>{ s=(s*1103515245+12345)%2147483648; const r=s/2147483648, cum=.35+1.5*Math.abs(Math.sin(x/17+n)); return r<d*cum?'c':r<(d+v)*cum?'b':'a'; });
+  $('kqd').innerHTML=`<p><b>방법:</b> ${cach}</p><p><b>가능성:</b> ${kn}</p><div class="gia"><p>예상 가격<b>${gia(gi)}</b></p><p>걸리는 시간<b>${ng}</b></p></div>`;
+  let x=0; const to=t=>{ o.forEach((e,k)=>e.className=k<t?L[k]:''); $('tien').style.width=t/2.4+'%'; }; if(calm) return to(240); chay=setInterval(()=>{ to(x+=6); if(x>=240) clearInterval(chay); },40); };
+$('kieu').onchange=e=>quet(+e.target.value); quet(1);
+
+/* ---- Pick-up area ---- */
+const KHU=[['Quạt Gió',50],['Màn Hình',30],['Dây Mạng',50],['Bàn Phím',0],['Ổ Cứng',30],['Loa Thùng',50],null,['Bờ Bên Kia',90],['Cầu Mới',90],['교외',-1]];
+$('do').innerHTML=KHU.map(k=>k?`<button type="button" aria-pressed="false" data-t="${k[0]}" data-g="${k[1]}" ${k[1]<0?'disabled':''}><b>${k[0]}</b>${k[1]<0?'아직 안 가요':k[1]?ngan(k[1]):'가게 근처, 0동'}</button>`:'<div class="song" aria-hidden="true"></div>').join('');
+$('do').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; $$('#do button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const n=+b.dataset.g; $('phi').textContent=`${b.dataset.t}동: ${n?ngan(n):'0동'}. ${n>50?'오전에만 가요.':'15:00 전에 알려 주시면 당일에 가요.'}`; };
+
+/* ---- Appointments and mail ---- */
+const hen=[]; for(let d=1;hen.length<6;d++){ const n=new Date(Date.now()+d*864e5); if(n.getDay()) hen.push(...['오전','오후'].map(b=>`${n.toLocaleDateString('ko-KR',{weekday:'long',day:'numeric',month:'long'})} ${b}`)); }
+$('lich').innerHTML=hen.map((h,k)=>`<label><input type="radio" name="hen" value="${h}" ${k===0||k===3?'disabled':''}><span>${h[0].toUpperCase()+h.slice(1)}${k===0||k===3?'<br>마감':''}</span></label>`).join('');
+const KT={ten:v=>v.trim()?'':'접수증에 적을 이름이 필요해요.',so:v=>/^0\d{9}$/.test(v.replace(/[\s.]/g,''))?'':'전화번호는 0으로 시작하는 10자리예요.',benh:v=>v.trim().length>5?'':'기기와 고장 증상을 간단히 적어 주세요.'};
+const xet=k=>{ const l=KT[k]($(k).value); $('l-'+k).textContent=l; $(k).setAttribute('aria-invalid',!!l); return !l; };
+$('don').onsubmit=e=>{ e.preventDefault(); const sai=Object.keys(KT).filter(k=>!xet(k)), h=$('don').querySelector('[name=hen]:checked'); $('l-hen').textContent=h?'':'자리가 남은 시간을 골라 주세요.'; $('xong').textContent='';
+  if(sai.length) return $(sai[0]).focus(); if(!h) return $('don').querySelector('[name=hen]:enabled').focus(); $('xong').textContent=`완료했어요. ${$('ten').value.trim()} 님, ${h.value}에 뵐게요. 견본 페이지라 메일은 전송되지 않았어요.`; };
+Object.keys(KT).forEach(k=>$(k).oninput=()=>$(k).getAttribute('aria-invalid')==='true'&&xet(k)); $('lich').onchange=()=>$('l-hen').textContent='';
+
+/* ---- Windows: minimise, drag, which one is active ---- */
+const W=$$('.win'), rong=matchMedia('(min-width:1000px)'); let z=5;
+const len=w=>{ W.forEach(x=>x.classList.toggle('on',x===w)); $$('.task>a').forEach(a=>a.getAttribute('href')==='#'+w.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')); };
+const moRa=(w,m)=>{ w.classList.toggle('gon',!m); const b=w.querySelector('.bar button'); b.setAttribute('aria-expanded',m); b.textContent=m?'_':'□'; };
+W.forEach(w=>{ const b=w.querySelector('.bar'); b.insertAdjacentHTML('beforeend',`<button type="button" aria-label="${w.dataset.ten} 창 최소화 또는 복원"></button>`); moRa(w,true); b.lastChild.onclick=()=>moRa(w,w.classList.contains('gon')); w.addEventListener('pointerdown',()=>len(w)); w.addEventListener('focusin',()=>len(w));
+  let x=0,y=0; b.onpointerdown=e=>{ if(!rong.matches||e.target.tagName==='BUTTON') return; const u=e.clientX-x, v=e.clientY-y; w.style.zIndex=++z; b.setPointerCapture(e.pointerId); const r=w.getBoundingClientRect(), a=innerWidth-r.left+x-120, c=x-r.right+120; b.onpointermove=m=>{ x=Math.min(a,Math.max(c,m.clientX-u)); y=m.clientY-v; w.style.translate=x+'px '+y+'px'; }; b.onpointerup=b.onpointercancel=()=>b.onpointermove=null; }; });
+rong.onchange=()=>W.forEach(w=>w.style.translate='');
+const dong=v=>{ $('menu').hidden=!v; $('start').setAttribute('aria-expanded',v); };
+$('start').onclick=()=>dong($('menu').hidden); addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('menu').hidden){ dong(false); $('start').focus(); } }); addEventListener('pointerdown',e=>!e.target.closest('.menu,.start')&&dong(false));
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{ dong(false); const w=$(a.hash.slice(1)); if(w.matches('.win')){ moRa(w,true); w.style.translate=''; len(w); } }));
+const gio=()=>{ const d=new Date(), h=d.getHours()+d.getMinutes()/60; $('dh').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); $('tt').textContent=(d.getDay()&&h>=8.5&&h<19.5?'영업 중, 19:30까지':'영업 종료. 8:30~19:30, 일요일 휴무'); }; gio(); setInterval(gio,15000);
+/* Report the page height to the index.html catalogue */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-retro-os', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

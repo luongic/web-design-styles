@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dạ Yến | Wedding and event halls</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='0' fill='%230d1424'/%3E%3Cpath fill='none' stroke='%23d9b45b' stroke-width='2' d='M4 25a12 12 0 0 1 24 0zM16 25V13M16 25 8 16M16 25l8-9'/%3E%3C/svg%3E">
+<meta name="description" content="Three wedding and event halls for 8 to 50 tables. See free dates, choose a hall by number of tables and get an estimated cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Inline:opsz,wght@10..72,600&family=Josefin+Sans:wght@400;600&display=swap">
+<style>
+:root{--night:#0d1424;--night-2:#152039;--gold:#d9b45b;--pale:#f3e2b3;--ivory:#efe6d2;--mo:color-mix(in srgb,var(--gold) 50%,transparent);
+  --metal:linear-gradient(180deg,#fbf0c4 0%,#e2bf6a 38%,#a97a2c 54%,#f0d68d 78%,#c99a44 100%);
+  --bac:polygon(12px 0,calc(100% - 12px) 0,calc(100% - 12px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 12px) calc(100% - 8px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 8px),0 calc(100% - 8px),0 8px,12px 8px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 18px/1.55 'Josefin Sans',sans-serif;color:var(--ivory);background:var(--night);text-align:center;padding:10px}
+a{color:inherit}
+svg{display:block}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pale);outline-offset:4px}
+h1,h2,h3,legend{font-weight:400}
+
+/* Double frame with stepped corners around the whole page */
+.frame{max-width:1160px;margin:0 auto;border:40px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23d9b45b'%3E%3Cpath stroke-width='2' d='M40 3H26V13H13V26H3V40V80V94H13V107H26V117H40H80H94V107H107V94H117V80V40V26H107V13H94V3H80Z'/%3E%3Cpath stroke-width='1' d='M40 11H34V21H21V34H11V40V80V86H21V99H34V109H40H80H86V99H99V86H109V80V40V34H99V21H86V11H80Z'/%3E%3C/svg%3E") 40/40px stretch}
+.in{margin:-18px -22px}
+
+/* Menu bar: two symmetrical wings, name in the middle */
+.nav{position:sticky;top:0;z-index:9;background:var(--night);display:flex;justify-content:space-between;align-items:center;padding:4px 14px;border-bottom:1px solid var(--gold)}
+.nav .ten{font:600 30px/1.3 'Big Shoulders Inline',sans-serif;color:var(--gold);text-transform:uppercase;text-decoration:none;padding:6px 0}
+.nav button{background:none;border:1px solid var(--gold);min-height:44px;padding:5px 16px 0;cursor:pointer}
+.nav ul{list-style:none;padding:0}
+.nav nav{display:none}
+.nav nav.mo{display:block;position:absolute;left:0;right:0;top:100%;background:var(--night);border-block:1px solid var(--gold)}
+.nav li a{display:block;padding:15px 10px 11px;text-decoration:none}
+.nav li+li a,.nav ul+ul{border-top:1px solid var(--mo)}
+.nav a:hover{color:var(--gold)}
+
+.nut{display:inline-block;padding:17px 34px 13px;border:0;text-decoration:none;color:var(--night);background:linear-gradient(180deg,#fbf0c4,#e2bf6a 45%,#d0a04a 60%,#f0d68d);font-weight:600;cursor:pointer;clip-path:var(--bac)}
+.nut:hover{filter:brightness(1.1)}
+.nut:focus-visible{clip-path:none}
+
+/* Header: the main hall seen from the foot of the staircase */
+.hero{position:relative;overflow:hidden;padding:26px 0 0;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-conic-gradient(from -90deg at 50% 78%,var(--gold) 0 .26deg,transparent .26deg 6deg,var(--night-2) 6deg 12deg);-webkit-mask:linear-gradient(transparent 30%,#000 62%);mask:linear-gradient(transparent 30%,#000 62%);opacity:.75}
+.hero h1{font:600 clamp(92px,28vw,132px)/1.12 'Big Shoulders Inline',sans-serif;letter-spacing:.02em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase;padding-top:.13em}
+.hero p{max-width:31ch;margin:4px auto 22px;font-size:20px;background:var(--night)}
+.sanh{width:100%;height:370px;margin-top:22px}
+.vay{height:35px;border-block:1px solid var(--gold);background:radial-gradient(circle at 50% 100%,transparent 0 5px,var(--gold) 5px 6px,transparent 6px 11px,var(--gold) 11px 12px,transparent 12px 17px,var(--gold) 17px 18px,transparent 18px) 0 0/36px 18px,radial-gradient(circle at 50% 100%,transparent 0 5px,var(--gold) 5px 6px,transparent 6px 11px,var(--gold) 11px 12px,transparent 12px 17px,var(--gold) 17px 18px,transparent 18px) 18px 17px/36px 18px}
+
+section{padding:60px 14px 24px}
+h2{font:600 clamp(42px,11.4vw,68px)/1.18 'Big Shoulders Inline',sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
+h2::after{content:"";display:block;width:132px;height:15px;margin:10px auto 24px;background:linear-gradient(var(--gold),var(--gold)) 50% 0/132px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) 50% 7px/80px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) 50% 14px/30px 1px no-repeat}
+h3{font-size:24px;line-height:1.3;letter-spacing:.05em;color:var(--pale)}
+.dan{max-width:52ch;margin:0 auto 30px;font-size:19px;text-wrap:balance}
+.vang{color:var(--gold);font-weight:600}
+
+/* Three halls: floor plans */
+.ba{display:grid;gap:46px}
+.ba svg{width:min(100%,300px);margin:0 auto 18px}
+.ba dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;max-width:320px;margin:14px auto 0}
+.ba dt{text-align:right}.ba dd{margin:0;text-align:left;color:var(--pale);font-weight:600}
+.ba .suc{font:600 38px/1.2 'Big Shoulders Inline',sans-serif;color:var(--gold)}
+
+/* Tool */
+.may{border:1px solid var(--gold);outline:1px solid var(--mo);outline-offset:5px;background:var(--night-2);margin:0 4px;padding:28px 14px}
+fieldset{border:0;padding:0;min-width:0}
+legend,.nhan{font-size:22px;color:var(--pale);width:100%;margin-bottom:10px;display:block;padding:0}
+.ban-so{display:flex;justify-content:center;align-items:center;gap:14px}
+.ban-so output{font:600 64px/1.12 'Big Shoulders Inline',sans-serif;color:var(--gold);min-width:92px}
+.ban-so button,.thang button{width:48px;height:48px;border:1px solid var(--gold);background:var(--night);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.ban-so button:hover,.thang button:hover:enabled{background:var(--gold);color:var(--night)}
+.thang button:disabled{border-color:var(--mo);color:#8f8468;cursor:not-allowed}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);cursor:pointer}
+.thang{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.thang b{font-weight:600;color:var(--gold);font-size:20px}
+.lich{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.lich span{font-size:15px;color:var(--gold)}
+.lich button{border:1px solid var(--mo);background:var(--night);min-height:50px;padding:5px 0 0;cursor:pointer;line-height:1.1;font-size:18px;font-variant-numeric:lining-nums;display:grid;justify-items:center;align-content:center;gap:5px}
+.lich button i{display:flex;gap:3px;height:6px}
+.lich button i::before,.lich button.n2 i::after{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.lich button:hover:enabled{border-color:var(--pale);background:var(--night-2)}
+.lich button:disabled{border-color:transparent;background:none;color:#8f8a7d;cursor:not-allowed}
+.lich button:disabled i::before{width:14px;height:1px;transform:none;background:currentColor;margin-top:2px}
+.lich [aria-pressed=true]{background:var(--gold)!important;color:var(--night);font-weight:600}
+.lich [aria-pressed=true] i::before,.lich [aria-pressed=true] i::after{background:var(--night)!important}
+.chu-thich{font-size:16px;margin-top:12px}
+.lua{display:grid;gap:8px}
+.lua label{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--gold);background:var(--night);padding:13px 16px 9px;min-height:52px;cursor:pointer;text-align:left;line-height:1.25}
+.lua input{position:absolute;opacity:0}
+.lua span:last-child{text-align:right;font-size:16px}
+.lua label:hover{background:var(--night-2)}
+.lua label:has(:checked){background:var(--gold);color:var(--night);font-weight:600}
+.lua label:has(:focus-visible){outline:2px solid var(--pale);outline-offset:3px}
+.lua label:has(:disabled){border-style:dashed;border-color:var(--mo);background:none;color:#b3ab98;cursor:not-allowed}
+.o{display:grid;gap:36px}
+.kq{border-top:1px solid var(--gold);margin-top:34px;padding-top:28px}
+.kq svg{width:min(100%,340px);margin:0 auto 16px}
+.kq strong{display:block;font:600 clamp(48px,14vw,74px)/1.14 'Big Shoulders Inline',sans-serif;color:var(--gold);font-variant-numeric:lining-nums}
+.ke{list-style:none;padding:0;max-width:520px;margin:12px auto 22px}
+.ke li{display:flex;align-items:center;gap:12px;padding:7px 0 3px;text-align:left}
+.ke li::before{content:"";order:1;flex:1;min-width:14px;border-top:1px solid var(--mo)}
+.ke span{order:2;font-weight:600;color:var(--pale);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+
+/* Packages */
+.cuon{max-width:940px;margin:0 auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums}
+td,th{border-top:1px solid var(--mo);padding:15px 5px 11px;font-weight:400;line-height:1.35}
+thead th{border:0;color:var(--gold);font:600 34px/1.2 'Big Shoulders Inline',sans-serif;text-transform:uppercase}
+.goi thead tr:last-child th{font:600 18px/1.3 'Josefin Sans',sans-serif;color:var(--pale);text-transform:none;padding-top:0}
+.goi .h th{border-top:1px solid var(--gold);color:var(--gold);font-weight:600;padding-bottom:2px}
+.goi .h+tr td{border:0;padding-top:4px}
+.goi td{width:33.33%}
+.khac{max-width:640px;margin:0 auto}
+
+/* An evening: central axis */
+.dem{list-style:none;padding:0;margin:0 auto;max-width:900px}
+.dem li{padding:0 0 24px}
+.dem b{display:inline-block;font:600 40px/1.2 'Big Shoulders Inline',sans-serif;color:var(--gold);background:var(--night);padding:0 12px}
+.dem p{max-width:34ch;margin:4px auto 0}
+.dem li+li::before{content:"";display:block;width:7px;height:30px;border-inline:1px solid var(--gold);margin:0 auto 12px}
+
+/* Three payments: three buildings */
+.toa{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;max-width:820px;margin:0 auto;border-bottom:2px solid var(--gold)}
+.toa div{height:calc(var(--p)*4.4px);margin:0 4px;position:relative;border:2px solid var(--gold);border-bottom:0;background:repeating-linear-gradient(90deg,transparent 0 11px,var(--mo) 11px 12px),var(--night-2);display:grid;place-items:end center}
+.toa div::before,.toa div::after{content:"";position:absolute;bottom:100%;left:18%;right:18%;height:18px;border:2px solid var(--gold);border-bottom:0;background:var(--night-2)}
+.toa div::after{bottom:calc(100% + 18px);left:36%;right:36%;height:26px}
+.toa b{font:600 clamp(34px,9.6vw,58px)/1.2 'Big Shoulders Inline',sans-serif;color:var(--gold);background:var(--night-2);width:100%;border-top:2px solid var(--gold)}
+.luc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:820px;margin:14px auto 40px;line-height:1.35}
+
+/* Book a viewing */
+.hen form,.xong{max-width:640px;margin:0 auto;display:grid;gap:20px;text-align:left}
+.hen label{display:block;margin-bottom:6px;color:var(--pale)}
+.hen input,.hen select{width:100%;min-height:52px;background:var(--night-2);border:1px solid var(--gold);border-radius:0;padding:10px 14px 6px;color-scheme:dark}
+.hen [aria-invalid=true]{border-width:3px}
+.loi{color:var(--gold);font-weight:600;margin-top:6px}.loi:empty{display:none}
+.loi::before{content:"";display:inline-block;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);margin:0 10px 1px 3px}
+.hen .nut{justify-self:center}
+.xong{text-align:center;border-block:1px solid var(--gold);padding:28px 10px 20px}
+.toi{display:grid;gap:20px;max-width:900px;margin:0 auto 40px}
+footer{padding:36px 14px 26px;line-height:1.7}
+footer b{display:block;font:600 56px/1.2 'Big Shoulders Inline',sans-serif;color:var(--gold);text-transform:uppercase}
+
+@media (min-width:900px){
+  body{padding:22px}
+  .nav button{display:none}
+  .nav{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;padding:2px 30px}
+  .nav nav,.nav nav.mo{display:contents}
+  .nav .canh{display:flex;justify-content:space-evenly;border:0}
+  .nav .canh:last-child{order:2}.nav .ten{order:1;font-size:34px}
+  .nav li+li a{border:0}
+  .hero{padding-top:6px}
+  .hero h1{font-size:clamp(170px,19vw,220px);line-height:1.08}
+  .hero p{font-size:22px;max-width:44ch}
+  .sanh{height:auto;margin-top:20px}
+  section{padding:88px 40px 30px}
+  .ba{grid-template-columns:1fr 1.18fr 1fr;gap:0;align-items:end}
+  .ba>div{padding:0 26px}.ba>div:nth-child(2){border-inline:1px solid var(--gold)}
+  .ba svg{width:100%}
+  .may{padding:44px 44px 40px}
+  .o{grid-template-columns:1fr 1fr;gap:40px 56px}
+  .lich{gap:6px}
+  .kq{display:grid;grid-template-columns:1fr 1.1fr;gap:20px 56px;align-items:center}
+  .kq svg{margin:0 auto;width:100%;max-width:400px}
+  td,th{padding-inline:18px}
+  thead th{font-size:46px}.goi thead tr:last-child th{font-size:22px}
+  .dem li{display:grid;grid-template-columns:1fr 1fr;gap:0 70px;position:relative;padding-bottom:0;min-height:112px;text-align:left}
+  .dem li::before,.dem li+li::before{content:"";position:absolute;left:50%;top:0;bottom:0;height:auto;margin:0 0 0 -3.5px;width:7px;border-inline:1px solid var(--gold)}
+  .dem li::after{content:"";position:absolute;left:50%;top:20px;width:19px;height:19px;margin-left:-9.5px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 5px var(--night)}
+  .dem b{text-align:right;padding:0;font-size:52px}.dem p{margin:12px 0 0}
+  .dem li:nth-child(even) b{order:2;text-align:left}.dem li:nth-child(even) p{order:1;text-align:right;margin-left:auto}
+  .toi{grid-template-columns:repeat(3,1fr)}
+  .hen form{grid-template-columns:1fr 1fr}.hen .r{grid-column:1/-1}
+}
+@media (max-width:420px){td,th{font-size:17px}thead th{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* English lines are longer: keep hall names whole and balance short lines */
+.hero p,.kq h3,.dem p,.toi p{text-wrap:balance}
+.lua input+span{white-space:nowrap}
+@media (max-width:899px){.ke li::before{min-width:0}#coc .ke span{white-space:normal;text-align:right;max-width:44%}}
+@media (max-width:420px){.goi thead tr:last-child th{font-size:16px;padding-inline:2px}}
+</style>
+</head>
+<body>
+<div class="frame"><div class="in" id="dau">
+
+<header class="nav">
+  <a class="ten" href="#dau">Dạ Yến</a>
+  <button type="button" aria-expanded="false" aria-controls="muc">Menu</button>
+  <nav id="muc" aria-label="Menu">
+    <ul class="canh"><li><a href="#sanh">Halls</a></li><li><a href="#tinh">Free dates</a></li><li><a href="#goi">Packages</a></li></ul>
+    <ul class="canh"><li><a href="#dem">The evening</a></li><li><a href="#coc">Deposits</a></li><li><a href="#hen">Book a viewing</a></li></ul>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Dạ Yến</h1>
+  <p>Three wedding and event halls in Ho&nbsp;Chi&nbsp;Minh&nbsp;City, for 8 to 50 tables. Each hall hosts one party a day, no more.</p>
+  <a class="nut" href="#tinh">See free dates</a>
+  <svg class="sanh" id="canh" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMax slice" fill="none" stroke="#d9b45b" stroke-width="2" role="img" aria-label="The main hall at Dạ Yến: a chandelier, a fan-shaped gate and a grand staircase with a gold carpet"></svg>
+</div>
+<div class="vay"></div>
+
+<section id="sanh">
+  <h2>Three halls</h2>
+  <p class="dan">Each circle is a table for ten and the fan is the stage. The centre aisle is 2 metres wide, enough for a full wedding dress.</p>
+  <div class="ba" id="ba"></div>
+</section>
+
+<section id="tinh">
+  <h2>Free dates and cost</h2>
+  <p class="dan">Tell us how many tables and pick a date. We show you which halls fit and work out the total.</p>
+  <form class="may" id="may">
+    <div class="o">
+      <div>
+        <label class="nhan" for="so">Tables, ten guests each</label>
+        <div class="ban-so"><button type="button" data-d="-1" aria-label="One table fewer">−</button><output for="so" id="hien">24</output><button type="button" data-d="1" aria-label="One table more">+</button></div>
+        <input type="range" id="so" min="8" max="50" value="24">
+        <fieldset style="margin-top:22px"><legend>Package</legend><div class="lua" id="ds-goi"></div></fieldset>
+      </div>
+      <div role="group" aria-label="Choose a date">
+        <div class="thang"><button type="button" id="lui" aria-label="Previous month">‹</button><b id="ten-thang" aria-live="polite"></b><button type="button" id="toi" aria-label="Next month">›</button></div>
+        <div class="lich" id="lich"></div>
+        <p class="chu-thich">Gold dots show how many free halls fit your number of tables. A dash means the day is fully booked.</p>
+      </div>
+      <fieldset style="grid-column:1/-1"><legend>Hall</legend><div class="lua" id="ds-sanh"></div></fieldset>
+    </div>
+    <div class="kq"><div id="so-do"></div><div><output id="kq" aria-live="polite"></output><a class="nut" href="#hen" id="lay">Book a viewing</a></div></div>
+  </form>
+</section>
+
+<section id="goi">
+  <h2>Packages</h2>
+  <p class="dan">Price per table of ten, service and tax included. Taste the dishes before you decide, with one tasting for six people per booking.</p>
+  <div class="cuon"><table class="goi">
+    <thead><tr><th scope="col">Silver</th><th scope="col">Gold</th><th scope="col">Jade</th></tr><tr><th>4,200,000₫</th><th>5,600,000₫</th><th>7,400,000₫</th></tr></thead>
+    <tbody>
+      <tr class="h"><th colspan="3" scope="rowgroup">Menu</th></tr><tr><td>6 courses</td><td>7 courses</td><td>8 courses</td></tr>
+      <tr class="h"><th colspan="3" scope="rowgroup">Drinks for three hours</th></tr><tr><td>Soft drinks, water</td><td>Plus beer</td><td>Plus beer and wine</td></tr>
+      <tr class="h"><th colspan="3" scope="rowgroup">Flowers and decoration</th></tr><tr><td>Welcome table, stage</td><td>Plus the aisle</td><td>Plus a fresh flower arch</td></tr>
+      <tr class="h"><th colspan="3" scope="rowgroup">Host and music</th></tr><tr><td>Host</td><td>Host, dance group</td><td>Host, live band</td></tr>
+      <tr class="h"><th colspan="3" scope="rowgroup">In every package</th></tr><tr><td colspan="3">Sound, lighting, screens, bridal room, your own coordinator</td></tr>
+    </tbody></table></div>
+  <h3 style="margin:56px 0 12px">Daytime events, 8:00&nbsp;to&nbsp;16:00</h3>
+  <ul class="ke khac">
+    <li>Conference, half a day<span>from 12,000,000₫</span></li><li>Product launch, full&nbsp;day<span>from 26,000,000₫</span></li><li>Year-end company party<span>package prices</span></li><li>Wedding photos on the staircase, 2 hours<span>3,000,000₫</span></li>
+  </ul>
+</section>
+
+<section id="dem">
+  <h2>An evening here</h2>
+  <p class="dan">This is the most common order. If your family would like it differently, the coordinator rewrites it with you two weeks before.</p>
+  <ol class="dem">
+    <li><b>15:00</b><p>The couple get their private room. Flowers and sound checks are finished by now.</p></li>
+    <li><b>17:30</b><p>Doors open. The signing table and photo spot are at the foot of the staircase.</p></li>
+    <li><b>18:45</b><p>Guests take their seats and the hall lights slowly dim.</p></li>
+    <li><b>19:00</b><p>Both families come down the staircase for the ceremony and the pouring of the wine. About 20 minutes.</p></li>
+    <li><b>19:20</b><p>The first course is served. The rest follow about 12 minutes apart.</p></li>
+    <li><b>20:30</b><p>The couple visit each table while the band plays the list you sent.</p></li>
+    <li><b>22:00</b><p>Guests leave. The bridal room is yours until 23:00 to change and count the gifts.</p></li>
+  </ol>
+</section>
+
+<section id="coc">
+  <h2>Deposits and date changes</h2>
+  <p class="dan">You pay in three parts. The final number of tables is fixed five days before the party, and a difference within 5% costs nothing extra.</p>
+  <div style="padding-top:50px"><div class="toa"><div style="--p:30"><b>30%</b></div><div style="--p:50"><b>50%</b></div><div style="--p:20"><b>20%</b></div></div>
+  <div class="luc"><p>On signing, to hold the date</p><p>15 days before the party</p><p>In the week after the party</p></div></div>
+  <ul class="ke" style="max-width:700px">
+    <li>Date change, over 60 days before<span>free&nbsp;once</span></li><li>Date change, within 60 days<span>10,000,000₫</span></li><li>Cancel over 90 days before<span>100% of deposit back</span></li><li>Cancel 30 to 90 days before<span>50% of deposit back</span></li><li>Cancel under 30 days before<span>deposit not returned</span></li>
+  </ul>
+</section>
+
+<section class="hen" id="hen">
+  <h2>Book a viewing</h2>
+  <div class="toi">
+    <p><span class="vang">Address</span><br>5 Đại lộ Đèn Lồng, Bến Cũ ward, Ho&nbsp;Chi&nbsp;Minh&nbsp;City</p>
+    <p><span class="vang">Viewing hours</span><br>Every day 9:00 to 20:00, except during parties</p>
+    <p><span class="vang">Parking</span><br>300 motorbikes and 40 cars in the basement, free for party guests</p>
+  </div>
+  <form id="don" novalidate>
+    <div><label for="ten">Contact name</label><input id="ten" autocomplete="name" aria-describedby="l-ten"><p class="loi" id="l-ten"></p></div>
+    <div><label for="sdt">Phone number</label><input id="sdt" type="tel" autocomplete="tel" aria-describedby="l-sdt"><p class="loi" id="l-sdt"></p></div>
+    <div><label for="ngay">Day of your visit</label><input id="ngay" type="date" aria-describedby="l-ngay"><p class="loi" id="l-ngay"></p></div>
+    <div><label for="buoi">Time of day</label><select id="buoi"><option>Morning, 9:00 to 11:30</option><option>Afternoon, 14:00 to 17:00</option><option>Evening, 18:00 to 20:00</option></select></div>
+    <div class="r"><label for="y">Party you have in mind (optional)</label><input id="y"></div>
+    <button class="nut r">Book my visit</button>
+  </form>
+</section>
+</main>
+
+<footer><div class="vay" style="margin-bottom:34px"></div><b>Dạ Yến</b>5 Đại lộ Đèn Lồng, Bến Cũ ward, Ho&nbsp;Chi&nbsp;Minh&nbsp;City<br>Office open every day 9:00 to 20:00<br><a href="tel:0900000005">090 000 00 05</a></footer>
+</div></div>
+
+<script>
+/* ===== Data: edit halls, prices and packages here ===== */
+const SANH = {
+  nguyet: { ten: 'Moon Hall', tu: 8, den: 15, gia: 18e6, cot: 4, ct: [['Floor', 'first'], ['Area', '180 m²'], ['Ceiling', '4.2 m'], ['Suits', 'family parties']] },
+  quat: { ten: 'Golden Fan Hall', tu: 16, den: 30, gia: 32e6, cot: 6, ct: [['Floor', 'ground'], ['Area', '380 m²'], ['Ceiling', '6 m'], ['Suits', 'weddings']] },
+  ha: { ten: 'Milky Way Hall', tu: 28, den: 50, gia: 52e6, cot: 10, ct: [['Floor', 'second'], ['Area', '620 m²'], ['Ceiling', '7 m'], ['Suits', 'large parties']] }
+};
+const GOI = { ngan: ['Silver', 4.2e6], kim: ['Gold', 5.6e6], ngoc: ['Jade', 7.4e6], thue: ['Hall hire only', 0] };
+const CUOI_TUAN = 1.2, DON = 5e6, COC = .3, SOM = 14, SO_THANG = 8;
+/* Booked days. This sample generates them from the date; a real site should use its real calendar */
+const kin = (d, k) => { const v = (d.getDate() * 7 + d.getMonth() * 11 + (Object.keys(SANH).indexOf(k) + 1) * 13) % 10; return v < (d.getDay() % 6 ? 2 : 6); };
+
+const $ = s => document.querySelector(s), vnd = n => Math.round(n).toLocaleString('en-GB') + '₫', hoa = s => s[0].toUpperCase() + s.slice(1);
+
+/* ===== Header drawing ===== */
+{ let s = ''; const G = '#d9b45b', N = '#0d1424', M = '#152039', doi = f => f(-1) + f(1), P = (r, a, cx = 500, cy = 350) => `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy - r * Math.sin(a)).toFixed(1)}`;
+  /* tall windows on both sides */
+  s += doi(k => [150, 270].map((x, i) => { const c = 500 + k * (x + 110), t = i ? 300 : 260; return `<path fill="${N}" d="M${c - 36} 560V${t}A36 36 0 0 1 ${c + 36} ${t}V560Z"/><path stroke-width="1" d="M${c - 24} 560V${t}A24 24 0 0 1 ${c + 24} ${t}V560M${c} 560V${t - 36}M${c - 36} ${t}H${c + 36}M${c - 36} ${t + 90}H${c + 36}M${c - 36} ${t + 180}H${c + 36}"/>`; }).join(''));
+  /* fan gate */
+  s += `<path fill="${N}" stroke-width="3" d="M296 470V350A204 204 0 0 1 704 350V470Z"/><path stroke-width="1" d="M306 470V350A194 194 0 0 1 694 350V470"/>`;
+  for (let i = 0; i < 12; i++) { const a = Math.PI * i / 12, b = Math.PI * (i + 1) / 12; s += `<path fill="${i % 2 ? G : M}" stroke-width="1.5" d="M${P(72, a)}L${P(168, a)}A22 22 0 0 0 ${P(168, b)}L${P(72, b)}A72 72 0 0 0 ${P(72, a)}Z"/>`; }
+  s += `<path fill="${M}" d="M440 350A60 60 0 0 1 560 350Z"/><path stroke-width="1.5" d="M452 350A48 48 0 0 1 548 350M464 350A36 36 0 0 1 536 350M476 350A24 24 0 0 1 524 350"/><path fill="${N}" d="M296 350H704V364H296Z"/>`;
+  /* double doors and columns */
+  s += `<path fill="${M}" d="M420 364H580V470H420Z"/><path d="M500 364V470"/>` + doi(k => `<path stroke-width="1.5" d="M${500 + k * 14} 376V470M${500 + k * 14} 376H${500 + k * 66}V470M${500 + k * 27} 390V470M${500 + k * 27} 390H${500 + k * 53}V470M${500 + k * 40} 404V470"/><circle cx="${500 + k * 7}" cy="424" r="3" fill="${G}"/>` + [0, 1, 2].map(i => `<path fill="${N}" d="M${500 + k * (92 + i * 40)} 372H${500 + k * (118 + i * 40)}V470H${500 + k * (92 + i * 40)}Z"/><path stroke-width="1" d="M${500 + k * (100 + i * 40)} 372V470M${500 + k * (110 + i * 40)} 372V470"/>`).join(''));
+  /* widening staircase, gold carpet */
+  const bac = Array.from({ length: 11 }, (_, i) => ({ y: 470 + i * 12 + i * i * .62, w: 150 + i * 13 + i * i * 1.5, t: 52 + i * 5 + i * i * .5 }));
+  bac.slice(0, -1).forEach((b, i) => { const c = bac[i + 1]; s += `<path fill="${i % 2 ? N : M}" stroke-width="1.5" d="M${500 - c.w} ${b.y}H${500 + c.w}V${c.y}H${500 - c.w}Z"/><path fill="${i % 2 ? '#c39a45' : G}" stroke="${N}" stroke-width="1.5" d="M${500 - b.t} ${b.y}H${500 + b.t}L${500 + c.t} ${c.y}H${500 - c.t}Z"/>`; });
+  /* handrails */
+  s += doi(k => { let l = '', t = ''; bac.forEach((b, i) => { const x = 500 + k * (b.w + 6), h = 44 + i * 3; l += `M${x} ${b.y}V${b.y - h}`; t += `${i ? 'L' : 'M'}${x} ${b.y - h}`; if (i % 2) l += `M${x - 5} ${b.y - h / 2}L${x} ${b.y - h / 2 - 7}L${x + 5} ${b.y - h / 2}L${x} ${b.y - h / 2 + 7}Z`; }); const e = bac[10], a = bac[0], tru = (x, y, h, r) => `<path fill="${N}" d="M${x - r} ${y}V${y - h}H${x + r}V${y}Z"/><circle cx="${x}" cy="${y - h - r * 1.3}" r="${r * 1.3}" fill="#f3e2b3"/>`; return `<path stroke-width="1.5" d="${l}"/><path stroke-width="6" d="${t}"/>` + tru(500 + k * (a.w + 6), a.y, 60, 7) + tru(500 + k * (e.w + 10), e.y + 6, 92, 11); });
+  /* three-tier chandelier */
+  s += `<path stroke-width="3" d="M500-10V34"/><path fill="${G}" d="M488 26H512L518 40H482Z"/>`;
+  [[86, 40, 34], [62, 78, 26], [36, 108, 26]].forEach(([w, y, h]) => { s += `<path fill="${N}" d="M${500 - w} ${y}H${500 + w}V${y + 9}H${500 - w}Z"/>`; for (let x = -w + 5; x <= w - 4; x += 9) { const l = h * (1 - Math.abs(x) / w * .55); s += `<path stroke-width="1.5" d="M${500 + x} ${y + 9}V${(y + 9 + l).toFixed(1)}"/><circle cx="${500 + x}" cy="${(y + 11 + l).toFixed(1)}" r="2.200" fill="#f3e2b3" stroke="none"/>`; } });
+  $('#canh').innerHTML = s; }
+
+/* ===== Hall plan: tables fill from the stage down, mirrored across the aisle ===== */
+function matBang(k, n) {
+  const S = SANH[k], hang = Math.ceil(S.den / S.cot), o = 34, W = S.cot * o + 62, H = hang * o + 106, c = W / 2; let s = `<path d="M${c + 18} ${H - 9}H${W - 9}V9H9V${H - 9}H${c - 18}"/><path stroke-width="1" d="M${c + 18} ${H - 15}H${W - 15}V15H15V${H - 15}H${c - 18}"/>`;
+  s += `<path fill="#152039" d="M${c - 46} 15A46 46 0 0 0 ${c + 46} 15Z"/>` + [30, 60, 90, 120, 150].map(a => `<path stroke-width="1" d="M${c} 15L${c + 46 * Math.cos(a * Math.PI / 180)} ${15 + 46 * Math.sin(a * Math.PI / 180)}"/>`).join('') + `<path stroke-width="1" stroke-dasharray="4 5" d="M${c - 9} 68V${H - 16}M${c + 9} 68V${H - 16}"/>`;
+  for (let i = 0; i < S.den; i++) { const r = Math.floor(i / S.cot), j = i % S.cot, x = c + (j % 2 ? 1 : -1) * (13 + o / 2 + (j >> 1) * o); s += `<circle cx="${x}" cy="${86 + r * o}" r="10" stroke-width="1.5" ${i < n ? 'fill="#d9b45b"' : ''}/>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" fill="none" stroke="#d9b45b" stroke-width="2" role="img" aria-label="Floor plan of ${S.ten}, ${n} tables">${s}</svg>`;
+}
+$('#ba').innerHTML = Object.entries(SANH).map(([k, S]) => `<div>${matBang(k, S.den)}<h3>${S.ten}</h3><p class="suc">${S.tu} to ${S.den} tables</p><p class="vang">${vnd(S.gia)} per session</p><dl>${S.ct.map(c => `<dt>${c[0]}</dt><dd>${c[1]}</dd>`).join('')}</dl></div>`).join('');
+
+/* ===== Date picker ===== */
+$('#ds-goi').innerHTML = Object.entries(GOI).map(([k, g]) => `<label><input type="radio" name="goi" value="${k}" ${k == 'kim' ? 'checked' : ''}><span>${g[0]}</span><span>${g[1] ? vnd(g[1]) + ' per table' : 'you cater'}</span></label>`).join('');
+const nay = new Date(); nay.setHours(0, 0, 0, 0);
+const som = new Date(nay); som.setDate(som.getDate() + SOM);
+const vua = n => Object.keys(SANH).filter(k => n >= SANH[k].tu && n <= SANH[k].den);
+const trong = (d, n) => vua(n).filter(k => !kin(d, k));
+let ngay = new Date(nay), sanh = null, ta = ''; ngay.setDate(ngay.getDate() + 45);
+while (ngay.getDay() != 6 || !trong(ngay, 24).length) ngay.setDate(ngay.getDate() + 1);
+let thang = new Date(ngay.getFullYear(), ngay.getMonth(), 1);
+const cach = d => (d.getFullYear() - nay.getFullYear()) * 12 + d.getMonth() - nay.getMonth(), dai = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
+
+function veLich(n) {
+  $('#ten-thang').textContent = thang.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); $('#lui').disabled = cach(thang) <= 0; $('#toi').disabled = cach(thang) >= SO_THANG;
+  let s = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(t => `<span>${t}</span>`).join(''); const y = thang.getFullYear(), m = thang.getMonth(), het = new Date(y, m + 1, 0).getDate();
+  for (let i = 1; i <= het; i++) { const d = new Date(y, m, i), c = trong(d, n).length, qua = d < som, chon = +d == +ngay; s += `<button type="button" data-ngay="${i}" ${i == 1 ? `style="grid-column:${(d.getDay() + 6) % 7 + 1}"` : ''} class="n${c}" aria-pressed="${chon}" ${qua || !c ? 'disabled' : ''} aria-label="${hoa(dai(d))}, ${qua ? 'too soon for us to prepare' : c ? `${c} suitable ${c == 1 ? 'hall' : 'halls'} free` : 'fully booked'}">${i}<i></i></button>`; }
+  $('#lich').innerHTML = s;
+}
+function ve() {
+  const n = +$('#so').value, g = $('[name=goi]:checked').value, con = trong(ngay, n); $('#hien').textContent = n; veLich(n);
+  if (!con.includes(sanh)) sanh = con[0] || null;
+  $('#ds-sanh').innerHTML = Object.entries(SANH).map(([k, S]) => { const v = n < S.tu ? `Too large, from&nbsp;${S.tu}` : n > S.den ? `Too small, up to&nbsp;${S.den}` : kin(ngay, k) ? 'Already booked that day' : ''; return `<label><input type="radio" name="sanh" value="${k}" ${v ? 'disabled' : ''} ${k == sanh ? 'checked' : ''}><span>${S.ten}</span><span>${v || 'Free'}</span></label>`; }).join('');
+  $('#lay').hidden = !sanh; $('#lay').style.display = sanh ? '' : 'none';
+  if (!sanh) { $('#so-do').innerHTML = ''; ta = ''; $('#kq').innerHTML = `<h3>No hall for ${n} tables is free on ${dai(ngay)}.</h3><p style="margin-top:8px">Please choose a day with a gold dot on the calendar.</p>`; return; }
+  const S = SANH[sanh], ct = !(ngay.getDay() % 6), thue = S.gia * (ct ? CUOI_TUAN : 1), tiec = n * GOI[g][1], don = g == 'thue' ? DON : 0, tong = thue + tiec + don;
+  $('#so-do').innerHTML = matBang(sanh, n); ta = `${n} tables, ${S.ten}, ${dai(ngay)}, ${g == 'thue' ? 'hall hire only' : GOI[g][0] + ' package'}`;
+  $('#kq').innerHTML = `<h3>${S.ten}, ${dai(ngay)}</h3><strong>${vnd(tong)}</strong><ul class="ke"><li>Hall hire${ct ? ', weekend' : ''}<span>${vnd(thue)}</span></li>${tiec ? `<li>${n} tables, ${GOI[g][0]} package<span>${vnd(tiec)}</span></li>` : `<li>Cleaning, power and water<span>${vnd(don)}</span></li>`}</ul><p style="margin-bottom:22px">Of which 30% deposit to hold the date: <span class="vang">${vnd(tong * COC)}</span></p>`;
+}
+$('#may').addEventListener('input', e => { if (e.target.name == 'sanh') { sanh = e.target.value; const v = e.target.value; ve(); $(`[name=sanh][value=${v}]`).focus(); } else ve(); });
+$('#may').addEventListener('submit', e => e.preventDefault());
+document.querySelectorAll('.ban-so button').forEach(b => b.onclick = () => { $('#so').value = +$('#so').value + +b.dataset.d; ve(); });
+const doi = k => { thang = new Date(thang.getFullYear(), thang.getMonth() + k, 1); veLich(+$('#so').value); };
+$('#lui').onclick = () => doi(-1); $('#toi').onclick = () => doi(1);
+$('#lich').onclick = e => { const b = e.target.closest('button'); if (!b) return; ngay = new Date(thang.getFullYear(), thang.getMonth(), +b.dataset.ngay); ve(); $(`[data-ngay="${b.dataset.ngay}"]`).focus(); };
+/* Arrow keys move between free days */
+$('#lich').onkeydown = e => { const b = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]; if (!b) return; e.preventDefault(); let i = +e.target.dataset.ngay + b, x; while ((x = $(`[data-ngay="${i}"]`)) && x.disabled) i += b; if (x) x.focus(); };
+$('#lay').onclick = () => { $('#y').value = ta; };
+ve();
+
+/* Menu on phones */
+const nut = $('.nav button'), hop = $('#muc'), mo = v => { nut.setAttribute('aria-expanded', v); hop.classList.toggle('mo', v); };
+nut.onclick = () => mo(nut.getAttribute('aria-expanded') != 'true');
+hop.onclick = e => e.target.closest('a') && mo(false);
+document.addEventListener('keydown', e => { if (e.key == 'Escape' && hop.classList.contains('mo')) { mo(false); nut.focus(); } });
+
+/* Form */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; $('#ngay').min = iso(nay);
+const KIEM = { ten: v => v.trim().length > 1 ? '' : 'Please give us a contact name.', sdt: v => /^0\d{9}$/.test(v.replace(/[\s.-]/g, '')) ? '' : 'The phone number needs 10 digits, starting with 0.', ngay: v => !v ? 'Choose the day you would like to visit.' : v < iso(nay) ? 'That day has already passed.' : '' };
+const xet = k => { const e = $('#' + k), l = KIEM[k](e.value); $('#l-' + k).textContent = l; e.setAttribute('aria-invalid', !!l); return !l; };
+$('#don').addEventListener('input', e => KIEM[e.target.id] && $('#l-' + e.target.id).textContent && xet(e.target.id));
+$('#don').addEventListener('submit', e => {
+  e.preventDefault(); const h = Object.keys(KIEM).filter(k => !xet(k)); if (h.length) return $('#' + h[0]).focus();
+  const x = document.createElement('div'); x.className = 'xong'; x.tabIndex = -1; x.setAttribute('role', 'status'); x.innerHTML = '<h3></h3><p>This is a sample page, so the booking was not sent. On a real site, Dạ Yến would call to confirm the same day.</p>';
+  x.firstChild.textContent = `See you on ${dai(new Date($('#ngay').value + 'T00:00'))}, ${$('#ten').value.trim()}`; e.target.replaceWith(x); x.focus();
+});
+/* Report the page height to the index.html catalogue */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-art-deco', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

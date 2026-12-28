@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đất Nặn | A small preschool</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffb5d2'/%3E%3Ccircle cx='11' cy='10' r='4' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='11' cy='17' r='2' fill='%233a1f5c'/%3E%3Ccircle cx='21' cy='17' r='2' fill='%233a1f5c'/%3E%3Cpath fill='none' stroke='%233a1f5c' stroke-width='2' stroke-linecap='round' d='M12 22q4 3 8 0'/%3E%3C/svg%3E">
+<meta name="description" content="A small preschool in Ho Chi Minh City for children from 18 months to 5 years. Enter a birth date to see your child’s class, whether there is a place, and the monthly fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root{--plum:#3a1f5c;--sky:#cfe6ff;--lilac:#d9cdff;--pink:#ffb5d2;--peach:#ffcfa8;--butter:#ffe28f;--mint:#aeecd3;--white:#fffaff}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sky);scroll-behavior:smooth;scroll-padding-top:96px}
+body{font:500 18px/1.5 'Baloo 2',sans-serif;color:var(--plum);background:var(--sky);overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+p,li,small{text-wrap:pretty}
+h1,h2,h3{font-weight:800;line-height:1.16;text-wrap:balance}
+h2{font-size:clamp(34px,9vw,54px)}
+h3{font-size:24px}
+button,input,select{font:inherit;color:inherit;border:0}
+:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
+.w{max-width:1140px;margin:0 auto;padding-inline:18px}
+section{padding-top:84px}
+.dan{font-size:20px;max-width:46ch;margin-top:8px}
+
+/* Clay recipe: two inner shadows (light top left, dark bottom right) and one soft, coloured outer shadow */
+.clay{--c:var(--white);background:var(--c);border-radius:34px;
+  box-shadow:0 18px 26px -12px color-mix(in srgb,var(--c) 45%,#5b3d9e 55%),inset 7px 8px 14px rgba(255,255,255,.75),inset -8px -10px 18px color-mix(in srgb,var(--c) 62%,#6a3fa8 38%)}
+.pill{border-radius:999px}
+.nut{--c:var(--plum);display:inline-block;color:#fff;font-weight:700;font-size:20px;line-height:1.3;padding:15px 28px 12px;text-decoration:none;cursor:pointer;text-align:center;box-shadow:0 16px 22px -10px #3a1f5caa,inset 6px 7px 12px rgba(255,255,255,.28),inset -7px -9px 16px rgba(0,0,0,.35);transition:transform .15s}
+.nut:hover{transform:translateY(-2px)}
+/* The clay sinks when pressed */
+.nut:active,.lun:active{transform:scale(.96);box-shadow:0 4px 8px -4px #5b3d9e88,inset 9px 10px 18px rgba(60,20,120,.35),inset -5px -6px 12px rgba(255,255,255,.35)}
+
+/* Menu bar */
+.nav{position:sticky;top:10px;z-index:9;padding-top:14px}
+.thanh{display:flex;align-items:center;padding:9px 12px 9px 22px;position:relative}
+.ten{font-weight:800;font-size:27px;line-height:1.2;text-decoration:none;margin-right:auto;padding-top:5px;display:flex;align-items:center;gap:9px}
+.ten i{--c:#ff9dbf;width:26px;height:24px;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;margin-top:-5px;box-shadow:0 5px 7px -4px #5b3d9e99,inset 3px 3px 5px rgba(255,255,255,.7),inset -3px -4px 6px #b0508a88}
+.thanh button{--c:var(--butter);min-height:46px;padding:4px 20px 0;font-weight:700;cursor:pointer}
+.thanh ul{--c:var(--white);list-style:none;padding:14px 26px;position:absolute;left:0;right:0;top:calc(100% + 12px);display:none}
+.thanh ul.mo{display:block}
+.thanh li a{display:block;padding:11px 0 8px;font-weight:600;text-decoration:none}
+.thanh li a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* Page header */
+.dau{display:grid;gap:26px;padding-top:34px}
+.dau h1{font-size:clamp(46px,13vw,62px);line-height:1.12}
+.dau p{font-size:21px;max-width:31ch;margin:12px 0 24px}
+.canh{--c:#c3b2f5;border-radius:46px;overflow:hidden;position:relative}
+.canh svg{width:100%;height:auto}
+.canh::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 9px 10px 18px rgba(255,255,255,.5),inset -10px -14px 26px rgba(90,50,160,.34)}
+
+/* Find a class */
+.tim{--c:var(--butter);border-radius:46px;margin-top:28px;padding:28px 22px 32px;display:grid;gap:26px}
+.o label{font-weight:700;display:block;margin-bottom:6px}
+.o input,.o select{width:100%;min-height:56px;border-radius:22px;padding:6px 18px 2px;background:var(--white);box-shadow:inset 5px 6px 10px rgba(90,50,160,.28),inset -4px -5px 9px #fff}
+.loi{font-weight:700;font-size:17px;margin-top:6px}.loi:empty{display:none}
+.loi::before{content:"!";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--plum);color:#fff;margin-right:8px;line-height:1;padding-top:3px}
+.o [aria-invalid=true]{outline:3px solid var(--plum)}
+.tick{display:flex;gap:14px;align-items:center;cursor:pointer;line-height:1.3;min-height:48px;font-weight:600}
+.tick input{appearance:none;flex:none;width:36px;height:36px;border-radius:14px;background:var(--white);box-shadow:inset 4px 5px 8px rgba(90,50,160,.3),inset -3px -4px 7px #fff;cursor:pointer}
+.tick input:checked{background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 13.5 4 4 8-8.500'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:none}
+/* Age ruler: four pieces of clay, and a marble that rolls to the child's age */
+.thuoc{position:relative;padding-top:58px}
+.doan{display:flex;gap:5px}
+.doan span{flex:var(--n);height:46px;border-radius:18px;display:block;background:var(--c);box-shadow:inset 5px 6px 9px rgba(255,255,255,.7),inset -5px -6px 11px color-mix(in srgb,var(--c) 58%,#6a3fa8 42%)}
+.moc{display:flex;gap:5px;font-weight:600;font-size:15px;line-height:1.2;margin-top:8px}
+.moc span{flex:var(--n);min-width:0}
+.bi{position:absolute;top:0;left:var(--x,0%);width:54px;margin-left:-27px;transition:left .5s cubic-bezier(.3,1.4,.5,1)}
+.bi[hidden]{display:none}
+.kq output{display:block}
+.kq strong{font-size:clamp(36px,10vw,50px);font-weight:800;line-height:1.12;display:block}
+.kq .to{font-size:27px;font-weight:800;line-height:1.2}
+.cho{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.cho i{width:20px;height:19px;border-radius:50%;background:#b79bf0;box-shadow:inset 2px 3px 4px rgba(255,255,255,.65),inset -3px -3px 5px #6a3fa899}
+.cho i.con{background:none;box-shadow:inset 0 0 0 3px var(--plum)}
+.kq dl{display:grid;grid-template-columns:1fr auto;gap:2px 16px;max-width:420px;margin:8px 0 18px}
+.kq dd{margin:0;font-weight:700;text-align:right}
+.doi{--c:var(--white);display:inline-block;font-weight:700;padding:12px 20px 9px;margin:6px 0 10px;cursor:pointer;min-height:48px;text-align:left;line-height:1.3}
+
+/* A day: a caterpillar, one segment for each time */
+.sau{list-style:none;padding:0;margin-top:30px}
+.sau li{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin-top:-8px}
+.dot{position:relative;width:100px;height:96px;border-radius:50%!important;display:grid;place-items:center;font-weight:800;font-size:23px;padding-top:4px}
+.sau li:nth-child(even) .dot{margin-left:8px}
+.sau h3{font-size:21px}
+.sau p{line-height:1.4}
+.mat{height:112px!important;width:112px!important;margin-left:-6px}
+.mat svg{position:absolute;inset:0;overflow:visible}
+
+/* Classes: toys standing on a shelf */
+.ke{display:grid;gap:34px;margin-top:30px}
+.lop svg{width:170px;margin:0 auto -4px;overflow:visible}
+.tam{position:relative;--c:var(--peach);height:34px;border-radius:18px;margin-bottom:16px}
+.lop p{margin-top:4px}
+
+/* Fees */
+.tien{display:grid;gap:30px;margin-top:28px}
+.phieu{--c:var(--white);padding:28px 24px 24px;border-radius:40px}
+.phieu dl{display:grid;grid-template-columns:1fr auto;margin-top:12px}
+.phieu dt,.phieu dd{margin:0;padding:12px 0 9px;border-top:3px dotted #b79bf0;line-height:1.3}
+.phieu dd{font-weight:700;text-align:right}
+.phieu dt small{display:block;font-size:16px}
+.phieu .tong{font-weight:800;font-size:24px;border-top:4px solid var(--plum)}
+.ghi{list-style:none;padding:0;display:grid;gap:16px;align-content:start}
+.ghi li{padding-left:46px;position:relative}
+.ghi li::before{content:"";position:absolute;left:0;top:2px;width:30px;height:28px;border-radius:50%;background:var(--b,#ff9dbf);box-shadow:0 6px 8px -5px #5b3d9e,inset 3px 4px 6px rgba(255,255,255,.7),inset -4px -5px 7px color-mix(in srgb,var(--b,#ff9dbf) 55%,#6a2f7a)}
+.ghi b{display:block;font-weight:800;font-size:21px;line-height:1.3}
+
+/* Safety */
+.an{--c:var(--mint);border-radius:46px;margin-top:84px;padding:34px 22px 38px}
+.an svg{width:min(100%,360px);margin:24px auto}
+.an ul{list-style:none;padding:0;display:grid;gap:18px}
+.an b{font-weight:800;font-size:21px;display:block;line-height:1.3}
+
+/* Visits */
+.tham{display:grid;gap:26px}
+#don,.xong{--c:var(--lilac);border-radius:46px;padding:28px 22px 32px;display:grid;gap:20px}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.ngay{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ngay label{--c:var(--white);position:relative;border-radius:24px;padding:14px 8px 10px;text-align:center;font-weight:700;line-height:1.25;cursor:pointer}
+.ngay small{display:block;font-size:16px;font-weight:600}
+.ngay input{position:absolute;opacity:0}
+.ngay label:has(:checked){--c:var(--butter)}
+.ngay label:has(:disabled){background:none;box-shadow:inset 0 0 0 3px #3a1f5c55;cursor:not-allowed;font-weight:600}
+.ngay label:has(:focus-visible){outline:4px solid var(--plum);outline-offset:3px}
+
+/* Q&A */
+.hoi details{border-bottom:3px dotted #9a86d6}
+.hoi summary{cursor:pointer;font-weight:700;font-size:21px;line-height:1.3;padding:18px 0 14px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.hoi summary::-webkit-details-marker{display:none}
+.hoi summary::after{content:"";flex:none;width:36px;height:34px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 34' fill='none' stroke='%233a1f5c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m11 14 7 7 7-7'/%3E%3C/svg%3E") #ffb5d2;box-shadow:0 6px 8px -5px #5b3d9e,inset 3px 4px 6px rgba(255,255,255,.7),inset -4px -5px 7px #c7639a88;transition:transform .2s}
+.hoi [open] summary::after{transform:rotate(180deg)}
+.hoi details p{padding:0 50px 20px 0;max-width:60ch}
+
+footer{margin-top:90px;padding:44px 0 40px;background:#b9d8fb;border-radius:46px 46px 0 0;box-shadow:inset 0 12px 18px rgba(255,255,255,.7)}
+footer .w{display:grid;gap:18px}
+footer b{font-weight:800}
+footer .ten{font-size:34px}
+
+@media (min-width:900px){
+  section{padding-top:120px}
+  .thanh{padding:10px 14px 10px 28px}
+  .thanh button{display:none}
+  .thanh ul{display:flex!important;position:static;padding:0;background:none;box-shadow:none;gap:26px;align-items:center}
+  .thanh li:last-child a{background:var(--butter);padding:11px 22px 8px;border-radius:99px;box-shadow:inset 5px 5px 9px rgba(255,255,255,.7),inset -5px -6px 11px #c79a5a99}
+  .dau{grid-template-columns:.86fr 1fr;align-items:center;gap:44px;padding-top:36px}
+  .dau h1{font-size:76px}
+  .tim{grid-template-columns:320px 1fr;gap:30px 50px;padding:40px 44px 42px;align-items:start}
+  .kq{min-height:330px}
+  .hai{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .moc{font-size:17px}
+  .sau{display:grid;grid-template-columns:repeat(8,1fr);margin-top:60px}
+  .sau li{display:block;margin:0 -7px;text-align:center;position:relative}
+  .sau li:nth-child(even){padding-top:46px}
+  .dot,.sau li:nth-child(even) .dot{width:calc(100% + 8px);height:146px;margin:0 -4px;font-size:27px}
+  .mat{width:calc(100% + 20px)!important;height:160px!important;margin:-14px -10px 0!important}
+  .sau div:last-child{padding:20px 12px 0}
+  .sau p{font-size:17px}
+  .ke{grid-template-columns:repeat(4,1fr);gap:0;align-items:end;position:relative}
+  .lop{display:flex;flex-direction:column}
+  .lop svg{width:200px}
+  .tam{border-radius:0;background:linear-gradient(#ffeedd,#ffcfa8 38%,#ffcfa8 55%,#dfa39c);box-shadow:0 18px 20px -14px #8a6bb0}
+  .lop:first-child .tam{border-radius:20px 0 0 20px}.lop:last-child .tam{border-radius:0 20px 20px 0}
+  .chuyen{padding-right:22px;min-height:196px}
+  .tien{grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  .phieu{padding:38px 40px 34px}
+  .an{margin-top:120px;padding:52px 54px 56px;display:grid;grid-template-columns:360px 1fr;gap:0 60px}
+  .an .tr{grid-column:1/-1;margin-bottom:26px}
+  .an ul{grid-template-columns:1fr 1fr;gap:24px 40px;align-content:center}
+  .tham{grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+  #don{padding:38px 40px 40px;grid-template-columns:1fr 1fr}.r{grid-column:1/-1}
+  .ngay{grid-template-columns:repeat(4,1fr)}
+  .hoi{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px}
+  footer .w{grid-template-columns:1.3fr 1.2fr 1fr 1fr;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!-- Clay filter: puffs up any SVG shape with a highlight top left, shade bottom right and a wet shine -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="nan" x="-30%" y="-60%" width="160%" height="260%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceGraphic" result="g"/><feGaussianBlur in="g" stdDeviation="6" result="gb"/><feColorMatrix in="gb" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="b"/>
+    <feOffset in="b" dx="7" dy="8" result="b1"/><feComposite in="g" in2="b1" operator="out" result="v1"/><feFlood flood-color="#fff" flood-opacity=".72"/><feComposite in2="v1" operator="in" result="sang"/>
+    <feOffset in="b" dx="-8" dy="-10" result="b2"/><feComposite in="g" in2="b2" operator="out" result="v2"/><feFlood flood-color="#7a2a9a" flood-opacity=".36"/><feComposite in2="v2" operator="in" result="toi"/>
+    <feSpecularLighting in="b" surfaceScale="6" specularConstant=".55" specularExponent="24" lighting-color="#fff" result="sp"><feDistantLight azimuth="232" elevation="52"/></feSpecularLighting><feComposite in="sp" in2="g" operator="in" result="uot"/>
+    <feMerge result="m"><feMergeNode in="g"/><feMergeNode in="toi"/><feMergeNode in="sang"/><feMergeNode in="uot"/></feMerge>
+    <feDropShadow in="m" dx="3" dy="9" stdDeviation="6" flood-color="#4a2a8a" flood-opacity=".34"/>
+  </filter>
+  <!-- Lighter version for small details -->
+  <filter id="nho" x="-30%" y="-30%" width="170%" height="180%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.500" result="b"/><feOffset in="b" dx="3" dy="3.500" result="b1"/><feComposite in="SourceAlpha" in2="b1" operator="out" result="v1"/><feFlood flood-color="#fff" flood-opacity=".7"/><feComposite in2="v1" operator="in" result="s"/>
+    <feOffset in="b" dx="-3" dy="-4" result="b2"/><feComposite in="SourceAlpha" in2="b2" operator="out" result="v2"/><feFlood flood-color="#7a2a9a" flood-opacity=".36"/><feComposite in2="v2" operator="in" result="d"/>
+    <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/><feMergeNode in="s"/></feMerge><feDropShadow in="m" dx="1" dy="3" stdDeviation="2" flood-color="#4a2a8a" flood-opacity=".35"/>
+  </filter>
+</defs></svg>
+
+<header class="nav w">
+  <div class="thanh clay pill">
+    <a class="ten" href="#dau"><i class="clay"></i>Đất Nặn</a>
+    <button type="button" class="clay pill lun" aria-expanded="false" aria-controls="ds">Menu</button>
+    <ul id="ds" class="clay"><li><a href="#tim">Find a class</a></li><li><a href="#ngay">A day</a></li><li><a href="#lop">Classes</a></li><li><a href="#phi">Fees</a></li><li><a href="#an">Pick-up</a></li><li><a href="#hoi">Q&amp;A</a></li><li><a href="#tham">Visit</a></li></ul>
+  </div>
+</header>
+
+<main class="w">
+<div class="dau" id="dau">
+  <div>
+    <h1>A small school that knows every name.</h1>
+    <p>Đất Nặn, or “modelling clay”, takes children from 18 months to 5 years: four classes, 70 children in all. We’re in Bến Cũ Ward, Ho Chi Minh City.</p>
+    <a class="nut clay pill" href="#tim">Find your child’s class</a>
+  </div>
+  <div class="canh clay">
+    <svg viewBox="0 0 640 580" role="img" aria-label="A clay school with a pink roof, next to a tree, a stack of rings, letter blocks and a many-coloured caterpillar">
+      <g filter="url(#nan)"><path fill="#a996ec" d="M-40 440C90 380 220 408 340 396S560 380 690 420V640H-40Z"/></g>
+      <g filter="url(#nan)"><g fill="#ffd873"><circle cx="104" cy="66" r="17"/><circle cx="146" cy="86" r="17"/><circle cx="160" cy="130" r="17"/><circle cx="140" cy="172" r="17"/><circle cx="96" cy="186" r="17"/><circle cx="54" cy="168" r="17"/><circle cx="40" cy="124" r="17"/><circle cx="60" cy="82" r="17"/></g></g>
+      <g filter="url(#nan)"><circle cx="100" cy="126" r="42" fill="#ffe28f"/></g>
+      <g fill="#3a1f5c"><circle cx="86" cy="122" r="4.500"/><circle cx="114" cy="122" r="4.500"/></g><path d="M88 136Q100 148 112 136" fill="none" stroke="#3a1f5c" stroke-width="4.500" stroke-linecap="round"/>
+      <g filter="url(#nan)"><path fill="#fffaff" d="M470 98C462 70 498 52 520 70 534 44 580 50 582 80 610 80 612 116 584 118H494C462 120 452 104 470 98Z"/></g>
+      <!-- Tree -->
+      <g filter="url(#nan)"><path fill="#d79a72" d="M520 300H552L560 452H512Z"/></g>
+      <g filter="url(#nan)"><circle cx="492" cy="282" r="50" fill="#8fe0c0"/></g><g filter="url(#nan)"><circle cx="582" cy="284" r="48" fill="#7fd6b4"/></g><g filter="url(#nan)"><circle cx="536" cy="222" r="58" fill="#a5ebcf"/></g>
+      <g filter="url(#nho)" fill="#ff8f80"><circle cx="512" cy="228" r="11"/><circle cx="566" cy="262" r="11"/><circle cx="486" cy="296" r="11"/><circle cx="560" cy="196" r="10"/></g>
+      <!-- The school -->
+      <g filter="url(#nan)"><rect x="366" y="126" width="42" height="92" rx="14" fill="#ff8f80"/></g>
+      <g filter="url(#nan)"><rect x="196" y="238" width="244" height="214" rx="34" fill="#ffe28f"/></g>
+      <g filter="url(#nan)"><path fill="#ff9dbf" d="M292 118C308 102 330 102 346 118L474 236C494 256 482 284 456 284H182C156 284 144 256 164 236Z"/></g>
+      <g filter="url(#nho)" fill="#ffd0e0"><circle cx="230" cy="256" r="10"/><circle cx="274" cy="256" r="10"/><circle cx="319" cy="256" r="10"/><circle cx="364" cy="256" r="10"/><circle cx="408" cy="256" r="10"/></g>
+      <g filter="url(#nho)"><path fill="#fffaff" d="M319 228C292 210 282 192 292 178 302 166 316 172 319 182 322 172 336 166 346 178 356 192 346 210 319 228Z"/></g>
+      <g filter="url(#nan)"><path fill="#8fe0c0" d="M280 452V366C280 312 358 312 358 366V452Z"/></g><g filter="url(#nho)"><circle cx="342" cy="398" r="8" fill="#ffe28f"/><circle cx="319" cy="362" r="14" fill="#cfe6ff"/></g>
+      <g filter="url(#nho)"><rect x="216" y="322" width="48" height="52" rx="16" fill="#fffaff"/><rect x="374" y="322" width="48" height="52" rx="16" fill="#fffaff"/></g><g filter="url(#nho)" fill="#a9d2ff"><rect x="223" y="329" width="15" height="17" rx="5"/><rect x="242" y="329" width="15" height="17" rx="5"/><rect x="223" y="350" width="15" height="17" rx="5"/><rect x="242" y="350" width="15" height="17" rx="5"/><rect x="381" y="329" width="15" height="17" rx="5"/><rect x="400" y="329" width="15" height="17" rx="5"/><rect x="381" y="350" width="15" height="17" rx="5"/><rect x="400" y="350" width="15" height="17" rx="5"/></g>
+      <!-- Ring stack -->
+      <g filter="url(#nho)"><rect x="42" y="456" width="128" height="34" rx="17" fill="#ff8f80"/></g><g filter="url(#nho)"><rect x="52" y="424" width="108" height="33" rx="16.500" fill="#ffc46b"/></g><g filter="url(#nho)"><rect x="62" y="393" width="88" height="32" rx="16" fill="#ffe28f"/></g><g filter="url(#nho)"><rect x="71" y="363" width="70" height="31" rx="15.500" fill="#8fe0c0"/></g><g filter="url(#nho)"><rect x="80" y="334" width="52" height="30" rx="15" fill="#9cc9ff"/></g><g filter="url(#nho)"><circle cx="106" cy="314" r="21" fill="#ff9dbf"/></g>
+      <!-- Letter blocks -->
+      <g filter="url(#nan)"><rect x="548" y="430" width="70" height="68" rx="17" fill="#ffc9a0"/></g><g filter="url(#nan)"><rect x="484" y="452" width="64" height="62" rx="16" fill="#9cc9ff"/></g>
+      <g font-family="'Baloo 2'" font-weight="800" font-size="44" fill="#3a1f5c" text-anchor="middle"><text x="583" y="480">N</text><text x="516" y="499">Đ</text></g>
+      <!-- Caterpillar -->
+      <g filter="url(#nan)"><circle cx="418" cy="522" r="26" fill="#b79bf0"/></g><g filter="url(#nan)"><circle cx="378" cy="510" r="29" fill="#ff9dbf"/></g><g filter="url(#nan)"><circle cx="334" cy="524" r="31" fill="#ffe28f"/></g><g filter="url(#nan)"><circle cx="288" cy="510" r="33" fill="#8fe0c0"/></g>
+      <path d="M222 462Q214 438 200 436M244 460Q248 436 264 434" stroke="#3a1f5c" stroke-width="6" stroke-linecap="round" fill="none"/><g filter="url(#nho)" fill="#ff8f80"><circle cx="198" cy="434" r="10"/><circle cx="266" cy="432" r="10"/></g>
+      <g filter="url(#nan)"><circle cx="234" cy="502" r="45" fill="#ffc46b"/></g>
+      <g fill="#3a1f5c"><circle cx="218" cy="496" r="6"/><circle cx="248" cy="496" r="6"/></g><g fill="#ff8f80" opacity=".7"><circle cx="206" cy="512" r="7"/><circle cx="260" cy="512" r="7"/></g><path d="M222 512Q233 525 244 512" fill="none" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<section id="tim">
+  <h2>Which class is it?</h2>
+  <p class="dan">Enter a birth date. We place children by their age in the month they start.</p>
+  <form class="tim clay" id="ftim">
+    <div style="display:grid;gap:20px">
+      <div class="o"><label for="sinh">Your child’s date of birth</label><input type="date" id="sinh" aria-describedby="l-sinh"><p class="loi" id="l-sinh" role="alert"></p></div>
+      <div class="o"><label for="vao">Starting month</label><select id="vao"></select></div>
+      <label class="tick"><input type="checkbox" id="muon">Stay on until 18:00, 400,000₫ a month</label>
+    </div>
+    <div class="kq">
+      <div class="thuoc"><svg class="bi" id="bi" viewBox="0 0 54 54" aria-hidden="true"><g filter="url(#nho)"><circle cx="27" cy="25" r="21" fill="#ff8f80"/></g><g fill="#3a1f5c"><circle cx="20" cy="23" r="3"/><circle cx="34" cy="23" r="3"/></g><path d="M21 31Q27 37 33 31" fill="none" stroke="#3a1f5c" stroke-width="3" stroke-linecap="round"/></svg><div class="doan" id="doan"></div><div class="moc" id="moc"></div></div>
+      <output id="kq" for="sinh vao muon" aria-live="polite" style="margin-top:22px"></output>
+    </div>
+  </form>
+</section>
+
+<section id="ngay">
+  <h2>A child’s day</h2>
+  <p class="dan">This caterpillar crawls from morning to afternoon. The youngest class has an extra short nap at 9:30.</p>
+  <ol class="sau">
+    <li><div class="dot mat clay" style="--c:#ffd08a"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M36 14Q30-6 16-8M74 12Q80-6 94-6" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round" fill="none"/><g filter="url(#nho)" fill="#ff8f80"><circle cx="14" cy="-9" r="8"/><circle cx="96" cy="-7" r="8"/></g><g fill="#3a1f5c"><circle cx="40" cy="31" r="5"/><circle cx="70" cy="31" r="5"/></g><path d="M45 78Q55 90 66 78" fill="none" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round"/></svg>7:00</div><div><h3>Hello and breakfast</h3><p>We take temperatures and ask how the night went.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--mint)">8:30</div><div><h3>Clay, paint, blocks</h3><p>Five or six children to a table.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--butter)">9:45</div><div><h3>Outside</h3><p>Sand, water, a slide. If it rains, the play room.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--pink)">11:00</div><div><h3>Lunch</h3><p>Cooked in our kitchen. The menu goes up on the gate every Monday.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--lilac)">12:00</div><div><h3>Nap</h3><p>A mattress each, and a teacher there the whole time.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--peach)">14:30</div><div><h3>Snack</h3><p>Fruit, yoghurt or rice porridge.</p></div></li>
+    <li><div class="dot clay" style="--c:#a9d2ff">15:15</div><div><h3>Songs and stories</h3><p>Older children pick the book for the class.</p></div></li>
+    <li><div class="dot clay" style="--c:#ffb0a4">16:30</div><div><h3>Home time</h3><p>We tell you what they ate, slept and played. Gate open until 17:00.</p></div></li>
+  </ol>
+</section>
+
+<section id="lop">
+  <h2>Four classes, four toys</h2>
+  <div class="ke">
+    <div class="lop"><svg viewBox="0 0 200 180" aria-hidden="true"><g filter="url(#nan)"><circle cx="66" cy="136" r="38" fill="#ff9dbf"/></g><g filter="url(#nan)"><circle cx="138" cy="138" r="36" fill="#9cc9ff"/></g><g filter="url(#nan)"><circle cx="102" cy="74" r="38" fill="#ffe28f"/></g><path d="M84 66Q104 48 122 70" fill="none" stroke="#ff8f80" stroke-width="8" stroke-linecap="round"/><path d="M48 138Q66 122 84 140" fill="none" stroke="#fffaff" stroke-width="8" stroke-linecap="round"/></svg><div class="tam clay"></div><div class="chuyen"><h3>Marble class</h3><p><b>18 to 24 months.</b> 12 children, 3 teachers. Learning to use a spoon, to talk, and to be away from Mum. Parents can sit in for the first week.</p></div></div>
+    <div class="lop"><svg viewBox="0 0 200 180" aria-hidden="true"><g filter="url(#nan)"><circle cx="164" cy="146" r="25" fill="#b79bf0"/></g><g filter="url(#nan)"><circle cx="128" cy="134" r="29" fill="#ffc46b"/></g><g filter="url(#nan)"><circle cx="96" cy="144" r="30" fill="#ff9dbf"/></g><g filter="url(#nan)"><circle cx="58" cy="100" r="42" fill="#8fe0c0"/></g><path d="M44 62Q38 40 26 38M70 60Q74 38 88 38" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round" fill="none"/><g filter="url(#nho)" fill="#ff8f80"><circle cx="25" cy="36" r="9"/><circle cx="90" cy="36" r="9"/></g><g fill="#3a1f5c"><circle cx="44" cy="96" r="5"/><circle cx="70" cy="96" r="5"/></g><path d="M47 110Q57 122 67 110" fill="none" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round"/></svg><div class="tam clay"></div><div class="chuyen"><h3>Caterpillar class</h3><p><b>2 to 3 years.</b> 16 children, 3 teachers. Potty training, putting on their own sandals, waiting their turn.</p></div></div>
+    <div class="lop"><svg viewBox="0 0 200 180" aria-hidden="true"><g filter="url(#nan)"><rect x="92" y="78" width="16" height="104" rx="8" fill="#d79a72"/></g><g filter="url(#nan)"><path fill="#ff8f80" d="M100 72C76 58 74 16 100 6 134 4 140 40 100 72Z"/></g><g filter="url(#nan)"><path fill="#ffe28f" d="M100 72C114 48 156 46 166 72 168 106 132 112 100 72Z"/></g><g filter="url(#nan)"><path fill="#8fe0c0" d="M100 72C124 86 126 128 100 138 66 140 60 104 100 72Z"/></g><g filter="url(#nan)"><path fill="#9cc9ff" d="M100 72C86 96 44 98 34 72 32 38 68 32 100 72Z"/></g><g filter="url(#nho)"><circle cx="100" cy="72" r="12" fill="#fffaff"/></g></svg><div class="tam clay"></div><div class="chuyen"><h3>Pinwheel class</h3><p><b>3 to 4 years.</b> 20 children, 2 teachers. Storytelling, dressing up, and growing vegetables in foam boxes behind the school.</p></div></div>
+    <div class="lop"><svg viewBox="0 0 200 180" aria-hidden="true"><g filter="url(#nan)"><path fill="#ffc46b" d="M82 146H118C122 164 112 172 100 184 88 172 78 164 82 146Z"/></g><g filter="url(#nan)"><path fill="#ff8f80" d="M68 92C46 104 42 130 46 152L74 138ZM132 92C154 104 158 130 154 152L126 138Z"/></g><g filter="url(#nan)"><path fill="#fffaff" d="M100 4C132 28 144 84 128 148H72C56 84 68 28 100 4Z"/></g><g filter="url(#nan)"><path fill="#b79bf0" d="M100 4C116 16 126 34 131 54H69C74 34 84 16 100 4Z"/></g><g filter="url(#nho)"><circle cx="100" cy="86" r="17" fill="#9cc9ff"/></g></svg><div class="tam clay"></div><div class="chuyen"><h3>Rocket class</h3><p><b>4 to 5 years.</b> 22 children, 2 teachers. Counting, first letters, clearing their own table. They stay until the summer before primary school.</p></div></div>
+  </div>
+</section>
+
+<section id="phi">
+  <h2>Fees, line by line</h2>
+  <div class="tien">
+    <div class="phieu clay"><h3>One month’s bill, Pinwheel class</h3>
+      <dl><dt>Tuition</dt><dd>4,400,000₫</dd><dt>Meals<small>22 days, three meals, 45,000₫ a day</small></dt><dd>990,000₫</dd><dt>Absence with notice<small>2 days, meals refunded</small></dt><dd>−90,000₫</dd><dt class="tong">Due this month</dt><dd class="tong">5,300,000₫</dd></dl></div>
+    <ul class="ghi">
+      <li><b>One joining fee of 1,500,000₫</b>Covers two uniforms, a nap mattress, a backpack and paints for the year.</li>
+      <li style="--b:#ffe08a"><b>10% off for brothers and sisters</b>Taken from the younger child’s tuition.</li>
+      <li style="--b:#8fe0c0"><b>No meal charge for days off</b>Message us before 8:00 and the cost comes off next month’s bill.</li>
+      <li style="--b:#b79bf0"><b>No class fund</b>Outings, holiday parties and the end-of-year photo are already in the tuition.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="an clay" id="an">
+  <h2 class="tr">We know the face of everyone at pick-up</h2>
+  <svg viewBox="0 0 360 316" role="img" aria-label="A clay pick-up card showing a child, the two people allowed to collect them, and a key">
+    <g filter="url(#nan)"><path fill="none" stroke="#b79bf0" stroke-width="16" stroke-linecap="round" d="M120 10C130 40 158 58 176 66M240 10C230 40 202 58 184 66"/></g>
+    <g filter="url(#nan)"><rect x="50" y="64" width="260" height="196" rx="34" fill="#fffaff"/></g><g filter="url(#nho)"><rect x="152" y="54" width="56" height="26" rx="13" fill="#ffc46b"/></g>
+    <g filter="url(#nan)"><circle cx="122" cy="150" r="38" fill="#ffd9bd"/></g><g filter="url(#nho)"><path fill="#a8694a" d="M84 142C82 100 160 98 160 142 146 122 104 124 84 142Z"/></g><g fill="#3a1f5c"><circle cx="110" cy="152" r="4"/><circle cx="134" cy="152" r="4"/></g><path d="M113 164Q122 174 131 164" fill="none" stroke="#3a1f5c" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#3a1f5c" font-family="'Baloo 2'" font-weight="800"><text x="182" y="134" font-size="25">Mít</text><text x="182" y="162" font-size="19" font-weight="600">Caterpillars</text></g>
+    <g filter="url(#nho)"><circle cx="196" cy="212" r="19" fill="#9cc9ff"/><circle cx="244" cy="212" r="19" fill="#ff9dbf"/></g><g fill="#3a1f5c"><circle cx="190" cy="210" r="2.800"/><circle cx="202" cy="210" r="2.800"/><circle cx="238" cy="210" r="2.800"/><circle cx="250" cy="210" r="2.800"/></g><path d="M191 218Q196 223 201 218M239 218Q244 223 249 218" fill="none" stroke="#3a1f5c" stroke-width="2.800" stroke-linecap="round"/>
+    <text x="84" y="232" fill="#3a1f5c" font-family="'Baloo 2'" font-weight="600" font-size="18">Pick-up</text>
+    <g filter="url(#nan)"><path fill="none" stroke="#ff8f80" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M306 246 260 286M274 274 284 286M288 262 298 274"/><circle cx="322" cy="232" r="17" fill="none" stroke="#ff8f80" stroke-width="14"/></g>
+  </svg>
+  <ul>
+    <li><b>Two people, with photos on file</b>If a stranger comes, we call you first. Until we reach you, your child stays with us.</li>
+    <li><b>Gate locked from 8:30</b>During school hours, visitors are always with a member of staff.</li>
+    <li><b>Cameras in the yard and classrooms</b>You can watch recordings in the office if you need to. We never stream the children online.</li>
+    <li><b>A fever of 38 degrees or more</b>We ring you at once and let your child lie down in a separate room. We only give medicine with a prescription and your signature.</li>
+    <li><b>Allergies on the card and in the kitchen</b>If your child can’t eat something, the kitchen cooks a separate portion at no extra cost.</li>
+    <li><b>Late pick-up</b>After 17:00, or 18:00 if you’ve paid to stay on: 50,000₫ for every 30 minutes.</li>
+  </ul>
+</div>
+
+<section class="hoi" id="hoi">
+  <h2>Parents often ask</h2>
+  <div>
+    <details open><summary>What if my child cries a lot at first?</summary><p>The first week is half days, and you can sit in. We send you a photo mid-morning. Most children need two to three weeks to settle.</p></details>
+    <details><summary>Do you take children still in nappies?</summary><p>Yes, in the Marble and Caterpillar classes. Bring nappies along, and we’ll start potty training when your child is ready.</p></details>
+    <details><summary>How long is the wait if a class is full?</summary><p>The class finder above shows the earliest month with a place. Joining the waiting list is free, and we call in order.</p></details>
+    <details><summary>Can we try it first?</summary><p>Yes, for three days at 150,000₫ a day, lunch included. If your child joins, we take that off the bill.</p></details>
+    <details><summary>When is the school closed?</summary><p>On Sundays, public holidays and Tết, the lunar new year. On Saturdays we open for half a day for families who need it, at 180,000₫ a time.</p></details>
+  </div>
+</section>
+
+<section class="tham" id="tham">
+  <div>
+    <h2>Bring your child to play</h2>
+    <p class="dan">Each visit lasts an hour, with six families at most. Children get clay and time in the yard; parents see the classrooms and kitchen and talk to the teachers.</p>
+    <p style="margin-top:16px"><b>12 Hẻm Kẹo Kéo, Bến Cũ Ward, Ho Chi Minh City</b><br>Call us: <a href="tel:0900000012">090 000 00 12</a></p>
+  </div>
+  <form class="clay" id="don" novalidate>
+    <fieldset class="r"><legend>Visits, Saturdays at 9:00</legend><div class="ngay" id="buoi"></div><p class="loi" id="l-buoi"></p></fieldset>
+    <div class="o"><label for="ten">Parent’s name</label><input id="ten" autocomplete="name" aria-describedby="l-ten"><p class="loi" id="l-ten"></p></div>
+    <div class="o"><label for="sdt">Phone number</label><input id="sdt" type="tel" autocomplete="tel" aria-describedby="l-sdt"><p class="loi" id="l-sdt"></p></div>
+    <div class="o r"><label for="be">Child’s name and age (optional)</label><input id="be"></div>
+    <button class="nut clay pill r">Book a visit</button>
+  </form>
+</section>
+</main>
+
+<footer><div class="w">
+  <div><p class="ten"><i class="clay"></i>Đất Nặn</p><p>A small preschool for children from 18 months to 5 years</p></div>
+  <p><b>Address</b><br>12 Hẻm Kẹo Kéo, Bến Cũ Ward, Ho Chi Minh City</p>
+  <p><b>School hours</b><br>Monday to Friday<br>7:00 to 17:00</p>
+  <p><b>Phone</b><br><a href="tel:0900000012">090 000 00 12</a></p>
+</div></footer>
+
+<script>
+/* ===== Class data: ages in months, con = free places in each of the next 6 months ===== */
+const LOP = [
+  { ten: 'Marble', tu: 18, den: 24, be: 12, co: 3, gia: 5200000, con: [2, 1, 1, 3, 3, 4], mau: '#ffb5d2', moc: '18 mo' },
+  { ten: 'Caterpillar', tu: 24, den: 36, be: 16, co: 3, gia: 4800000, con: [0, 0, 0, 2, 2, 3], mau: '#aeecd3', moc: '2 years' },
+  { ten: 'Pinwheel', tu: 36, den: 48, be: 20, co: 2, gia: 4400000, con: [5, 5, 4, 4, 6, 6], mau: '#a9d2ff', moc: '3 years' },
+  { ten: 'Rocket', tu: 48, den: 72, be: 22, co: 2, gia: 4200000, con: [3, 3, 2, 2, 2, 9], mau: '#d9cdff', moc: '4 to 5 years' }
+];
+const AN = 45000 * 22, MUON = 400000;
+
+const $ = s => document.querySelector(s), vnd = n => n.toLocaleString('en-GB') + '₫', nay = new Date();
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const THANG = Array.from({ length: 6 }, (_, i) => new Date(nay.getFullYear(), nay.getMonth() + 1 + i, 1)), tenThang = d => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), so = (n, x) => `${n} ${x}${n == 1 ? '' : 's'}`;
+$('#vao').innerHTML = THANG.map((d, i) => `<option value="${i}">${tenThang(d)}</option>`).join('');
+$('#doan').innerHTML = LOP.map(l => `<span style="--n:${l.den - l.tu};--c:${l.mau}"></span>`).join('');
+$('#moc').innerHTML = LOP.map(l => `<span style="--n:${l.den - l.tu}">${l.moc}</span>`).join('');
+const soThang = (s, d) => (d.getFullYear() - s.getFullYear()) * 12 + d.getMonth() - s.getMonth() - (d.getDate() < s.getDate() ? 1 : 0);
+const tuoi = m => m < 24 ? `${m} months` : `${Math.floor(m / 12)} years${m % 12 ? ` ${so(m % 12, 'month')}` : ''}`, lopCua = m => LOP.find(l => m >= l.tu && m < l.den);
+
+/* The demo opens with a 3-year-old so there is a result to see */
+$('#sinh').max = iso(nay); $('#sinh').value = iso(new Date(nay.getFullYear() - 3, nay.getMonth() - 3, 12));
+function ve() {
+  const v = $('#sinh').value, s = new Date(v + 'T00:00'), i = +$('#vao').value, d = THANG[i], bi = $('#bi'), kq = $('#kq');
+  const sai = !v ? 'Enter the full day, month and year.' : s > nay ? 'That date hasn’t happened yet.' : '';
+  $('#l-sinh').textContent = sai; $('#sinh').setAttribute('aria-invalid', !!sai); bi.toggleAttribute('hidden', !!sai);
+  if (sai) { kq.innerHTML = '<p>Once we have a birth date, the class and fees appear here.</p>'; return; }
+  const m = soThang(s, d); bi.style.setProperty('--x', Math.min(98, Math.max(2, (m - 18) / 54 * 100)) + '%');
+  if (m < 18) { const du = new Date(s.getFullYear(), s.getMonth() + 18, s.getDate()); kq.innerHTML = `<p class="to">A little too young</p><p>In ${tenThang(d)} your child will be ${m < 1 ? 'less than a month' : so(m, 'month')} old. We take children from 18 months, so the earliest day is ${du.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. You’re welcome to visit before then.</p>`; return; }
+  if (m >= 72) { kq.innerHTML = `<p class="to">Old enough for primary school</p><p>In ${tenThang(d)} your child will be ${tuoi(m)} old. We only take children under 6.</p>`; return; }
+  const l = lopCua(m), con = l.con[i], tong = l.gia + AN + ($('#muon').checked ? MUON : 0), sau = THANG.findIndex((t, k) => { const x = k > i && lopCua(soThang(s, t)); return x && x.con[k]; });
+  kq.innerHTML = `<p>In ${tenThang(d)} your child will be ${tuoi(m)} old and join the</p><p class="to">${l.ten} class</p>
+    <div class="cho" aria-hidden="true">${'<i></i>'.repeat(l.be - con)}${'<i class="con"></i>'.repeat(con)}</div>
+    <p><b>${con ? `${so(con, 'place')} left` : 'No places left'}</b> in a class of ${l.be} with ${l.co} teachers.</p>
+    ${con ? '' : sau > 0 ? `<button type="button" class="doi clay pill lun" data-t="${sau}">See ${tenThang(THANG[sau])}, places in ${lopCua(soThang(s, THANG[sau])).ten} class</button>` : '<p>No places in the next six months. Call us to join the waiting list.</p>'}
+    <dl><dt>Tuition</dt><dd>${vnd(l.gia)}</dd><dt>Meals, 22 days</dt><dd>${vnd(AN)}</dd>${$('#muon').checked ? `<dt>Staying until 18:00</dt><dd>${vnd(MUON)}</dd>` : ''}</dl>
+    <strong>${vnd(tong)}</strong><p>a month</p>`;
+}
+$('#ftim').addEventListener('input', ve); $('#ftim').addEventListener('submit', e => e.preventDefault());
+$('#kq').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { $('#vao').value = b.dataset.t; ve(); $('#vao').focus(); } };
+ve();
+
+/* The next four Saturdays. Free places are made-up data */
+const T7 = Array.from({ length: 4 }, (_, i) => { const d = new Date(nay); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7) + i * 7); return d; }), CHO = [0, 2, 5, 6];
+$('#buoi').innerHTML = T7.map((d, i) => `<label class="clay"><input type="radio" name="buoi" value="${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}" ${CHO[i] ? '' : 'disabled'}>${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}<small>${CHO[i] ? `${so(CHO[i], 'place')} left` : 'Full'}</small></label>`).join('');
+
+/* Phone menu */
+const nut = $('.thanh button'), ds = $('#ds'), mo = v => { nut.setAttribute('aria-expanded', v); ds.classList.toggle('mo', v); };
+nut.onclick = () => mo(nut.getAttribute('aria-expanded') != 'true');
+ds.onclick = e => e.target.closest('a') && mo(false);
+document.addEventListener('keydown', e => { if (e.key == 'Escape' && ds.classList.contains('mo')) { mo(false); nut.focus(); } });
+
+/* Form */
+const KIEM = { buoi: () => $('[name=buoi]:checked') ? '' : 'Choose a visit with places left.', ten: () => $('#ten').value.trim().length > 1 ? '' : 'Please give us a parent’s name.', sdt: () => /^0\d{9}$/.test($('#sdt').value.replace(/[\s.-]/g, '')) ? '' : 'The phone number needs 10 digits, starting with 0.' };
+const xet = k => { const l = KIEM[k](); $('#l-' + k).textContent = l; if (k != 'buoi') $('#' + k).setAttribute('aria-invalid', !!l); return !l; };
+$('#don').addEventListener('input', e => { const k = e.target.name || e.target.id; if (KIEM[k] && $('#l-' + k).textContent) xet(k); });
+$('#don').addEventListener('submit', e => {
+  e.preventDefault(); const h = Object.keys(KIEM).filter(k => !xet(k)); if (h.length) return (h[0] == 'buoi' ? $('[name=buoi]:enabled') : $('#' + h[0])).focus();
+  const x = document.createElement('div'); x.className = 'xong clay'; x.tabIndex = -1; x.setAttribute('role', 'status'); x.innerHTML = '<h3></h3><p>This is a demo, so nothing has been sent. On a real site, the school office would message you the same day.</p>';
+  x.firstChild.textContent = `See you at 9:00 on Saturday ${$('[name=buoi]:checked').value}, ${$('#ten').value.trim()}.`; e.target.replaceWith(x); x.focus();
+});
+/* Report the height to the catalogue page index.html */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-claymorphism', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

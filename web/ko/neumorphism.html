@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dịu | 치과가 무서운 분들을 위한 치과</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23276b55'/%3E%3Cpath fill='%23fff' d='M9 6q4-1 7 1 3-2 7-1 5 3 2 11-2 4-2 9-3 2-4-3-1-5-3-5t-3 5q-1 5-4 3 0-5-2-9Q4 9 9 6z'/%3E%3C/svg%3E">
+<meta name="description" content="Hồ Sen동에 있는, 치과가 무서운 분들을 위한 치과예요. 손을 들면 멈추고, 가격은 치료 전에 알려 드리고, 환자마다 방을 따로 써요. 예약과 가격 확인을 이 페이지에서 바로 하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Gowun+Dodum&display=swap">
+<style>
+/* One background colour only. Two shadows make things raised or sunken: light from the top left, dark at the bottom right.
+   Anything clickable also has a --vien border and turns solid --sage when selected, so nobody has to guess from shadows */
+:root{--bg:#e6eaf0;--ink:#3a4353;--soft:#566073;--dark:#bcc4d1;--light:#fff;--sage:#276b55;--vien:#7b8798;
+  --up:-7px -7px 15px var(--light),7px 7px 15px var(--dark);
+  --up-l:-14px -14px 30px var(--light),14px 14px 32px var(--dark);
+  --up-s:-3px -3px 7px var(--light),4px 4px 8px var(--dark);
+  --in:inset -5px -5px 10px var(--light),inset 5px 5px 11px var(--dark);
+  --in-s:inset -3px -3px 6px var(--light),inset 3px 3px 7px var(--dark)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{font:500 17px/1.55 Quicksand,'Gowun Dodum',sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--sage);font-weight:700;text-underline-offset:3px}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.22;text-wrap:balance}
+h2{font-size:clamp(29px,7.6vw,42px)}
+h3{font-size:21px}
+ul,ol{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--sage);outline-offset:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.phu{color:var(--soft);margin-top:10px;max-width:58ch}
+section{padding-top:84px}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:13px 26px 14px;border:0;border-radius:18px;background:var(--sage);color:#fff;font-weight:700;text-decoration:none;line-height:1.25;box-shadow:-4px -4px 9px var(--light),5px 6px 12px #a7b1c1}
+.nut:hover{background:#1f5a47}.nut:active{box-shadow:inset 3px 3px 7px #174536}
+.nut.em{background:var(--bg);color:var(--sage);border:2px solid var(--sage)}.nut.em:hover{background:#dbe4e6}
+
+/* Top bar */
+header{position:sticky;top:0;z-index:8;background:var(--bg)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:700;font-size:25px;line-height:1.2;padding:8px 24px 10px;border-radius:99px;box-shadow:var(--up-s);text-decoration:none;color:var(--ink)}
+nav ul{display:none}
+nav li a{display:flex;align-items:center;min-height:46px;padding:0 13px;color:var(--ink);text-decoration:none;font-weight:600}
+nav li a:hover{color:var(--sage)}
+.mn{min-height:46px;padding:0 20px 2px;border-radius:14px;border:1.5px solid var(--vien);background:var(--bg);font-weight:700;box-shadow:var(--up-s)}
+.mn[aria-expanded=true]{box-shadow:var(--in-s);color:var(--sage);border-color:var(--sage)}
+nav.mo ul{display:grid;width:100%;padding:6px 18px;border-radius:22px;box-shadow:var(--in);margin-bottom:8px}
+nav.mo li+li{border-top:1px solid #c6cdd8}nav.mo li a{min-height:52px;padding:0 4px}
+
+/* Hero: the tooth sits in a sunken dish with a breathing ring around it */
+.dau{display:grid;gap:30px;padding-top:26px}
+h1{font-size:clamp(37px,10.2vw,64px);line-height:1.14}
+.dau .phu{font-size:18px}
+.hang{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.canh{position:relative;width:100%;max-width:350px;margin:6px auto 0}
+.dia{position:relative;aspect-ratio:1;border-radius:50%;box-shadow:var(--up-l);display:grid;place-items:center}
+.dia::before{content:"";position:absolute;inset:9%;border-radius:50%;box-shadow:inset -12px -12px 24px var(--light),inset 13px 13px 28px #b3bccb}
+.dia svg{position:relative;width:62%;height:auto;overflow:visible}
+.vong{position:absolute;inset:3.500%;border-radius:50%;border:7px solid var(--sage);opacity:.18;transition:transform 4s ease-in-out,opacity 4s}
+.dangtho .vong{opacity:.4}
+.dangtho.hit .vong{transform:scale(1.07);opacity:1}
+.dangtho:not(.hit) .vong{transition-duration:6s}
+.tho{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;min-height:54px;flex-wrap:wrap}
+.tho output:empty{display:none}
+.tho output{font-weight:700;color:var(--sage);min-width:92px}
+.chon{border:1.5px solid var(--vien);background:var(--bg);border-radius:16px;box-shadow:var(--up-s);font-weight:700;min-height:50px;padding:10px 20px 11px}
+.chon[aria-pressed=true]{background:var(--sage);color:#fff;border-color:var(--sage);box-shadow:inset 3px 3px 7px #174536}
+.hua{display:grid;gap:0;margin-top:44px;border-radius:26px;box-shadow:var(--in);padding:8px 24px}
+.hua li{padding:16px 0}.hua li+li{border-top:1px solid #c6cdd8}
+.hua b{display:block;font-size:19px}
+
+/* Fears */
+.so{display:grid;gap:24px;margin-top:26px}
+.sods{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sods button{text-align:left;line-height:1.3;min-height:62px}
+.sotl{border-radius:28px;box-shadow:var(--in);padding:28px 24px 30px;min-height:268px}
+.sotl h3{font-size:25px}
+.sotl p{margin-top:10px}
+.sotl li{position:relative;padding:9px 0 9px 30px}
+.sotl ul{margin-top:8px}
+.sotl li::before,.gia li::before{content:"";position:absolute;left:4px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--sage)}
+
+/* Booking */
+.lich{display:grid;gap:26px;margin-top:28px}
+fieldset{border:0;padding:0;min-width:0}
+.buoc{display:grid;gap:34px}
+legend{font-weight:700;font-size:21px;padding:0;margin-bottom:14px}
+.r{position:relative;display:block}
+.r input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.r>span{display:block;border-radius:18px;border:1.5px solid var(--vien);box-shadow:var(--up-s);padding:13px 16px 14px;font-weight:700;line-height:1.35;height:100%}
+.r small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.r input:hover:not(:disabled)+span{border-color:var(--sage);color:var(--sage)}
+.r input:checked+span,.r input:checked:hover+span{background:var(--sage);border-color:var(--sage);color:#fff;box-shadow:inset 3px 3px 7px #174536}
+.r input:checked+span small{color:#e4f2ec}
+.r input:focus-visible+span{outline:3px solid var(--sage);outline-offset:4px}
+.r input:disabled{cursor:not-allowed}
+.r input:disabled+span{box-shadow:none;border:1.5px dashed #98a3b3;color:var(--soft)}
+.r input:disabled+span b{text-decoration:line-through;font-weight:600}
+.dv{display:grid;gap:13px}
+.dv .r>span{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.dv em{font-style:normal;white-space:nowrap}
+.bs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bs .r>span{padding:12px 10px 13px;text-align:center}
+.ngay{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ngay .r>span,.gio .r>span{text-align:center;padding:10px 2px 11px}
+.gio{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.buoi{grid-column:1/-1;font-weight:600;color:var(--soft);margin-top:4px}
+.lo{border-radius:24px;box-shadow:var(--in);padding:22px 20px}
+.lo output{display:block;margin-top:12px;min-height:80px}
+.lo output b{display:block;font-size:19px;color:var(--sage)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:99px;border:1.5px solid var(--vien);background:linear-gradient(var(--sage),var(--sage)) 0/var(--p,30%) 100% no-repeat}
+input[type=range]::-moz-range-track{height:16px;border-radius:99px;border:1.5px solid var(--vien);background:linear-gradient(var(--sage),var(--sage)) 0/var(--p,30%) 100% no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-12px;border-radius:50%;background:linear-gradient(145deg,#fbfdff,#d3dae4);border:3px solid var(--sage);box-shadow:3px 4px 8px #9aa5b8}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#f3f6fa;border:3px solid var(--sage)}
+.moc{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:var(--soft)}
+.phieu{border-radius:30px;box-shadow:var(--up);padding:26px 22px 28px;align-self:start}
+.phieu dl{margin-top:12px}
+.phieu dl div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #c6cdd8}
+.phieu dt{color:var(--soft)}.phieu dd{margin:0;font-weight:700;text-align:right}
+.tong{font-size:32px;font-weight:700;line-height:1.2;margin-top:16px}
+.f{margin-top:16px}
+.f label{font-weight:700;display:block;margin-bottom:7px}
+.f input{width:100%;min-height:54px;padding:11px 18px 12px;border-radius:16px;border:1.5px solid var(--vien);background:var(--bg);box-shadow:var(--in-s)}
+.f [aria-invalid=true]{border:2.500px solid #a3312f}
+.e{color:#97292a;font-weight:700;margin-top:7px}.e:empty{display:none}
+.phieu .nut{width:100%;margin-top:20px}
+.xong:not(:empty){margin-top:18px;padding:16px 18px;border-radius:18px;border:2px solid var(--sage);font-weight:600}
+
+/* One appointment: sunken groove, raised beads */
+.buoikham{display:grid;gap:26px}
+.ranh{position:relative;padding-left:62px}
+.ranh::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:32px;border-radius:99px;box-shadow:var(--in-s)}
+.ranh li{position:relative;padding-bottom:30px}.ranh li:last-child{padding-bottom:6px}
+.ranh li::before{content:"";position:absolute;left:-49px;top:5px;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#fbfdff,#cfd6e1);box-shadow:2px 3px 5px #98a3b6}
+.ranh li.lam::before{background:var(--sage);height:calc(100% - 38px);border-radius:99px;box-shadow:2px 3px 6px #98a3b6}
+.ranh span{color:var(--sage);font-weight:700}
+.ranh p{margin-top:3px;max-width:56ch}
+
+/* Stop button */
+.dung{display:grid;gap:30px;margin-top:84px;padding:34px 24px 36px;border-radius:36px;box-shadow:var(--up-l)}
+.dungnut{justify-self:center;text-align:center}
+.to{width:216px;height:216px;border-radius:50%;border:0;background:linear-gradient(145deg,#33806a,#1f5a47);color:#fff;font-weight:700;font-size:25px;line-height:1.25;box-shadow:0 0 0 14px var(--bg),0 0 0 16px var(--vien),-12px -12px 28px 12px var(--light),14px 14px 30px 12px var(--dark)}
+.to:active,.to[aria-pressed=true]{background:#1c5140;box-shadow:0 0 0 14px var(--bg),0 0 0 16px var(--vien),inset 8px 8px 16px #123a2d}
+.to svg{display:block;margin:0 auto 6px;width:66px}
+.dungnut output{display:block;margin-top:34px;font-weight:700;min-height:54px;max-width:300px}
+.dung ul{margin-top:16px}.dung li{padding:13px 0;border-top:1px solid #c6cdd8}.dung li b{display:block}
+
+/* Prices */
+.gia{margin-top:26px;border-radius:28px;box-shadow:var(--in);padding:8px 22px}
+.gia table{width:100%;border-collapse:collapse}
+.gia th,.gia td{text-align:left;padding:16px 0;border-bottom:1px solid #c6cdd8;vertical-align:top;font-weight:500}
+.gia tr:last-child>*{border:0}
+.gia th b{display:block;font-size:18px}.gia th span{color:var(--soft);display:block;font-size:16px}
+.gia td{text-align:right;font-weight:700;padding-left:14px;font-size:18px}
+.gia .t{display:none}
+.gia .ng{color:var(--soft)}
+.sau{margin-top:22px}
+
+/* Dentists */
+.nguoi{display:grid;gap:30px;margin-top:30px}
+.nguoi article{display:grid;grid-template-columns:104px 1fr;gap:4px 20px;align-items:start}
+.nguoi svg{width:104px;height:104px;border-radius:50%;box-shadow:var(--up);grid-row:1/4}
+.nguoi b{color:var(--sage)}
+
+/* Urgent care */
+.cap{display:grid;gap:26px;margin-top:84px;padding:32px 24px;border-radius:32px;border:2.500px solid #a3312f}
+.cap h2{color:#8f2726}
+.cap a.goi{display:block;font-size:34px;color:#8f2726;margin-top:14px;white-space:nowrap}
+.cap dt{font-weight:700;font-size:19px}.cap dd{margin:4px 0 18px}.cap dd:last-child{margin:4px 0 0}
+
+details{border-radius:20px;border:1.5px solid var(--vien);box-shadow:var(--up-s);margin-top:16px}
+summary{list-style:none;cursor:pointer;padding:17px 20px 18px;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center;border-radius:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;border:solid var(--sage);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details[open]{box-shadow:var(--in-s)}
+details p{padding:0 20px 20px;max-width:66ch}
+
+footer{margin-top:90px;padding:36px 0 44px;border-top:1px solid #c6cdd8}
+footer .wrap{display:grid;gap:22px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer strong{font-size:25px}
+
+@media (min-width:900px){
+  .wrap{padding:0 36px}
+  nav ul{display:flex}.mn{display:none}
+  nav .ct{border:2px solid var(--sage);border-radius:14px;color:var(--sage);padding:0 18px;margin-left:8px}
+  section{padding-top:116px}
+  .dau{grid-template-columns:1.12fr 1fr;align-items:center;gap:50px;padding-top:34px}
+  .dau .phu{font-size:20px}
+  .canh{max-width:450px}
+  .hua{grid-template-columns:repeat(4,1fr);padding:26px 14px;margin-top:66px}
+  .hua li{padding:2px 20px}.hua li+li{border:0;border-left:1px solid #c6cdd8}
+  .so{grid-template-columns:1fr 1.1fr;gap:44px;align-items:stretch;margin-top:32px}
+  .sotl{padding:38px 40px}
+  .lich{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;margin-top:36px}
+  .dv{grid-template-columns:1fr 1fr}
+  .dv .r>span{flex-direction:column;align-items:flex-start;gap:4px;justify-content:flex-start}
+  .ngay{grid-template-columns:repeat(7,1fr)}.gio{grid-template-columns:repeat(6,1fr)}
+  .phieu{position:sticky;top:92px;padding:30px 30px 32px}
+  .buoikham{grid-template-columns:1fr 1.5fr;gap:60px}
+  .dung{grid-template-columns:1.25fr 1fr;gap:50px;align-items:center;padding:56px 60px;margin-top:116px;border-radius:44px}
+  .gia{padding:14px 38px}
+  .gia .t{display:table-cell;color:var(--soft);font-weight:600;font-size:17px}
+  .gia .d{display:none}
+  .nguoi{grid-template-columns:repeat(3,1fr);gap:40px}
+  .nguoi article{grid-template-columns:1fr}.nguoi svg{width:150px;height:150px;grid-row:auto;margin-bottom:18px}
+  .cap{grid-template-columns:1fr 1.5fr;gap:56px;padding:46px 52px;margin-top:116px}
+  .hoi{display:grid;grid-template-columns:1fr 1.7fr;gap:56px}
+  .hoi details:first-child{margin-top:0}
+  footer .wrap{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Korean type. Gowun Dodum has one weight, so a hairline stroke stands in for bold */
+body{word-break:keep-all;overflow-wrap:break-word;line-height:1.65}
+p,li,dd,small{text-wrap:pretty}
+h1,h2,h3,b,strong,legend,label,summary,button,.nut,.tong,.phieu dd,.gia td,.ranh span,.chon,.dv em,.dungnut output,.xong,.e,a{font-weight:600;-webkit-text-stroke:.022em}
+.r small,.moc,.buoi,.gia td.t,.sotl p,nav li a{-webkit-text-stroke:0}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.3}
+h1{font-size:clamp(34px,9.4vw,58px);line-height:1.25}
+h2{font-size:clamp(28px,7.2vw,39px)}
+.gia td{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav id="nav" aria-label="주 메뉴">
+  <a class="logo" href="#dau">Dịu</a>
+  <button type="button" class="mn" id="mn" aria-expanded="false" aria-controls="muc">메뉴</button>
+  <ul id="muc"><li><a href="#so">무서운 것</a></li><li><a href="#buoi">진료 과정</a></li><li><a href="#gia">가격표</a></li><li><a href="#bac-si">의사</a></li><li><a href="#cap-cuu">급한 통증</a></li><li><a class="ct" href="#lich">예약</a></li></ul>
+</nav></div></header>
+
+<main>
+<div class="wrap">
+  <div class="dau" id="dau">
+    <div>
+      <h1>치과가 무섭다면 여기로 오세요. 천천히 할게요.</h1>
+      <p class="phu">Dịu는 Hồ Sen동에 있는 치과예요. 손을 들면 의사가 멈추고, 가격은 치료 전에 알려 드려요. 첫날은 치아만 보고 가셔도 괜찮아요. 첫 검진은 150,000동이에요.</p>
+      <div class="hang"><a class="nut" href="#lich">빈 시간 보기</a><a class="nut em" href="#so">무서우면 어떡하죠?</a></div>
+    </div>
+    <div class="canh" id="canh">
+      <div class="dia"><i class="vong"></i>
+        <svg viewBox="0 0 240 262" role="img" aria-label="눈을 감고 편히 쉬는 동글동글한 치아">
+          <defs>
+            <linearGradient id="men" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fdfeff"/><stop offset=".5" stop-color="#e9edf3"/><stop offset="1" stop-color="#c3cbd8"/></linearGradient>
+            <filter id="noi" x="-40%" y="-40%" width="190%" height="190%"><feDropShadow dx="-9" dy="-9" stdDeviation="9" flood-color="#fff"/><feDropShadow dx="13" dy="16" stdDeviation="13" flood-color="#9fabbd"/></filter>
+            <filter id="mo" x="-60%" y="-160%" width="220%" height="420%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <path filter="url(#noi)" fill="url(#men)" d="M120 34C98 16 60 4 34 30C6 58 14 104 28 138C40 168 42 204 52 234C58 254 80 254 86 232C92 208 98 176 120 176S148 208 154 232C160 254 182 254 188 234C198 204 200 168 212 138C226 104 234 58 206 30C180 4 142 16 120 34Z"/>
+          <path d="M44 52C52 32 74 30 90 38" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" filter="url(#mo)"/>
+          <path d="M44 56C50 42 62 36 74 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+          <path d="M120 38C126 54 142 60 158 56" fill="none" stroke="#b4bdcc" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <g fill="none" stroke="#3a4353" stroke-width="6" stroke-linecap="round"><path d="M66 100Q80 114 94 100M146 100Q160 114 174 100M106 126Q120 138 134 126"/></g>
+          <g fill="#276b55" opacity=".2" filter="url(#mo)"><ellipse cx="62" cy="126" rx="15" ry="9"/><ellipse cx="178" cy="126" rx="15" ry="9"/></g>
+        </svg>
+      </div>
+      <div class="tho"><button type="button" class="chon" id="tho" aria-pressed="false">1분 동안 천천히 숨쉬기</button><output id="thoLoi" aria-live="off"></output></div>
+    </div>
+  </div>
+  <ul class="hua"><li><b>환자마다 방 하나</b>다른 사람의 드릴 소리를 들으며 기다리지 않아요.</li><li><b>가격 먼저</b>좋다고 하셔야 시작해요.</li><li><b>혼내지 않아요</b>10년 만에 오셔도 괜찮아요.</li><li><b>언제든 중단</b>치료한 만큼만 내시면 돼요.</li></ul>
+
+  <section id="so">
+    <h2>무엇이 가장 무서운가요?</h2>
+    <p class="phu">하나를 고르면 저희가 어떻게 하는지 보여 드려요.</p>
+    <div class="so"><div class="sods" id="sods"></div><div class="sotl" id="sotl" aria-live="polite"></div></div>
+  </section>
+
+  <section id="lich">
+    <h2>예약</h2>
+    <p class="phu">받을 진료를 먼저 고르세요. 진료 시간에 맞춰 빈 시간을 보여 드려요.</p>
+    <form class="lich" id="form" novalidate>
+      <div class="buoc" id="buoc">
+        <fieldset><legend>어떤 진료가 필요하세요?</legend><div class="dv" id="dv"></div></fieldset>
+        <fieldset><legend>의사</legend><div class="bs" id="bs"></div></fieldset>
+        <fieldset><legend>얼마나 긴장되세요?</legend>
+          <div class="lo"><input type="range" id="lo" min="0" max="10" value="3" aria-label="불안 정도, 0부터 10까지"><div class="moc" aria-hidden="true"><span>0, 괜찮음</span><span>10, 집에 가고 싶음</span></div><output id="loLoi" for="lo"></output></div></fieldset>
+        <fieldset><legend>날짜</legend><div class="ngay" id="ngay"></div></fieldset>
+        <fieldset><legend>시작 시간</legend><div class="gio" id="gio"></div></fieldset>
+      </div>
+      <div class="phieu">
+        <h3>내 예약</h3>
+        <div aria-live="polite"><dl id="tom"></dl><p class="tong" id="tong"></p><p id="tongPhu" style="color:var(--soft)"></p></div>
+        <p class="e" id="e-gio"></p>
+        <div class="f"><label for="ten">이름</label><input id="ten" autocomplete="name" aria-describedby="e-ten"><p class="e" id="e-ten"></p></div>
+        <div class="f"><label for="dt">전화번호</label><input id="dt" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-dt"><p class="e" id="e-dt"></p></div>
+        <div class="f"><label for="dan">미리 알려 주실 점 (선택)</label><input id="dan" placeholder="예: 주사기는 안 보이게 해 주세요"></div>
+        <button class="nut">이 시간으로 예약</button>
+        <div class="xong" id="xong" role="status"></div>
+      </div>
+    </form>
+  </section>
+
+  <section id="buoi" class="buoikham">
+    <div><h2>60분 진료는 이렇게 진행돼요</h2><p class="phu">충치를 때우는 날을 예로 들게요. 초록색 구간이 실제로 입안을 치료하는 시간이에요.</p></div>
+    <ol class="ranh">
+      <li><span>처음 5분</span><h3>보통 의자에 앉아 이야기하기</h3><p>무엇이 무서운지, 지난번에 어땠는지 들려주세요. 아직 흰 가운도 없고, 기구를 든 사람도 없어요.</p></li>
+      <li><span>10분</span><h3>거울과 작은 카메라로 살펴보기</h3><p>의사가 보는 그대로 화면에 띄워 드려요. 보고 싶지 않으시면 화면을 꺼요.</p></li>
+      <li><span>5분</span><h3>필요한 치료와 가격 안내</h3><p>오늘 하면 좋은 것과 나중에 해도 되는 것을 종이에 적어 드려요. 바로 고르셔도 되고, 집에 가서 더 생각하셔도 돼요.</p></li>
+      <li class="lam"><span>35분</span><h3>쉬어 가며 치료</h3><p>마취 연고를 바르고 기다린 다음에 주사를 놓아요. 단계마다 미리 말씀드리고, 적어도 10분에 한 번은 쉬어요. 손을 드시면 바로 쉬어요.</p></li>
+      <li><span>마지막 5분</span><h3>주의 사항 안내</h3><p>먹어도 되는 것과 피할 것, 어떤 통증이 정상이고 언제 전화해야 하는지 알려 드려요. 그날 저녁에 안부 문자를 한 번 보내요.</p></li>
+    </ol>
+  </section>
+
+  <div class="dung" id="dung">
+    <div>
+      <h2>손을 들면 멈춰요</h2>
+      <p class="phu">시작하기 전에 멈춤 신호를 함께 한 번 연습해요. 어떤 방법이든 좋고, 이유는 필요 없어요.</p>
+      <ul><li><b>왼손 들기</b>왼쪽은 늘 비워 둬서 선이나 기구 받침대에 걸리지 않아요.</li><li><b>말랑한 공 쥐기</b>누르면 소리가 나요. 몸을 움직이기 싫은 분께 좋아요.</li><li><b>팔걸이 옆 버튼 누르기</b>의사 앞에 불이 켜져요.</li></ul>
+    </div>
+    <div class="dungnut"><button type="button" class="to" id="to" aria-pressed="false"><svg viewBox="0 0 66 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 36V17a4.500 4.500 0 0 1 9 0V9.500a4.500 4.500 0 0 1 9 0V15a4.500 4.500 0 0 1 9 0V38C47 52 41 60 31 60C21 60 17 54 8 41C5 36 11 32 15 36L20 41"/><path d="M29 17V31M38 15V31"/></svg><span id="toChu">눌러 보기</span></button><output id="toLoi" aria-live="polite">치료 중이에요. 멈추려면 버튼을 누르세요.</output></div>
+  </div>
+
+  <section id="gia">
+    <h2>가격표</h2>
+    <p class="phu">마취와 구강 사진 비용이 포함된 가격이에요. “부터”라고 적힌 치료는 검진 후, 치료 전에 정확한 금액을 알려 드려요.</p>
+    <div class="gia"><table><tbody id="bang"></tbody></table></div>
+    <p class="phu sau">현금이나 계좌 이체로 내실 수 있어요. 3,000,000동이 넘으면 추가 비용 없이 두 번에 나눠 내셔도 돼요. 4시간 전까지는 무료로 취소돼요.</p>
+  </section>
+
+  <section id="bac-si">
+    <h2>누가 치료해 드리나요</h2>
+    <div class="nguoi">
+      <article><svg viewBox="0 0 150 150" aria-hidden="true"><rect width="150" height="150" fill="#e6eaf0"/><path d="M24 150C26 112 50 100 75 100S124 112 126 150Z" fill="#276b55"/><path d="M62 98L75 116L88 98V84H62Z" fill="#d3dae4"/><path d="M40 72C36 34 56 22 76 22S114 36 110 72C112 90 106 98 102 100L98 60H52L48 100C42 96 38 88 40 72Z" fill="#566073"/><ellipse cx="75" cy="66" rx="25" ry="29" fill="#f3f6fa"/><path d="M50 60C58 56 72 52 78 40C84 52 94 56 100 60C100 40 90 34 75 34S50 42 50 60Z" fill="#566073"/><path d="M61 66q5 4 9 0M81 66q5 4 9 0M68 80q7 6 14 0" fill="none" stroke="#3a4353" stroke-width="2.600" stroke-linecap="round"/></svg><h3>Thư 선생님</h3><p>말이 많은 편이고, 기구를 쓰기 전에 하나하나 설명해 드려요. 아주 오랜만에 오시는 분께 잘 맞아요.</p><p><b>월, 화, 목, 토요일</b></p></article>
+      <article><svg viewBox="0 0 150 150" aria-hidden="true"><rect width="150" height="150" fill="#e6eaf0"/><path d="M20 150C22 112 48 100 75 100S128 112 130 150Z" fill="#7b8798"/><path d="M62 98L75 114L88 98V84H62Z" fill="#cbd3de"/><ellipse cx="75" cy="64" rx="26" ry="30" fill="#f3f6fa"/><path d="M47 62C44 34 58 24 78 26C100 24 106 42 103 62C100 50 94 46 88 46C74 48 58 44 52 48Z" fill="#3a4353"/><g fill="none" stroke="#3a4353" stroke-width="2.600" stroke-linecap="round"><circle cx="64" cy="66" r="8.500"/><circle cx="87" cy="66" r="8.500"/><path d="M72.500 66h6M69 83q6 5 12 0"/></g></svg><h3>Khang 선생님</h3><p>말수가 적고 손이 가볍고 천천히 해요. 가장 무서워들 하시는 사랑니 발치와 신경 치료를 맡아요.</p><p><b>화, 수, 금, 토요일</b></p></article>
+      <article><svg viewBox="0 0 150 150" aria-hidden="true"><rect width="150" height="150" fill="#e6eaf0"/><circle cx="75" cy="24" r="15" fill="#3a4353"/><path d="M24 150C26 112 50 100 75 100S124 112 126 150Z" fill="#4d8a76"/><path d="M62 98L75 116L88 98V84H62Z" fill="#d3dae4"/><ellipse cx="75" cy="66" rx="25" ry="29" fill="#f3f6fa"/><path d="M48 66C46 40 58 32 75 32S104 40 102 66C98 54 90 46 75 46S52 54 48 66Z" fill="#3a4353"/><path d="M61 67q5 4 9 0M81 67q5 4 9 0" fill="none" stroke="#3a4353" stroke-width="2.600" stroke-linecap="round"/><path d="M66 79Q75 88 84 79Z" fill="#276b55"/></svg><h3>Vy 선생님</h3><p>어린아이와 구역질이 잘 나는 분을 많이 진료했어요. 거울을 드리고 함께 보며 할 때가 많아요.</p><p><b>월, 수, 목, 금요일</b></p></article>
+    </div>
+  </section>
+
+  <div class="cap" id="cap-cuu">
+    <div><h2>지금 아프거나 이가 부러졌나요?</h2><p style="margin-top:10px">먼저 전화 주시면 오시는 동안 어떻게 할지 알려 드려요. 진료 시간에는 급한 환자를 그날 안에 봐 드려요.</p><a class="goi" href="tel:0900000032">090 000 00 32</a></div>
+    <dl><dt>이가 완전히 빠졌을 때</dt><dd>치아 머리 부분을 잡고, 뿌리는 만지거나 문지르지 마세요. 설탕 없는 흰 우유에 담가 되도록 빨리 오세요. 아이의 젖니는 직접 다시 끼우지 마세요.</dd>
+      <dt>발치 후 피가 날 때</dt><dd>깨끗한 거즈를 30분 동안 꽉 물고, 똑바로 앉아 계세요. 입은 헹구지 마세요. 그래도 피가 나면 전화 주세요.</dd>
+      <dt>붓기가 목이나 눈까지 번지거나, 숨쉬기나 삼키기가 힘들 때</dt><dd>저희를 기다리지 마세요. 115(베트남 구급 번호)로 전화하거나 가장 가까운 응급실로 가세요.</dd></dl>
+  </div>
+
+  <section id="hoi" class="hoi">
+    <h2>오시기 전 궁금한 점</h2>
+    <div>
+      <details open><summary>여기서 치료하면 아픈가요?</summary><p>사람마다 달라서 누구도 장담할 수는 없어요. 주사 전에 마취 연고를 바르고, 마취가 들 때까지 충분히 기다린 뒤 다시 확인하고 시작해요. 그래도 아프면 멈추고 마취를 더 해요.</p></details>
+      <details><summary>가족과 함께 가도 되나요?</summary><p>네. 진료실 안, 왼손 바로 옆에 의자가 하나 있어요. 끝날 때까지 함께 계셔도 돼요.</p></details>
+      <details><summary>임신 중이거나 약을 먹고 있으면요?</summary><p>진료는 받으실 수 있어요. 다만 예약할 때 임신 몇 개월인지, 어떤 약을 드시는지, 알레르기가 있었던 약이 있는지 알려 주세요. 출산 후로 미루는 게 좋은 치료는 의사가 분명히 말씀드려요.</p></details>
+      <details><summary>갔다가 너무 무서우면 그냥 돌아와도 되나요?</summary><p>네. 그날은 검진비 150,000동만 받고, 다음에 다시 오시면 검진비는 받지 않아요.</p></details>
+      <details><summary>아이도 진료하나요?</summary><p>만 4세부터, 오전에 Vy 선생님이 봐요. 첫날은 의자에 앉아 보고 이를 세어 보기만 해요.</p></details>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">
+  <div><strong>Dịu</strong><p>치과가 무서운 분들을 위한 치과.</p></div>
+  <div><p>32 Ngõ Gió Nhẹ, Hồ Sen동<br>월요일~토요일, 8:00~12:00, 13:30~19:00</p></div>
+  <div><a href="tel:0900000032">090 000 00 32</a><br><a href="#lich">예약</a></div>
+</div></footer>
+
+<script>
+const $=i=>document.getElementById(i), vn=n=>n.toLocaleString('ko-KR')+'동', gio=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+/* DATA: name, minutes, price, "from" price, dentists who do it, note, paused */
+const DV=[
+  {t:'첫 검진',p:30,g:150000,bs:[0,1,2],n:'치아를 보고, 사진을 찍고, 이야기해요. 그 외에는 아무것도 안 해요.'},
+  {t:'스케일링',p:60,g:350000,bs:[0,2],n:'약한 진동 기구로 한 구역씩, 쉬어 가며 해요.'},
+  {t:'충치 때우기',p:60,g:450000,bs:[0,1,2],n:'치아 한 개 가격이에요. 치아와 같은 색으로 때워요.'},
+  {t:'신경 치료',p:90,g:1600000,tu:1,bs:[1],n:'보통 두세 번 오셔야 하고, 전체 가격이에요.'},
+  {t:'사랑니 발치',p:90,g:1800000,tu:1,bs:[1],n:'먼저 엑스레이를 찍어요. 실밥 뽑는 재방문은 무료예요.'},
+  {t:'치아 교정',p:60,g:0,bs:[],n:'지금은 자리가 없어요. 4월부터 다시 받아요.',het:1}];
+const BS=[{t:'Thư',l:[1,2,4,6]},{t:'Khang',l:[2,3,5,6]},{t:'Vy',l:[1,3,4,5]}];
+const CA=[[480,720],[810,1140]], THU=['일','월','화','수','목','금','토'], THUD=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'], ngan=x=>`${x.getMonth()+1}월 ${x.getDate()}일`;
+const nay=new Date(Date.now()+(420+new Date().getTimezoneOffset())*6e4), phutNay=nay.getHours()*60+nay.getMinutes();
+const NG=Array.from({length:7},(_,i)=>new Date(nay.getFullYear(),nay.getMonth(),nay.getDate()+i));
+/* Which half hours are taken: fake data, stable per dentist and day */
+const ban=(b,n,m)=>(b*7+NG[n].getDay()*5+Math.floor(m/90)*3)%5<2;
+const S={dv:0,bs:0,n:0,lo:3,g:null};
+const dem=()=>S.lo>=7?30:0, dai=()=>DV[S.dv].p+dem();
+const trong=(b,n,m)=>{ if(!BS[b].l.includes(NG[n].getDay())) return false; const d=dai(), ca=CA.find(c=>m>=c[0]&&m<c[1]); if(!ca||m+d>ca[1]||(n===0&&m<phutNay+30)) return false; for(let k=m;k<m+d;k+=30) if(ban(b,n,k)) return false; return true; };
+const moc=CA.map(c=>Array.from({length:(c[1]-c[0])/30},(_,i)=>c[0]+i*30));
+const con=(b,n)=>moc.flat().filter(m=>trong(b,n,m)).length;
+const o=(ten,v,chon,tat,trongO)=>`<label class="r"><input type="radio" name="${ten}" value="${v}"${chon?' checked':''}${tat?' disabled':''}><span>${trongO}</span></label>`;
+const LO=[[0,'괜찮아요','보통 속도로 진행하고, 손을 들면 똑같이 멈춰요.'],[3,'조금 떨려요','단계마다 미리 말씀드리고, 음악은 직접 고르세요.'],[5,'꽤 걱정돼요','헤드폰, 묵직한 담요, 손에 쥐는 공이 있어요. 기구는 보이지 않는 곳에 둬요.'],[7,'많이 무서워요','적응하는 시간 30분을 무료로 더해 드려요. 옆문으로 들어오시고, 대기실에서 기다리지 않아요.'],[9,'집에 가고만 싶어요','30분을 무료로 더해 드리고, 하루 전에 전화드려요. 그날은 의자에 앉아만 보고 가셔도 돼요.']];
+let lyDo='';
+const ve=()=>{
+  const d=DV[S.dv]; if(!d.bs.includes(S.bs)) S.bs=d.bs[0];
+  if(S.g!==null&&!trong(S.bs,S.n,S.g)){ lyDo=`바꾼 내용으로는 ${gio(S.g)} 예약이 안 돼요. 시간을 다시 골라 주세요.`; S.g=null; }
+  if(!con(S.bs,S.n)){ const k=NG.findIndex((_,i)=>con(S.bs,i)); if(k>=0) S.n=k; }
+  $('dv').innerHTML=DV.map((x,i)=>o('dv',i,i===S.dv,x.het,`<span><b>${x.t}</b><small>${x.het?x.n:x.p+'분'}</small></span><em>${x.het?'잠시 중단':vn(x.g)+(x.tu?'부터':'')}</em>`)).join('');
+  $('bs').innerHTML=BS.map((x,i)=>{ const k=!d.bs.includes(i); return o('bs',i,i===S.bs,k,`<b>${x.t}</b><small>${k?'이 진료는 안 해요':x.l.map(t=>THU[t]).join(' ')}</small>`); }).join('');
+  $('ngay').innerHTML=NG.map((x,i)=>{ const c=con(S.bs,i), nghi=!BS[S.bs].l.includes(x.getDay()); return o('n',i,i===S.n&&c,!c,`<b>${i?THU[x.getDay()]:'오늘'}</b><small>${ngan(x)}</small><small>${nghi?'휴진':c?c+'자리':'마감'}</small>`); }).join('');
+  $('gio').innerHTML=con(S.bs,S.n)?moc.map((ds,k)=>`<span class="buoi">${k?'오후':'오전'}</span>`+ds.map(m=>o('g',m,m===S.g,!trong(S.bs,S.n,m),`<b>${gio(m)}</b>`)).join('')).join(''):'<span class="buoi">이 선생님은 앞으로 7일 동안 빈 시간이 없어요. 다른 선생님을 고르거나 090 000 00 32로 전화 주세요.</span>';
+  const l=[...LO].reverse().find(x=>S.lo>=x[0]); $('loLoi').innerHTML=`<b>${S.lo}/10, ${l[1].toLowerCase()}</b>${l[2]}`; $('lo').style.setProperty('--p',S.lo*10+'%');
+  const x=NG[S.n], luc=S.g===null?'아직 안 골랐어요':`${gio(S.g)}~${gio(S.g+dai())}`;
+  $('tom').innerHTML=[['진료',d.t],['의사',BS[S.bs].t+' 선생님'],['날짜',con(S.bs,S.n)?`${ngan(x)} ${THUD[x.getDay()]}`:'아직 안 골랐어요'],['시간',luc],['소요 시간',dai()+'분'+(dem()?' (적응 시간 30분 포함)':'')],['불안 정도',S.lo+'/10']].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  $('tong').textContent=vn(d.g)+(d.tu?'부터':''); $('tongPhu').textContent=d.tu?'정확한 금액은 검진 후, 치료 전에 알려 드려요.':'치료가 끝나고 내시면 돼요. 예약금은 없어요.';
+  $('e-gio').textContent=lyDo;
+};
+$('buoc').onchange=e=>{ const i=e.target; if(i.id==='lo') return; const k=i.name, v=i.value; S[k]=+v; lyDo=''; ve(); document.querySelector(`#buoc [name=${k}][value="${v}"]`)?.focus(); };
+$('lo').oninput=e=>{ S.lo=+e.target.value; lyDo=''; ve(); };
+ve();
+
+$('form').onsubmit=e=>{ e.preventDefault(); $('xong').textContent=''; const loi=(id,t)=>{ $('e-'+id).textContent=t; $(id).setAttribute('aria-invalid',!!t); return !t; };
+  lyDo=S.g===null?'시작 시간을 아직 고르지 않으셨어요.':''; $('e-gio').textContent=lyDo;
+  const a=loi('ten',$('ten').value.trim().length>1?'':'어떻게 불러 드리면 될지 이름을 적어 주세요.'), b=loi('dt',/^0\d{9}$/.test($('dt').value.replace(/[\s.]/g,''))?'':'전화번호는 0으로 시작하는 10자리여야 해요.');
+  if(lyDo){ document.querySelector('#gio input:not(:disabled)')?.focus(); return; }
+  if(!a||!b){ $(a?'dt':'ten').focus(); return; }
+  const x=NG[S.n]; $('xong').textContent=`${$('ten').value.trim()} 님, 예약됐어요. ${ngan(x)} ${THUD[x.getDay()]} ${gio(S.g)}, ${BS[S.bs].t} 선생님, ${DV[S.dv].t}. 샘플 페이지라 실제로 전송되지는 않았어요.`; };
+
+/* Fears */
+const SO=[['드릴 소리','무서움의 대부분은 소리에서 와요.',['소음 차단 헤드폰으로 좋아하는 음악을 들으세요.','기계를 켜기 전에 말씀드리고, 짧게 끊어서 해요.','손으로 할 수 있는 건 기계를 쓰지 않아요.']],
+['주삿바늘','바늘을 보실 일이 없어요.',['잇몸에 마취 젤을 바르고 몇 분 기다린 다음 주사해요.','마취제를 미리 데워 천천히 놓아요.','바늘은 등 뒤에 두고, 얼굴 앞으로 지나가지 않게 해요.']],
+['누워서 입 벌린 채 꼼짝 못 하기','멈출지 말지는 언제나 직접 정하세요.',['의자는 괜찮은 만큼만 눕혀요. 거의 앉은 채로도 할 수 있어요.','왼손을 들면 멈춰요. 설명은 필요 없어요.','10분마다 한 번씩 일어나 앉아 입을 헹궈요.']],
+['이가 나쁘다고 혼날까 봐','“어쩌다 이 지경까지” 같은 말은 아무도 안 해요.',['지금 상태와 다음에 할 일만 말씀드려요.','사진은 보고 싶으실 때만 띄워요.','첫날에는 다른 치료를 권하지 않아요.']],
+['예상 못 한 비용','견적서가 먼저, 서명은 그다음이에요.',['항목마다 가격을 따로 적고, 어떤 것이든 빼실 수 있어요.','치료 도중 방법을 바꿔야 하면 멈추고 여쭤봐요.','치료한 만큼만 내시면 돼요.']],
+['구역질','많은 분이 그러세요. 방법이 있어요.',['조금 더 세워 앉고, 코로 숨 쉬고, 1분씩 끊어서 해요.','되도록 본뜨는 틀 대신 작은 카메라로 찍어요.','오전에 예약하고, 두 시간 전에 가볍게 드세요.']]];
+$('sods').innerHTML=SO.map((s,i)=>`<button type="button" class="chon" data-i="${i}">${s[0]}</button>`).join('');
+const soVe=i=>{ document.querySelectorAll('#sods button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); $('sotl').innerHTML=`<h3>${SO[i][0]}</h3><p>${SO[i][1]}</p><ul>${SO[i][2].map(t=>`<li>${t}</li>`).join('')}</ul>`; };
+$('sods').onclick=e=>{ const b=e.target.closest('button'); if(b) soVe(+b.dataset.i); }; soVe(0);
+
+/* Breathing: in for 4 seconds, out for 6, six rounds make a minute */
+let dongHo, vong; const nghi=t=>{ clearTimeout(dongHo); $('canh').classList.remove('dangtho','hit'); $('tho').setAttribute('aria-pressed',false); $('tho').textContent='1분 동안 천천히 숨쉬기'; $('thoLoi').textContent=t; };
+const nhip=hit=>{ if(hit&&vong++===6) return nghi('1분이 지났어요'); $('canh').classList.toggle('hit',hit); $('thoLoi').textContent=hit?'들이쉬고':'내쉬고'; dongHo=setTimeout(()=>nhip(!hit),hit?4000:6000); };
+$('tho').onclick=()=>{ if($('tho').getAttribute('aria-pressed')==='true') return nghi(''); vong=0; $('canh').classList.add('dangtho'); $('tho').setAttribute('aria-pressed',true); $('tho').textContent='그만하기'; nhip(true); };
+
+$('to').onclick=()=>{ const d=$('to').getAttribute('aria-pressed')!=='true'; $('to').setAttribute('aria-pressed',d); $('toChu').textContent=d?'계속하기':'눌러 보기'; $('toLoi').textContent=d?'멈췄어요. 의사는 손을 떼고 기다려요. 계속하자고 하셔야 다시 시작해요.':'치료 중이에요. 멈추려면 버튼을 누르세요.'; };
+
+$('bang').innerHTML=DV.map(d=>`<tr><th scope="row"><b>${d.t}</b><span>${d.n}</span>${d.het?'':`<span class="d">${d.p}분</span>`}</th><td class="t">${d.het?'':d.p+'분'}</td><td class="${d.het?'ng':''}">${d.het?'잠시 중단':vn(d.g)+(d.tu?'부터':'')}</td></tr>`).join('');
+
+$('mn').onclick=()=>{ const m=$('nav').classList.toggle('mo'); $('mn').setAttribute('aria-expanded',m); $('mn').textContent=m?'닫기':'메뉴'; };
+$('muc').onclick=e=>{ if(e.target.closest('a')&&$('nav').classList.contains('mo')) $('mn').click(); };
+$('nav').onkeydown=e=>{ if(e.key==='Escape'&&$('nav').classList.contains('mo')){ $('mn').click(); $('mn').focus(); } };
+/* Report the height to the index.html catalogue page */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-neumorphism', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

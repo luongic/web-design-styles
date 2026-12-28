@@ -415,6 +415,7 @@ function ve() {
   ta = `${m.ten} gỗ ${g[0].toLowerCase()}, ngang ${W} cm${k == 'ban' ? '' : ', ' + $('[name=vai]:checked').parentNode.innerText.trim().toLowerCase()}`;
   $('#kq').innerHTML = `${bao ? `<p class="bao">${bao}</p>` : ''}${ta}<strong>${vnd(gia)}</strong>Sâu ${m.sau} cm, cao ${m.cao} cm. Xong sau ${lay('go') == 'occho' ? 6 : 4} tuần, đã gồm công đo.`;
 }
+$('#ch').addEventListener('submit', e => e.preventDefault());
 $('#ch').addEventListener('input', e => { if (e.target.name == 'mon') doiMon(); ve(); });
 document.querySelectorAll('[data-mon]').forEach(a => a.onclick = () => { $(`[name=mon][value=${a.dataset.mon}]`).checked = true; doiMon(); ve(); });
 $('#lay').onclick = () => { $('#xem').value = ta; };

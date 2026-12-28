@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vở Nháp | 중학교 수학 소그룹 과외</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fffdf3'/%3E%3Cpath stroke='%23bfd3ea' d='M0 8h32M0 16h32M0 24h32'/%3E%3Cpath fill='none' stroke='%23c0242c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' d='m7 17 6 8L26 6'/%3E%3C/svg%3E">
+<meta name="description" content="6~9학년(베트남 중학교) 수학 소그룹 수업. 한 반 최대 6명, 1회 130,000동부터. 5문제 테스트로 부족한 부분을 확인하고, 체험 수업 한 번은 무료예요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Shantell+Sans:ital,wght,BNCE,INFM,SPAC@0,400..700,0..40,0..100,0&family=Gaegu:wght@700&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{--ink:#4b2a8c;--red:#c0242c;--paper:#fffdf3;--da:#ffe66b;--o:32px;--left:36px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);scroll-padding-top:80px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* School exercise paper: 32px squares, 8px fine lines, red margin. One line of text is exactly one square tall */
+body{font:500 17px/var(--o) 'Shantell KR','Shantell Sans',Gaegu,cursive;font-variation-settings:'BNCE' 6,'INFM' 70;color:var(--ink);overflow-x:clip;
+  /* Paper-coloured outline around the letters, so the ruled lines don't cross them */
+  text-shadow:2px 0 var(--paper),-2px 0 var(--paper),0 2px var(--paper),0 -2px var(--paper),1.5px 1.5px var(--paper),-1.5px 1.5px var(--paper),1.5px -1.5px var(--paper),-1.5px -1.5px var(--paper);
+  background:linear-gradient(90deg,transparent calc(var(--left) - 2px),#e79a9a calc(var(--left) - 2px),#e79a9a var(--left),transparent var(--left)),
+    linear-gradient(#cddcee 1px,transparent 1px) 0 0/var(--o) var(--o),linear-gradient(90deg,#cddcee 1px,transparent 1px) var(--left) 0/var(--o) var(--o),
+    linear-gradient(#eaf1f9 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#eef4fa 1px,transparent 1px) var(--left) 0/8px 8px var(--paper)}
+.page{max-width:1180px;margin:0 auto;padding:0 16px 0 calc(var(--left) + 14px)}
+a{color:inherit}
+h1,h2,h3,.do,.ten-tiem{font-family:'Mansalva KR',Mansalva,'Nanum Pen Script',cursive;font-weight:400}
+h2{font-size:34px;line-height:48px}
+h3{font-size:24px;line-height:var(--o)}
+ul,ol,dl{list-style:none;padding:0}dd{margin:0}
+.do{color:var(--red);font-size:20px}
+:focus-visible{outline:2.5px dashed var(--red);outline-offset:4px}
+svg{display:block;overflow:visible}
+svg text{font:500 19px 'Shantell KR','Shantell Sans',Gaegu,cursive;fill:var(--ink)}
+section{padding-top:96px}
+button,input,select{font:inherit;color:inherit}
+/* Frames and strokes drawn with rough.js behind the text, redrawn when a block changes size */
+[data-khung]{position:relative;isolation:isolate}
+[data-khung]>.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.khong-rough [data-khung]{border:2px solid}
+.nut{display:inline-flex;align-items:center;min-height:56px;text-shadow:none;padding:0 24px;font-weight:700;text-decoration:none;background:none;border:0;cursor:pointer}
+.nut:hover{color:var(--red)}
+.nhan{display:inline-block;position:relative}
+
+.thanh{position:sticky;top:0;z-index:5;background:var(--paper);height:64px}
+.thanh .page{display:flex;justify-content:space-between;align-items:center;height:64px}
+.thanh>.net{position:absolute;left:0;bottom:0;width:100%;height:4px}
+.ten-tiem{font-size:30px;text-decoration:none;line-height:48px}
+.thanh button{background:none;border:0;min-height:48px;padding:0;font-weight:700;cursor:pointer}
+.thanh nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:0 16px 16px calc(var(--left) + 14px)}
+.thanh nav.mo{display:block}
+.thanh nav a{display:block;line-height:48px;text-decoration:none}
+.thanh nav a:hover{color:var(--red)}
+
+/* Hero: a marked test paper */
+.dau{padding-top:32px}
+h1{font-size:43px;line-height:48px;text-wrap:balance}
+.dau .loi-dau{margin:32px 0 24px;max-width:36ch}
+.to{font-variation-settings:'BNCE' 4,'INFM' 0}
+.to,.phieu{--paper:#fff;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff,1.5px 1.5px #fff,-1.5px 1.5px #fff,1.5px -1.5px #fff,-1.5px -1.5px #fff}
+/* Every block on the paper is a multiple of 32px tall, so text sits between two ruled lines */
+.to{background:linear-gradient(#d6e2f1 1px,transparent 1px) 0 0/100% var(--o) #fff;margin:56px -4px 0 -34px;padding:0 14px 32px 18px}
+.to .o-diem{display:grid;grid-template-columns:96px 1fr;margin:0 -14px 0 -18px}
+.o-diem>div{height:126px;padding:0 12px 0 16px;overflow:hidden}
+.o-diem>div+div{border-left:2px solid var(--ink)}
+.o-diem{border-bottom:2px solid var(--ink)}
+.diem{font-size:46px;line-height:80px;text-align:center}
+.de{margin-top:32px}
+.to svg.hinh{width:min(100%,340px);height:224px;margin:32px auto}
+.giai li{position:relative;padding-right:34px}
+.giai .tich{position:absolute;right:0;top:2px;width:28px;height:28px}
+.giai [data-ve=tron]{margin:0 14px}
+.to-hai{display:flex;flex-direction:column}
+.nhac{order:2;margin-top:32px}
+.ba-y{margin-top:48px!important}
+.ba-y li+li{margin-top:0!important}
+
+/* Test */
+.lop-may{border:0;padding:0;margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:center}
+.lop-may legend{float:left;padding:0;line-height:48px;grid-column:1/-1}
+.cau{border:0;padding:0;min-width:0;margin-top:32px;position:relative}
+.cau legend{padding:0;font-weight:700}
+.cau legend small{font-weight:500;font-size:16px}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label.c{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;line-height:24px}
+label.c input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:2.2px solid var(--ink);border-radius:55% 45% 60% 40%/45% 58% 42% 55%;cursor:inherit}
+label.c input:checked{background:radial-gradient(var(--ink) 0 46%,transparent 52%)}
+label.c.dung{color:var(--red);font-weight:700}
+label.c.sai span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.chon .rong{grid-column:1/-1}
+.cau.hinh-kem{padding-right:0}
+.cau svg.nho{width:170px;margin:8px 0}
+.cham{min-height:32px;line-height:32px}
+.cham:empty{display:none}
+.cham svg{display:inline-block;width:26px;height:26px;vertical-align:-6px;margin-right:6px}
+.nop{margin-top:32px}
+.loi{color:var(--red);font-weight:700;display:block}
+.loi:empty{display:none}
+.kq{margin-top:40px;padding:24px 20px;background:var(--paper)}
+.kq[hidden]{display:none}
+.kq .so{font-size:46px;line-height:80px;width:104px;height:80px;text-align:center;flex:none}
+.kq .tren{display:flex;gap:20px;align-items:center}
+.kq li{padding-left:22px;position:relative}
+.kq li::before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50% 40% 60% 45%;background:var(--red)}
+
+/* 90-minute number line */
+.truc{width:100%;margin-top:32px}
+.buoc{display:grid;gap:32px;margin-top:32px}
+.buoc b{display:block;color:var(--red)}
+
+/* Timetable */
+.tkb{display:grid;gap:32px;margin-top:32px}
+.tkb .ngay{padding:12px 16px 20px;background:var(--paper)}
+.tkb h3{padding-bottom:4px}
+.ca{padding-top:12px;position:relative}
+.ca+.ca{margin-top:12px;border-top:2px dotted #a48fd0}
+.ca b{display:block;font-size:19px}
+.ca a{display:inline-block;min-height:44px;line-height:44px;font-weight:700}
+.ca a:hover{color:var(--red)}
+.ca.het b{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2.5px}
+.con{color:var(--red);font-weight:700}
+
+/* Fees written out like sums */
+.tinh{margin-top:32px}
+.tinh li{margin-bottom:32px}
+.tinh b{display:block;font-size:20px}
+.tinh span{white-space:nowrap}
+.tinh .do{font-size:26px}
+.quy{margin-top:0}
+.quy li{padding-left:30px;position:relative}
+.quy li+li{margin-top:32px}
+.quy svg{position:absolute;left:0;top:4px;width:22px;height:22px}
+
+.thay{display:grid;gap:40px;margin-top:32px}
+.thay li{display:grid;grid-template-columns:104px 1fr;gap:16px}
+.thay svg{width:104px}
+.thay .do{line-height:32px}
+
+.phieu{background:#fff;padding:20px 18px 28px;margin:40px -4px 0 -30px}
+.phieu dl{display:grid;gap:0;margin-top:16px}
+.phieu dt{font-weight:700}
+.phieu dd{margin-bottom:16px}
+.muc-do{display:grid;grid-template-columns:1fr 96px;gap:0 12px;align-items:center;margin-top:8px}
+.muc-do svg{width:96px;height:18px}
+
+details{border-bottom:2px dotted #a48fd0}
+summary{cursor:pointer;font-weight:700;padding:8px 32px 8px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;color:var(--red);font-size:26px}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:16px;max-width:60ch}
+
+.o{margin-top:24px}
+.o label{display:block}
+.o input,.o select{width:100%;height:48px;border:0;border-bottom:2.2px solid var(--ink);border-radius:0;background:var(--paper);padding:0 6px;font-weight:700}
+.o [aria-invalid=true]{border-color:var(--red);border-bottom-width:4px}
+#xong{display:block;margin-top:16px;color:var(--red);font-weight:700;min-height:32px}
+footer{margin-top:96px;padding-bottom:64px}
+footer .ten-tiem{display:block}
+footer a[href^=tel]{display:inline-block;min-height:44px;line-height:44px;font-weight:700}
+
+@media (min-width:900px){
+  :root{--left:80px}
+  body{font-size:18px}
+  .page{padding:0 40px 0 calc(var(--left) + 32px)}
+  .thanh button{display:none}
+  .thanh nav,.thanh nav.mo{display:flex;gap:24px;position:static;border:0;padding:0}
+  .dau{display:grid;grid-template-columns:5fr 6fr;gap:0 48px;align-items:start;padding-top:64px}
+  h1{font-size:60px;line-height:64px}
+  .dau .loi-dau{font-size:20px}
+  .to{margin:0;rotate:1.2deg;padding:0 24px 32px 28px}
+  .to .o-diem{grid-template-columns:130px 1fr;margin:0 -24px 0 -28px}
+  .o-diem>div{padding:0 20px}
+  .to-hai{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto 1fr;gap:0 20px}
+  .to svg.hinh{margin:32px 0 0;width:100%;height:192px}
+  .giai{margin-top:32px;grid-column:2;grid-row:1/3;white-space:nowrap}
+  .nhac{margin:0}
+  h2{font-size:44px;line-height:64px}
+  section{padding-top:96px}
+  .nop{align-self:end;margin-bottom:16px}
+  .lop-may{display:flex;gap:0 24px}.lop-may legend{width:auto}
+  .de-thu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .kq{padding:32px 40px}
+  .kq-hai{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .buoc{grid-template-columns:repeat(4,1fr);gap:32px}
+  .tkb{grid-template-columns:repeat(4,1fr);gap:20px}
+  .phi{display:grid;grid-template-columns:7fr 5fr;gap:0 64px}
+  .tinh{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .quy{margin-top:32px}
+  .thay{grid-template-columns:repeat(3,1fr);gap:32px}
+  .thay li{display:block}.thay svg{width:150px;margin-bottom:16px}
+  .bao{display:grid;grid-template-columns:4fr 7fr;gap:0 64px;align-items:start}
+  .phieu{margin:16px 0 0;padding:28px 36px 36px;rotate:-.8deg}
+  .phieu dl{grid-template-columns:1fr 1.2fr;gap:0 32px}
+  .hoi{display:grid;grid-template-columns:4fr 7fr;gap:0 64px}
+  .hoc-thu{display:grid;grid-template-columns:5fr 6fr;gap:0 64px}
+  .hoc-thu form{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;padding-top:72px}
+  .hoc-thu .rong{grid-column:1/-1}
+  footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+}
+
+/* Korean type. Hangul in Gaegu and Nanum Pen Script is drawn small, so font sizes go up and the Latin fonts are
+   scaled down with size-adjust to match. Every line stays on the 32px grid */
+@font-face{font-family:'Mansalva KR';font-weight:400;font-display:swap;size-adjust:80%;src:url(https://fonts.gstatic.com/s/mansalva/v16/aWB4m0aacbtDfvq5NKltKY_NdDBhoUw.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Mansalva KR';font-weight:400;font-display:swap;size-adjust:80%;src:url(https://fonts.gstatic.com/s/mansalva/v16/aWB4m0aacbtDfvq5NKlsKY_NdDBhoUw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Mansalva KR';font-weight:400;font-display:swap;size-adjust:80%;src:url(https://fonts.gstatic.com/s/mansalva/v16/aWB4m0aacbtDfvq5NKliKY_NdDBh.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Shantell KR';font-weight:400 700;font-display:swap;size-adjust:84%;src:url(https://fonts.gstatic.com/s/shantellsans/v13/FeVFS0pCoLIo-lcdY7kjvNoQqWVWAU7urly9ajppTs8QkzGvkaPanfI.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Shantell KR';font-weight:400 700;font-display:swap;size-adjust:84%;src:url(https://fonts.gstatic.com/s/shantellsans/v13/FeVFS0pCoLIo-lcdY7kjvNoQqWVWAU7urly9ajppTs8RkzGvkaPanfI.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Shantell KR';font-weight:400 700;font-display:swap;size-adjust:84%;src:url(https://fonts.gstatic.com/s/shantellsans/v13/FeVFS0pCoLIo-lcdY7kjvNoQqWVWAU7urly9ajppTs8fkzGvkaPa.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body{word-break:keep-all;overflow-wrap:break-word;font-size:21px}
+p,li,dd{text-wrap:pretty}
+h1{font-size:62px;line-height:64px}
+h2{font-size:46px;text-wrap:balance}
+h3{font-size:32px}
+.do:not(.diem){font-size:27px}
+.diem{font-size:58px}
+.to .giai .do,.to .nhac{font-size:25px}
+.kq .so{font-size:58px}
+.ten-tiem{font-size:37px}
+svg text{font-size:23px}
+.cau legend small{font-size:19px;white-space:nowrap}
+.ca b,.tinh b{font-size:23px}
+.ca.het b{text-shadow:none}
+.dau .loi-dau{font-size:21px}
+@media (min-width:900px){
+  body,.dau .loi-dau{font-size:22px}
+  .giai li{text-wrap:nowrap}
+  h1{font-size:96px;line-height:96px}
+  h2{font-size:58px}
+}
+</style>
+</head>
+<body>
+<header class="thanh"><div class="page">
+  <a class="ten-tiem" href="#dau">Vở Nháp</a>
+  <button type="button" id="nut" aria-expanded="false" aria-controls="muc">메뉴</button>
+  <nav id="muc" aria-label="페이지 목차"><a href="#bai-thu">테스트</a><a href="#cach-day">수업 방식</a><a href="#lich">시간표</a><a href="#phi">수업료</a><a href="#thay-co">선생님</a><a href="#hoi">질문과 답변</a><a href="#thu">체험 수업</a></nav>
+</div></header>
+
+<main class="page" id="dau">
+  <div class="dau">
+    <div>
+      <h1><span style="white-space:nowrap"><span class="nhan" data-ve="gach">틀린 그곳</span>을</span> 바로 고쳐요</h1>
+      <p class="loi-dau">Vở Nháp(‘연습장’)는 Giấy Dó동에서 6~9학년(베트남 중학교) 수학을 가르쳐요. 한 반은 많아야 6명, 1회 90분에 130,000동부터예요.</p>
+      <a class="nut" data-khung="vang" href="#bai-thu">5문제 풀어 보기</a>
+      <ul class="quy ba-y"><li>체험 수업 한 번은 무료</li><li>다음 시간까지 미루지 않고 바로 첨삭</li><li>학부모께 매주 쪽지 한 장</li></ul>
+    </div>
+    <div class="to" data-khung="giay" role="group" aria-label="빨간 펜으로 채점한 시험지">
+      <div class="o-diem"><div>점수<p class="do diem"><span class="nhan" data-ve="tron">7.5</span></p></div><div>선생님 말씀<p class="do">풀이는 맞아요. 끝에서 × 2를 빠뜨렸어요. 넓이 공식을 다시 봐요.</p></div></div>
+      <p class="de">각 A가 직각인 삼각형 ABC에서 AB = 6 cm, AC = 8 cm이다. 높이 AH를 구하시오.</p>
+      <div class="to-hai">
+        <svg class="hinh" viewBox="0 0 340 226" data-hinh="tamgiac" role="img" aria-label="각 A가 직각인 삼각형 ABC와 변 BC에 내린 높이 AH"></svg>
+        <p class="do nhac">넓이 S = AH × BC ÷ 2,<br>그래서 AH = 2S ÷ BC</p>
+        <ol class="giai">
+          <li>BC² = 6² + 8² = 100<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="맞음"></svg></li>
+          <li>BC = 10<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="맞음"></svg></li>
+          <li>S = 6 × 8 ÷ 2 = 24<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="맞음"></svg></li>
+          <li>AH = <span class="nhan" data-ve="tron">S ÷ BC</span> = 2.4<svg class="tich" viewBox="0 0 28 28" data-hinh="cheo" aria-label="틀림"></svg></li>
+          <li class="do">AH = 2 × 24 ÷ 10</li>
+          <li class="do">AH = <span class="nhan" data-ve="gach">4.8 cm</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <section id="bai-thu">
+    <h2>어디가 비어 있을까요? 5문제면 알 수 있어요</h2>
+    <p style="max-width:62ch">연습장을 주고 아이 혼자 풀게 해 주세요. 10분쯤 걸려요. 아직 안 배운 문제는 “아직 안 배웠어요”를 고르면 돼요. 감점은 없어요.</p>
+    <form id="bai" novalidate>
+      <fieldset class="lop-may"><legend>아이가 몇 학년인가요?&nbsp;&nbsp;</legend><label class="c"><input type="radio" name="khoi" value="6"><span>6학년</span></label><label class="c"><input type="radio" name="khoi" value="7"><span>7학년</span></label><label class="c"><input type="radio" name="khoi" value="8" checked><span>8학년</span></label><label class="c"><input type="radio" name="khoi" value="9"><span>9학년</span></label></fieldset>
+      <div class="de-thu" id="de"><p class="nop"><button class="nut" data-khung="vang" id="nop">제출하기</button><span class="loi" id="thieu" role="alert"></span></p></div>
+      <div class="kq" id="kq" data-khung="do" tabindex="-1" hidden aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="cach-day">
+    <h2>90분은 어떻게 쓰이나</h2>
+    <svg class="truc" id="truc" role="img" aria-label="0분부터 90분까지의 수직선, 10분, 35분, 75분에서 나뉨"></svg>
+    <ol class="buoc">
+      <li><b>0분~10분</b>숙제에서 가장 많이 틀린 문제 딱 하나를 함께 풀어요.</li>
+      <li><b>10분~35분</b>새 개념 하나를 배워요. 딱 하나만, 그림과 함께요. 일부러 틀린 예를 보고 다 같이 찾아요.</li>
+      <li><b>35분~75분</b>혼자 풀어요. 선생님이 자리마다 돌면서, 쓰고 있는 그 순간에 틀린 곳을 동그라미 쳐요.</li>
+      <li><b>75분~90분</b>방금 틀린 문제를 각자 다시 풀어요. 풀어내야 공책을 덮어요.</li>
+    </ol>
+  </section>
+
+  <section id="lich">
+    <h2>시간표</h2>
+    <p>한 반에 여섯 자리예요. 빨간 줄은 자리가 다 찬 반이에요.</p>
+    <div class="tkb" id="tkb"></div>
+  </section>
+
+  <section id="phi">
+    <h2>한 달 수업료</h2>
+    <div class="phi">
+      <ul class="tinh">
+        <li><b>수학 6, 수학 7</b><span>8회 × 130,000동</span><br><span class="do">= 1,040,000동</span></li>
+        <li><b>수학 8</b><span>8회 × 150,000동</span><br><span class="do">= 1,200,000동</span></li>
+        <li><b>수학 9, 수학 9 고입 준비</b><span>8회 × 170,000동</span><br><span class="do">= 1,360,000동</span></li>
+        <li><b>기초 다지기, 어려운 문제</b><span>4회 × 180,000동</span><br><span class="do">= 720,000동</span></li>
+      </ul>
+      <ul class="quy">
+        <li>월초에 내요. 중간에 들어오면 남은 횟수만큼만 계산해요.</li>
+        <li>17시 전에 결석을 알려 주시면 그 수업료를 다음 달에서 빼 드려요.</li>
+        <li>형제자매가 함께 다니면 둘째 아이는 10% 할인돼요.</li>
+        <li>그만두실 때는 일주일 전에 알려 주세요. 남은 수업료는 돌려 드려요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="thay-co">
+    <h2>빨간 펜을 든 세 사람</h2>
+    <ul class="thay">
+      <li><svg viewBox="0 0 150 150" data-hinh="hanh" aria-hidden="true"></svg><div><h3>Hạnh 선생님</h3>수학 6, 수학 7과 기초 다지기 담당. 종이를 접어 가며 분수를 가르쳐요.<p class="do">자주 쓰는 말: “부호는 어디 갔지?”</p></div></li>
+      <li><svg viewBox="0 0 150 150" data-hinh="khai" aria-hidden="true"></svg><div><h3>Khải 선생님</h3>수학 8과 어려운 문제 담당. 도형은 언제나 두 번 그리게 해요.<p class="do">자주 쓰는 말: “왜?”</p></div></li>
+      <li><svg viewBox="0 0 150 150" data-hinh="vy" aria-hidden="true"></svg><div><h3>Vy 선생님</h3>수학 9와 고등학교 입학시험 준비 담당. 기출문제를 유형별로 풀고, 꼼수는 가르치지 않아요.<p class="do">자주 쓰는 말: “문제를 다시 읽자.”</p></div></li>
+    </ul>
+  </section>
+
+  <section id="bao-cao" class="bao">
+    <div><h2>일요일 저녁, 학부모께 쪽지 한 장</h2>
+    <p style="margin-top:32px">매주 한 장, 문자로 보내 드려요. 아이가 어디서 막혔는지, 집에서 무엇을 하면 좋은지 적고, 첨삭한 공책 사진도 함께 보내요. 다른 아이와 비교하지 않아요.</p></div>
+    <div class="phieu" data-khung="giay">
+      <h3>쪽지 예시: 8학년 학생, 3주 차</h3>
+      <dl>
+        <div><dt>잘하는 것</dt><dd>합의 제곱을 공식을 보지 않고 전개해요.</dd><dt>막힌 것</dt><dd class="do">괄호 앞에 빼기가 있으면 부호 바꾸는 것을 잊어요. 7문제 중 4문제 틀림.</dd><dt>집에서</dt><dd>빨간 동그라미 친 3문제를 다시 풀기, 한 문제에 2분씩. 더 하지 않아도 돼요.</dd></div>
+        <div><dt>이달의 네 가지 실력</dt><dd><div class="muc-do" id="muc-do"></div></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="hoi" class="hoi">
+    <h2>학부모님이 자주 묻는 질문</h2>
+    <div>
+      <details open><summary>수학을 무서워하는데, 반에서 따라갈 수 있을까요?</summary><p>한 반이 6명이라 누가 이해를 못 했는지 바로 보여요. 테스트에서 두 학년 이상 아래의 내용이 비어 있으면, 일반 반을 서두르지 말고 기초 다지기부터 하시길 권해요.</p></details>
+      <details><summary>학교 진도보다 앞서 나가나요?</summary><p>학교보다 일주일쯤 앞서요. 학교 수업이 익숙하게 느껴질 만큼은 되지만, 지루해질 만큼은 아니에요.</p></details>
+      <details><summary>숙제가 많나요?</summary><p>한 번에 세 문제에서 다섯 문제, 20분쯤이에요. 다 못 했으면 그대로 가져오세요. 수업을 시작할 때 봐 줘요.</p></details>
+      <details><summary>원하는 반이 다 찼으면 어떡하나요?</summary><p>체험 수업 신청란에서 대기로 이름을 올려 주세요. 자리가 나면 신청한 순서대로 전화드려요. 대기가 네 명이 되면 반을 하나 더 열어요.</p></details>
+      <details><summary>온라인 수업도 있나요?</summary><p>아니요. 손으로 쓰는 모습을 봐야 어느 줄에서 틀렸는지 알 수 있어요.</p></details>
+    </div>
+  </section>
+
+  <section id="thu" class="hoc-thu">
+    <div><h2>체험 수업 한 번</h2>
+    <p style="margin-top:32px;max-width:40ch">진짜 반에 들어가 무료로 함께 배워요. 끝나면 선생님이 아이가 방금 쓴 공책을 놓고 학부모님과 10분 동안 이야기해요. 학교 수학 공책을 가져오세요.</p></div>
+    <form id="don" novalidate>
+      <p class="o"><label for="ten">학부모 이름</label><input id="ten" autocomplete="name" aria-describedby="e-ten"><span class="loi" id="e-ten"></span></p>
+      <p class="o"><label for="dt">전화번호</label><input id="dt" type="tel" autocomplete="tel" aria-describedby="e-dt"><span class="loi" id="e-dt"></span></p>
+      <p class="o rong"><label for="con">아이 이름</label><input id="con" aria-describedby="e-con"><span class="loi" id="e-con"></span></p>
+      <p class="o rong"><label for="lop">체험할 반</label><select id="lop"></select></p>
+      <div class="rong" style="margin-top:32px"><button class="nut" data-khung="vang">체험 신청하기</button><output id="xong"></output></div>
+    </form>
+  </section>
+
+  <footer>
+    <div><span class="ten-tiem">Vở Nháp</span>6~9학년 수학</div>
+    <p>17 Ngõ Bút Chì, Giấy Dó동.<br>복사 가게 위 2층.</p>
+    <p>전화 받는 시간 8:00~21:00<br><a href="tel:0900000017">090 000 00 17</a></p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+const $=id=>document.getElementById(id), ink='#4b2a8c', red='#c0242c', vang='#ffe66b', nhat='#c9b8ea', R=window.rough; if(!R) document.documentElement.classList.add('khong-rough');
+const NS='http://www.w3.org/2000/svg', bo=(svg,ds,k=1)=>{ if(!R) return; const r=R.svg(svg); ds.forEach(([d,fill,o],i)=>svg.append(r.path(d,{stroke:ink,strokeWidth:2,roughness:1.1,bowing:1.3,fill:fill||undefined,fillStyle:'hachure',fillWeight:1.8,hachureGap:5,hachureAngle:-38+i*5,seed:k*31+i+2,...o}))); };
+const chu=(svg,ds)=>ds.forEach(([x,y,t,o={}])=>{ const e=document.createElementNS(NS,'text'); e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('text-anchor','middle'); for(const k in o) e.style[k]=o[k]; e.textContent=t; svg.append(e); });
+const tron=(x,y,a,b=a)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${a*2} 0a${a} ${b} 0 1 0 ${-a*2} 0`;
+const doi={stroke:red,strokeWidth:2.6}, dac={fillStyle:'solid'};
+
+/* Hand drawings. Each one is a list of [path, fill, options] plus its labels */
+const mat=[[tron(75,72,34,38),'#fffdf3',dac],[`M62 68q4 -4 8 0`],[`M80 68q4 -4 8 0`],['M75 72L72 82L77 83']];
+const hinh={
+ tamgiac:[[['M20 190L320 190L128 46Z',vang,{hachureGap:8,strokeWidth:2.4}],['M128 46L128 190',null,{stroke:red,strokeWidth:2.4}],['M128 176L142 176L142 190'],['M117 62L128 74L141 56']],[[128,34,'A'],[8,206,'B'],[332,206,'C'],[128,214,'H'],[42,112,'6 cm'],[246,104,'8 cm'],[146,140,'?',{fill:red,fontWeight:700,fontSize:'22px'}]]],
+ tich:[[['M4 16L11 24L26 4',null,doi]],[]],
+ cheo:[[['M5 5L23 24',null,doi],['M24 4L5 24',null,doi]],[]],
+ vuong:[[['M14 84L154 84L14 24Z',vang,{hachureGap:7}],['M14 72L26 72L26 84']],[[4,60,'5'],[84,104,'12'],[98,44,'?',{fill:red,fontWeight:700}]]],
+ hanh:[[['M38 78Q30 24 75 22Q120 24 112 78L118 104L104 100Q112 60 96 48Q70 56 52 50Q38 62 46 100L32 104Z',ink,{hachureGap:3.4}],...mat,['M64 92Q75 102 87 91'],['M22 148Q26 116 60 110L75 124L90 110Q124 116 128 148',nhat],['M60 110L75 124L90 110']],[]],
+ khai:[[['M42 62Q40 26 76 28Q112 28 108 62Q100 48 84 46Q66 54 52 48Z',ink,{hachureGap:3.4}],...mat,[tron(66,69,10)],[tron(88,69,10)],['M76 68L78 68'],['M66 94Q76 98 86 92'],['M22 148Q26 116 60 110Q75 122 90 110Q124 116 128 148',vang],['M75 118L75 148']],[]],
+ vy:[[['M44 70Q36 26 76 24Q116 26 106 70Q104 50 90 42Q72 58 44 70Z',ink,{hachureGap:3.4}],[tron(98,22,15,13),ink,{hachureGap:3.4}],...mat,['M66 92Q75 100 86 92'],['M22 148Q26 116 60 110Q75 122 90 110Q124 116 128 148',red,{hachureGap:7}],['M112 40L128 24',null,doi],['M60 110Q75 124 90 110']],[]]};
+const veHinh=goc=>goc.querySelectorAll('svg[data-hinh]:empty').forEach((s,i)=>{ const [d,t]=hinh[s.dataset.hinh]; bo(s,d,i+1); chu(s,t); });
+
+/* Frames, underlines, circles: drawn to the block's real size */
+const kieu={vang:{fill:vang,hachureGap:5,fillWeight:3.2,strokeWidth:2.2},giay:{strokeWidth:2},do:{stroke:red,strokeWidth:2.6},o:{strokeWidth:2}};
+const veKhung=e=>{ if(!R) return; const w=e.offsetWidth, h=e.offsetHeight; if(!w||e.dataset.co==w+'x'+h) return; e.dataset.co=w+'x'+h; e.querySelector(':scope>.net')?.remove(); const s=document.createElementNS(NS,'svg'); s.setAttribute('class','net'); s.setAttribute('aria-hidden','true'); const r=R.svg(s), k=e.dataset.khung||e.dataset.ve, n=w%97+3;
+  if(k=='gach') s.append(r.path(`M0 ${h-1}Q${w*.5} ${h-7} ${w} ${h-3}M${w} ${h-3}Q${w*.5} ${h+1} ${w*.06} ${h+4}`,{stroke:red,strokeWidth:2.8,roughness:1.1,seed:n}));
+  else if(k=='tron') for(const i of [0,1]) s.append(r.ellipse(w/2,h/2,w+26+i*5,Math.min(h+4,w*.72+18)-i*3,{stroke:red,strokeWidth:2.2,roughness:1.3,seed:n+i}));
+  else s.append(r.rectangle(1,1,w-2,h-2,{stroke:ink,roughness:1.5,bowing:1.2,fillStyle:'hachure',hachureAngle:-24,seed:n,...kieu[k]}));
+  if(e.dataset.ve) s.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; e.append(s); };
+const ro=new ResizeObserver(x=>x.forEach(q=>veKhung(q.target))), khung=goc=>goc.querySelectorAll('[data-khung],[data-ve]').forEach(e=>ro.observe(e));
+
+/* Test: dung is the index of the right answer; each wrong answer carries a note on the slip */
+const de=[
+ {lop:6,ten:'부호와 계산 순서',hoi:'−3 − (−5) × 2 = ?',dung:2,chon:[['4','빼기를 먼저 했어요. 곱셈과 나눗셈이 먼저예요.'],['−13','부호를 놓쳤어요. −10을 빼면 10을 더하는 거예요.'],['7',''],['−16','5 앞의 빼기를 빠뜨리고, 곱하기 전에 뺐어요.']],giai:'(−5) × 2 = −10, 그다음 −3 + 10 = 7.'},
+ {lop:7,ten:'반비례',hoi:'6명이 벽을 10일 만에 다 칠해요. 같은 속도로 4명이 칠하면 며칠 걸릴까요?',dung:1,chon:[['12일','2명이 줄었다고 2일이 늘어나는 건 아니에요.'],['15일',''],['7일 가까이','정비례로 계산했어요. 사람이 적으면 더 오래 걸려야 해요.'],['24일','6 × 4를 했어요. 전체 일의 양 6 × 10을 먼저 구해야 해요.']],giai:'전체 일의 양은 6 × 10 = 60, 4명이 나누면 15일이에요.'},
+ {lop:8,ten:'곱셈 공식',hoi:'(x − 3)²을 전개하면?',dung:3,chon:[['x² − 9','그건 (x − 3)(x + 3)이에요.'],['x² + 9','가운데 항을 빠뜨렸어요.'],['x² − 3x + 9','가운데 항에는 2를 곱해야 해요.'],['x² − 6x + 9','']],giai:'x² − 2 × x × 3 + 3² = x² − 6x + 9.'},
+ {lop:8,ten:'피타고라스 정리',hoi:'직각을 낀 두 변이 5와 12인 직각삼각형이 있어요. 빗변의 길이는?',ve:1,dung:0,chon:[['13',''],['17','두 변을 더했어요. 두 변의 제곱을 더해야 해요.'],['60','두 변을 곱했어요. 그건 넓이의 두 배예요.'],['7','빗변은 늘 가장 길어요. 7은 12보다도 짧아요.']],giai:'5² + 12² = 169이고, 13² = 169예요.'},
+ {lop:9,ten:'부등식',hoi:'−2x < 6을 풀면?',dung:1,chon:[['x < −3','음수로 나누면 부등호 방향이 바뀌어요.'],['x > −3',''],['x > 3','부등호는 잘 바꿨지만, 6 ÷ (−2)는 −3이에요.'],['x < 3','음의 부호와 부등호 방향을 둘 다 잊었어요.']],giai:'양변을 −2로 나누고 부등호를 바꾸면 x > −3.'}];
+$('de').insertAdjacentHTML('afterbegin',de.map((c,i)=>`<fieldset class="cau"><legend>${i+1}번. ${c.hoi} <small>(${c.lop}학년)</small></legend>${c.ve?'<svg class="nho" viewBox="0 0 170 108" data-hinh="vuong" role="img" aria-label="직각을 낀 두 변이 5와 12인 직각삼각형"></svg>':''}<div class="chon">${c.chon.map((q,j)=>`<label class="c"><input type="radio" name="c${i}" value="${j}"><span>${q[0]}</span></label>`).join('')}<label class="c rong"><input type="radio" name="c${i}" value="x"><span>아직 안 배웠어요</span></label></div><p class="cham do" id="cham${i}"></p></fieldset>`).join(''));
+
+/* Classes: [code, name, grade, days, time, places left]. Edit the timetable here */
+const lop=[['6','수학 6',6,'월요일, 목요일','17:30',2],['8a','수학 8',8,'월요일, 목요일','19:15',0],['7','수학 7',7,'화요일, 금요일','17:30',3],['9','수학 9',9,'화요일, 금요일','19:15',1],['8b','수학 8',8,'수요일, 토요일','17:30',2],['9t','수학 9 고입 준비',9,'수요일, 토요일','19:15',0],['va','기초 다지기',0,'일요일 오전','8:30',1],['kho','어려운 문제',0,'일요일 오전','10:15',4]];
+const goi=l=>`${l[1]}, ${l[3]} ${l[4]}`;
+$('tkb').innerHTML=[...new Set(lop.map(l=>l[3]))].map(n=>`<div class="ngay" data-khung="o"><h3>${n}</h3>${lop.filter(l=>l[3]==n).map(l=>`<div class="ca${l[5]?'':' het'}"><b>${l[1]}</b>${l[4]}, <span class="con">${l[5]?`${l[5]}자리 남음`:'마감'}</span><br><a href="#thu" data-lop="${l[0]}" aria-label="${goi(l)}, ${l[5]?'체험 신청':'대기 신청'}">${l[5]?'이 반 체험하기':'대기 신청하기'}</a></div>`).join('')}</div>`).join('');
+$('lop').innerHTML=lop.map(l=>`<option value="${l[0]}"${l[0]=='8b'?' selected':''}>${goi(l)}${l[5]?'':' (마감, 대기 신청)'}</option>`).join('');
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-lop]'); if(a){ $('lop').value=a.dataset.lop; $('xong').textContent=''; } });
+
+const f=$('bai'), kq=$('kq');
+f.onsubmit=e=>{ e.preventDefault(); const tl=de.map((_,i)=>f['c'+i].value), thieu=tl.flatMap((v,i)=>v===''?[i+1]:[]);
+  if(thieu.length){ $('thieu').textContent=`아직 고르지 않은 문제: ${thieu.join(', ')}번.`; f['c'+(thieu[0]-1)][0].focus(); return; } $('thieu').textContent='';
+  const k=+f.khoi.value; let diem=0; const hong=[], xa=[];
+  de.forEach((c,i)=>{ const v=tl[i], dung=v==c.dung, bo_=v=='x'; diem+=dung; if(!dung) (c.lop<=k?hong:xa).push(c);
+    [...f['c'+i]].forEach((r,j)=>{ const l=r.closest('label'); l.classList.toggle('dung',j==c.dung); l.classList.toggle('sai',r.checked&&!dung&&!bo_); });
+    $('cham'+i).innerHTML=`${bo_?'':`<svg viewBox="0 0 28 28" data-hinh="${dung?'tich':'cheo'}" role="img" aria-label="${dung?'맞음':'틀림'}"></svg>`}${dung?'맞았어요.':(bo_?(c.lop>k?'아직 안 배웠으니 그냥 두세요.':c.lop+'학년에서 배운 내용이에요.'):c.chon[v][1])+' '+c.giai}`; });
+  const thap=Math.min(...hong.map(c=>c.lop)), con=lop.filter(l=>l[2]==k&&l[5]), l=!hong.length&&diem>=4?lop.find(x=>x[0]=='kho'):hong.length&&k-thap>=2?lop.find(x=>x[0]=='va'):con[0];
+  const vi=l[0]=='va'?`${thap}학년 내용부터 비어 있어요. 먼저 채우고 ${k}학년 반에 들어가야 덜 지쳐요.`:l[0]=='kho'?'기초가 탄탄해요. 일주일에 한 번, 어려운 문제 반이 더 잘 맞아요.':hong.length?`지금 학년과 가까운 내용이에요. 처음 두 번 수업에서 혼자 푸는 시간에 선생님이 채워 줘요.`:'배운 내용은 잘 풀었어요. 일반 반이 딱 맞아요.';
+  kq.innerHTML=`<div class="tren"><p class="do so"><span class="nhan" data-ve="tron">${diem}/5</span></p><h3>${hong.length?`채울 곳이 ${hong.length}군데 있어요`:'비어 있는 곳이 없어요'}</h3></div><div class="kq-hai"><div>${hong.length?`<ul>${hong.map(c=>`<li>${c.lop}학년: ${c.ten}</li>`).join('')}</ul>`:''}${xa.length?`<p>아직 못 푼 내용: ${xa.map(c=>c.ten).join(', ')}. 위 학년에서 배우니 걱정하지 않으셔도 돼요.</p>`:''}</div><div><p><b>추천하는 체험 수업: ${goi(l)}</b>, ${l[5]}자리 남음. ${vi}</p>${k==6?'<p>이 테스트에는 6학년 문제가 하나뿐이라, 체험 수업에서 더 자세히 알 수 있어요.</p>':''}<p><a class="nut" style="margin-top:16px" data-khung="vang" href="#thu" data-lop="${l[0]}">체험 신청하기</a></p></div></div>`;
+  kq.hidden=false; $('nop').firstChild.data='다시 채점하기'; veHinh(f); khung(kq); delete kq.dataset.co; veKhung(kq); kq.focus({preventScroll:true}); kq.scrollIntoView({block:'nearest'}); };
+
+/* Number line: four jumps in 90 minutes */
+const veTruc=()=>{ const s=$('truc'), W=s.clientWidth||320, x=m=>14+m/90*(W-34); s.setAttribute('viewBox',`0 0 ${W} 132`); s.innerHTML=''; const d=[[`M2 92L${W-4} 92`],[`M${W-16} 85L${W-4} 92L${W-16} 100`]]; for(let m=0;m<=90;m+=5) d.push([`M${x(m)} ${m%10?88:85}L${x(m)} ${m%10?96:99}`,null,{strokeWidth:1.5}]);
+  [[0,10],[10,35],[35,75],[75,90]].forEach(([a,b],i)=>{ const p=x(a), q=x(b), h=Math.min(78,(q-p)*.62+14); d.push([`M${p} 84Q${(p+q)/2} ${84-h*1.5} ${q} 82`,i==2?vang:null,{stroke:red,strokeWidth:2.5,hachureGap:8}],[`M${q-9} ${76}L${q} 83L${q+2} 71`,null,{stroke:red,strokeWidth:2.5}]); });
+  bo(s,d,5); chu(s,[0,10,35,75,90].map(m=>[x(m),124,m,{fontWeight:700}])); };
+
+$('muc-do').innerHTML=[['합의 제곱',5],['제곱의 차',4],['괄호 앞의 빼기',2],['문제 읽고 정리하기',3]].map(([t,n])=>`<span>${t}</span><svg viewBox="0 0 96 18" data-n="${n}" role="img" aria-label="5점 중 ${n}점"></svg>`).join('');
+document.querySelectorAll('[data-n]').forEach((s,i)=>bo(s,[1,2,3,4,5].map(j=>[`M${j*19-17} 2h14v13h-14Z`,j<=s.dataset.n?ink:null,{hachureGap:3,strokeWidth:1.5,roughness:.8}]),i+9));
+document.querySelectorAll('.quy li').forEach((l,i)=>{ l.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 28 28" data-hinh="tich" aria-hidden="true"></svg>'); });
+const vach=()=>{ const h=document.querySelector('.thanh'); h.querySelector(':scope>.net')?.remove(); if(!R) return; const s=document.createElementNS(NS,'svg'); s.setAttribute('class','net'); s.setAttribute('aria-hidden','true'); s.append(R.svg(s).line(0,2,h.offsetWidth,2,{stroke:ink,strokeWidth:2,roughness:1.6,seed:4})); h.append(s); };
+veHinh(document); khung(document); let cu=0; const theo=()=>{ if(innerWidth==cu) return; cu=innerWidth; veTruc(); vach(); }; addEventListener('resize',theo); theo(); document.fonts?.ready.then(()=>document.querySelectorAll('[data-co]').forEach(veKhung));
+
+/* Trial lesson */
+const kiem={ten:v=>v.trim()?'':'이름을 알려 주세요.',dt:v=>/^0\d{9}$/.test(v.replace(/[\s.]/g,''))?'':'0으로 시작하는 10자리 번호를 적어 주세요.',con:v=>v.trim()?'':'선생님이 부를 수 있게 아이 이름을 적어 주세요.'};
+const xet=k=>{ const e=kiem[k]($(k).value); $('e-'+k).textContent=e; $(k).setAttribute('aria-invalid',!!e); return !e; };
+for(const k in kiem) $(k).oninput=()=>$(k).getAttribute('aria-invalid')=='true'&&xet(k);
+$('don').onsubmit=e=>{ e.preventDefault(); $('xong').textContent=''; const sai=Object.keys(kiem).filter(k=>!xet(k)); if(sai[0]) return $(sai[0]).focus(); const l=lop.find(x=>x[0]==$('lop').value); $('xong').textContent=`${$('con').value.trim()} 학생, ${l[5]?'체험 수업':'대기'} 신청됐어요: ${goi(l)}. 샘플 페이지라 실제로 전송되지는 않았어요.`; };
+const nut=$('nut'), muc=$('muc'), mo=b=>{ muc.classList.toggle('mo',b); nut.setAttribute('aria-expanded',b); nut.textContent=b?'닫기':'메뉴'; };
+nut.onclick=()=>mo(!muc.classList.contains('mo')); muc.onclick=e=>e.target.closest('a')&&mo(false); addEventListener('keydown',e=>{ if(e.key=='Escape'&&muc.classList.contains('mo')){ mo(false); nut.focus(); } });
+/* Report the height to the index.html catalogue page */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-hand-drawn', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>
