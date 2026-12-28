@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vở Nháp | Nhóm gia sư toán cấp 2</title>
+<meta name="description" content="Nhóm học toán lớp 6 đến 9, mỗi lớp tối đa sáu bạn, từ 130.000đ một buổi. Làm bài thử 5 câu để biết con hổng chỗ nào, học thử một buổi không tính tiền.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Shantell+Sans:ital,wght,BNCE,INFM,SPAC@0,400..700,0..40,0..100,0&display=swap">
+<style>
+:root{--ink:#4b2a8c;--red:#c0242c;--paper:#fffdf3;--da:#ffe66b;--o:32px;--left:36px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);scroll-padding-top:80px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Giấy ô ly: ô lớn 32px, dòng nhỏ 8px, lề đỏ. Dòng chữ cao đúng một ô */
+body{font:500 17px/var(--o) 'Shantell Sans',cursive;font-variation-settings:'BNCE' 6,'INFM' 70;color:var(--ink);overflow-x:clip;
+  /* Viền màu giấy quanh nét chữ, để dòng kẻ không gạch ngang chữ */
+  text-shadow:2px 0 var(--paper),-2px 0 var(--paper),0 2px var(--paper),0 -2px var(--paper),1.5px 1.5px var(--paper),-1.5px 1.5px var(--paper),1.5px -1.5px var(--paper),-1.5px -1.5px var(--paper);
+  background:linear-gradient(90deg,transparent calc(var(--left) - 2px),#e79a9a calc(var(--left) - 2px),#e79a9a var(--left),transparent var(--left)),
+    linear-gradient(#cddcee 1px,transparent 1px) 0 0/var(--o) var(--o),linear-gradient(90deg,#cddcee 1px,transparent 1px) var(--left) 0/var(--o) var(--o),
+    linear-gradient(#eaf1f9 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,#eef4fa 1px,transparent 1px) var(--left) 0/8px 8px var(--paper)}
+.page{max-width:1180px;margin:0 auto;padding:0 16px 0 calc(var(--left) + 14px)}
+a{color:inherit}
+h1,h2,h3,.do,.ten-tiem{font-family:Mansalva,cursive;font-weight:400}
+h2{font-size:34px;line-height:48px}
+h3{font-size:24px;line-height:var(--o)}
+ul,ol,dl{list-style:none;padding:0}dd{margin:0}
+.do{color:var(--red);font-size:20px}
+:focus-visible{outline:2.5px dashed var(--red);outline-offset:4px}
+svg{display:block;overflow:visible}
+svg text{font:500 19px 'Shantell Sans',cursive;fill:var(--ink)}
+section{padding-top:96px}
+button,input,select{font:inherit;color:inherit}
+/* Khung và gạch vẽ bằng rough.js, nằm sau chữ, tự vẽ lại khi khối đổi cỡ */
+[data-khung]{position:relative;isolation:isolate}
+[data-khung]>.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.khong-rough [data-khung]{border:2px solid}
+.nut{display:inline-flex;align-items:center;min-height:56px;text-shadow:none;padding:0 24px;font-weight:700;text-decoration:none;background:none;border:0;cursor:pointer}
+.nut:hover{color:var(--red)}
+.nhan{display:inline-block;position:relative}
+
+.thanh{position:sticky;top:0;z-index:5;background:var(--paper);height:64px}
+.thanh .page{display:flex;justify-content:space-between;align-items:center;height:64px}
+.thanh>.net{position:absolute;left:0;bottom:0;width:100%;height:4px}
+.ten-tiem{font-size:30px;text-decoration:none;line-height:48px}
+.thanh button{background:none;border:0;min-height:48px;padding:0;font-weight:700;cursor:pointer}
+.thanh nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:0 16px 16px calc(var(--left) + 14px)}
+.thanh nav.mo{display:block}
+.thanh nav a{display:block;line-height:48px;text-decoration:none}
+.thanh nav a:hover{color:var(--red)}
+
+/* Đầu trang: tờ giấy kiểm tra đã chữa */
+.dau{padding-top:32px}
+h1{font-size:43px;line-height:48px;text-wrap:balance}
+.dau .loi-dau{margin:32px 0 24px;max-width:36ch}
+.to{font-variation-settings:'BNCE' 4,'INFM' 0}
+.to,.phieu{--paper:#fff;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff,1.5px 1.5px #fff,-1.5px 1.5px #fff,1.5px -1.5px #fff,-1.5px -1.5px #fff}
+/* Mọi khối trong tờ giấy cao bằng bội số của 32px để chữ nằm giữa hai dòng kẻ */
+.to{background:linear-gradient(#d6e2f1 1px,transparent 1px) 0 0/100% var(--o) #fff;margin:56px -4px 0 -34px;padding:0 14px 32px 18px}
+.to .o-diem{display:grid;grid-template-columns:96px 1fr;margin:0 -14px 0 -18px}
+.o-diem>div{height:126px;padding:0 12px 0 16px;overflow:hidden}
+.o-diem>div+div{border-left:2px solid var(--ink)}
+.o-diem{border-bottom:2px solid var(--ink)}
+.diem{font-size:46px;line-height:80px;text-align:center}
+.de{margin-top:32px}
+.to svg.hinh{width:min(100%,340px);height:224px;margin:32px auto}
+.giai li{position:relative;padding-right:34px}
+.giai .tich{position:absolute;right:0;top:2px;width:28px;height:28px}
+.giai [data-ve=tron]{margin:0 14px}
+.to-hai{display:flex;flex-direction:column}
+.nhac{order:2;margin-top:32px}
+.ba-y{margin-top:48px!important}
+.ba-y li+li{margin-top:0!important}
+
+/* Bài thử */
+.lop-may{border:0;padding:0;margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:center}
+.lop-may legend{float:left;padding:0;line-height:48px;grid-column:1/-1}
+.cau{border:0;padding:0;min-width:0;margin-top:32px;position:relative}
+.cau legend{padding:0;font-weight:700}
+.cau legend small{font-weight:500;font-size:16px}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label.c{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;line-height:24px}
+label.c input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:2.2px solid var(--ink);border-radius:55% 45% 60% 40%/45% 58% 42% 55%;cursor:inherit}
+label.c input:checked{background:radial-gradient(var(--ink) 0 46%,transparent 52%)}
+label.c.dung{color:var(--red);font-weight:700}
+label.c.sai span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.chon .rong{grid-column:1/-1}
+.cau.hinh-kem{padding-right:0}
+.cau svg.nho{width:170px;margin:8px 0}
+.cham{min-height:32px;line-height:32px}
+.cham:empty{display:none}
+.cham svg{display:inline-block;width:26px;height:26px;vertical-align:-6px;margin-right:6px}
+.nop{margin-top:32px}
+.loi{color:var(--red);font-weight:700;display:block}
+.loi:empty{display:none}
+.kq{margin-top:40px;padding:24px 20px;background:var(--paper)}
+.kq[hidden]{display:none}
+.kq .so{font-size:46px;line-height:80px;width:104px;height:80px;text-align:center;flex:none}
+.kq .tren{display:flex;gap:20px;align-items:center}
+.kq li{padding-left:22px;position:relative}
+.kq li::before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50% 40% 60% 45%;background:var(--red)}
+
+/* Trục số 90 phút */
+.truc{width:100%;margin-top:32px}
+.buoc{display:grid;gap:32px;margin-top:32px}
+.buoc b{display:block;color:var(--red)}
+
+/* Thời khóa biểu */
+.tkb{display:grid;gap:32px;margin-top:32px}
+.tkb .ngay{padding:12px 16px 20px;background:var(--paper)}
+.tkb h3{padding-bottom:4px}
+.ca{padding-top:12px;position:relative}
+.ca+.ca{margin-top:12px;border-top:2px dotted #a48fd0}
+.ca b{display:block;font-size:19px}
+.ca a{display:inline-block;min-height:44px;line-height:44px;font-weight:700}
+.ca a:hover{color:var(--red)}
+.ca.het b{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2.5px}
+.con{color:var(--red);font-weight:700}
+
+/* Học phí viết như phép tính đặt dòng */
+.tinh{margin-top:32px}
+.tinh li{margin-bottom:32px}
+.tinh b{display:block;font-size:20px}
+.tinh span{white-space:nowrap}
+.tinh .do{font-size:26px}
+.quy{margin-top:0}
+.quy li{padding-left:30px;position:relative}
+.quy li+li{margin-top:32px}
+.quy svg{position:absolute;left:0;top:4px;width:22px;height:22px}
+
+.thay{display:grid;gap:40px;margin-top:32px}
+.thay li{display:grid;grid-template-columns:104px 1fr;gap:16px}
+.thay svg{width:104px}
+.thay .do{line-height:32px}
+
+.phieu{background:#fff;padding:20px 18px 28px;margin:40px -4px 0 -30px}
+.phieu dl{display:grid;gap:0;margin-top:16px}
+.phieu dt{font-weight:700}
+.phieu dd{margin-bottom:16px}
+.muc-do{display:grid;grid-template-columns:1fr 96px;gap:0 12px;align-items:center;margin-top:8px}
+.muc-do svg{width:96px;height:18px}
+
+details{border-bottom:2px dotted #a48fd0}
+summary{cursor:pointer;font-weight:700;padding:8px 32px 8px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;color:var(--red);font-size:26px}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:16px;max-width:60ch}
+
+.o{margin-top:24px}
+.o label{display:block}
+.o input,.o select{width:100%;height:48px;border:0;border-bottom:2.2px solid var(--ink);border-radius:0;background:var(--paper);padding:0 6px;font-weight:700}
+.o [aria-invalid=true]{border-color:var(--red);border-bottom-width:4px}
+#xong{display:block;margin-top:16px;color:var(--red);font-weight:700;min-height:32px}
+footer{margin-top:96px;padding-bottom:64px}
+footer .ten-tiem{display:block}
+footer a[href^=tel]{display:inline-block;min-height:44px;line-height:44px;font-weight:700}
+
+@media (min-width:900px){
+  :root{--left:80px}
+  body{font-size:18px}
+  .page{padding:0 40px 0 calc(var(--left) + 32px)}
+  .thanh button{display:none}
+  .thanh nav,.thanh nav.mo{display:flex;gap:24px;position:static;border:0;padding:0}
+  .dau{display:grid;grid-template-columns:5fr 6fr;gap:0 48px;align-items:start;padding-top:64px}
+  h1{font-size:60px;line-height:64px}
+  .dau .loi-dau{font-size:20px}
+  .to{margin:0;rotate:1.2deg;padding:0 24px 32px 28px}
+  .to .o-diem{grid-template-columns:130px 1fr;margin:0 -24px 0 -28px}
+  .o-diem>div{padding:0 20px}
+  .to-hai{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto 1fr;gap:0 20px}
+  .to svg.hinh{margin:32px 0 0;width:100%;height:192px}
+  .giai{margin-top:32px;grid-column:2;grid-row:1/3;white-space:nowrap}
+  .nhac{margin:0}
+  h2{font-size:44px;line-height:64px}
+  section{padding-top:96px}
+  .nop{align-self:end;margin-bottom:16px}
+  .lop-may{display:flex;gap:0 24px}.lop-may legend{width:auto}
+  .de-thu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .kq{padding:32px 40px}
+  .kq-hai{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .buoc{grid-template-columns:repeat(4,1fr);gap:32px}
+  .tkb{grid-template-columns:repeat(4,1fr);gap:20px}
+  .phi{display:grid;grid-template-columns:7fr 5fr;gap:0 64px}
+  .tinh{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .quy{margin-top:32px}
+  .thay{grid-template-columns:repeat(3,1fr);gap:32px}
+  .thay li{display:block}.thay svg{width:150px;margin-bottom:16px}
+  .bao{display:grid;grid-template-columns:4fr 7fr;gap:0 64px;align-items:start}
+  .phieu{margin:16px 0 0;padding:28px 36px 36px;rotate:-.8deg}
+  .phieu dl{grid-template-columns:1fr 1.2fr;gap:0 32px}
+  .hoi{display:grid;grid-template-columns:4fr 7fr;gap:0 64px}
+  .hoc-thu{display:grid;grid-template-columns:5fr 6fr;gap:0 64px}
+  .hoc-thu form{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;padding-top:72px}
+  .hoc-thu .rong{grid-column:1/-1}
+  footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+}
+</style>
+</head>
+<body>
+<header class="thanh"><div class="page">
+  <a class="ten-tiem" href="#dau">Vở Nháp</a>
+  <button type="button" id="nut" aria-expanded="false" aria-controls="muc">Mục lục</button>
+  <nav id="muc" aria-label="Các phần của trang"><a href="#bai-thu">Bài thử</a><a href="#cach-day">Cách dạy</a><a href="#lich">Lịch học</a><a href="#phi">Học phí</a><a href="#thay-co">Thầy cô</a><a href="#hoi">Hỏi đáp</a><a href="#thu">Học thử</a></nav>
+</div></header>
+
+<main class="page" id="dau">
+  <div class="dau">
+    <div>
+      <h1>Sai <span style="white-space:nowrap"><span class="nhan" data-ve="gach">chỗ nào</span>,</span> chữa đúng chỗ đó</h1>
+      <p class="loi-dau">Vở Nháp dạy toán lớp 6 đến 9 theo nhóm, mỗi lớp nhiều nhất sáu bạn, ở phường Giấy Dó. Mỗi buổi 90 phút, từ 130.000đ.</p>
+      <a class="nut" data-khung="vang" href="#bai-thu">Làm thử 5 câu</a>
+      <ul class="quy ba-y"><li>Học thử một buổi, không tính tiền</li><li>Chữa ngay tại bàn, không đợi tới buổi sau</li><li>Mỗi tuần phụ huynh nhận một phiếu</li></ul>
+    </div>
+    <div class="to" data-khung="giay" role="group" aria-label="Một bài kiểm tra đã được chữa bằng bút đỏ">
+      <div class="o-diem"><div>Điểm<p class="do diem"><span class="nhan" data-ve="tron">7,5</span></p></div><div>Lời phê<p class="do">Cách làm đúng. Quên nhân 2 ở bước cuối, coi lại công thức diện tích.</p></div></div>
+      <p class="de">Cho tam giác ABC vuông tại A, AB = 6 cm, AC = 8 cm. Tính đường cao AH.</p>
+      <div class="to-hai">
+        <svg class="hinh" viewBox="0 0 340 226" data-hinh="tamgiac" role="img" aria-label="Tam giác ABC vuông tại A, đường cao AH hạ xuống cạnh BC"></svg>
+        <p class="do nhac">Nhớ: S = AH · BC : 2,<br>nên AH = 2S : BC</p>
+        <ol class="giai">
+          <li>BC² = 6² + 8² = 100<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="đúng"></svg></li>
+          <li>BC = 10<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="đúng"></svg></li>
+          <li>S = 6 · 8 : 2 = 24<svg class="tich" viewBox="0 0 28 28" data-hinh="tich" aria-label="đúng"></svg></li>
+          <li>AH = <span class="nhan" data-ve="tron">S : BC</span> = 2,4<svg class="tich" viewBox="0 0 28 28" data-hinh="cheo" aria-label="sai"></svg></li>
+          <li class="do">AH = 2 · 24 : 10</li>
+          <li class="do">AH = <span class="nhan" data-ve="gach">4,8 cm</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <section id="bai-thu">
+    <h2>Con hổng ở đâu? Làm 5 câu rồi biết</h2>
+    <p style="max-width:62ch">Để con tự làm, chừng mười phút, có giấy nháp. Câu nào chưa học thì chọn "chưa học tới", không bị trừ điểm.</p>
+    <form id="bai" novalidate>
+      <fieldset class="lop-may"><legend>Con đang học lớp mấy?&nbsp;&nbsp;</legend><label class="c"><input type="radio" name="khoi" value="6"><span>Lớp 6</span></label><label class="c"><input type="radio" name="khoi" value="7"><span>Lớp 7</span></label><label class="c"><input type="radio" name="khoi" value="8" checked><span>Lớp 8</span></label><label class="c"><input type="radio" name="khoi" value="9"><span>Lớp 9</span></label></fieldset>
+      <div class="de-thu" id="de"><p class="nop"><button class="nut" data-khung="vang" id="nop">Nộp bài</button><span class="loi" id="thieu" role="alert"></span></p></div>
+      <div class="kq" id="kq" data-khung="do" tabindex="-1" hidden aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="cach-day">
+    <h2>90 phút đi đâu</h2>
+    <svg class="truc" id="truc" role="img" aria-label="Trục số từ 0 đến 90 phút, chia ở phút 10, 35 và 75"></svg>
+    <ol class="buoc">
+      <li><b>Phút 0 đến 10</b>Chữa đúng một câu bài về nhà mà nhiều bạn sai nhất.</li>
+      <li><b>Phút 10 đến 35</b>Giảng một ý mới. Một ý thôi, có hình vẽ và ví dụ sai để cả lớp tìm.</li>
+      <li><b>Phút 35 đến 75</b>Tự làm. Thầy cô đi từng bàn, khoanh chỗ sai ngay lúc bút còn đang viết.</li>
+      <li><b>Phút 75 đến 90</b>Mỗi bạn làm lại câu mình vừa sai. Làm được mới gấp vở.</li>
+    </ol>
+  </section>
+
+  <section id="lich">
+    <h2>Lịch học</h2>
+    <p>Mỗi lớp sáu chỗ. Lớp gạch đỏ là đã đủ bạn.</p>
+    <div class="tkb" id="tkb"></div>
+  </section>
+
+  <section id="phi">
+    <h2>Học phí một tháng</h2>
+    <div class="phi">
+      <ul class="tinh">
+        <li><b>Toán 6, Toán 7</b><span>8 buổi × 130.000đ</span><br><span class="do">= 1.040.000đ</span></li>
+        <li><b>Toán 8</b><span>8 buổi × 150.000đ</span><br><span class="do">= 1.200.000đ</span></li>
+        <li><b>Toán 9, Toán 9 thi vào 10</b><span>8 buổi × 170.000đ</span><br><span class="do">= 1.360.000đ</span></li>
+        <li><b>Vá gốc, Bài khó</b><span>4 buổi × 180.000đ</span><br><span class="do">= 720.000đ</span></li>
+      </ul>
+      <ul class="quy">
+        <li>Đóng đầu tháng. Vào giữa tháng thì tính theo số buổi còn lại.</li>
+        <li>Nghỉ có báo trước 5 giờ chiều: trừ buổi đó vào tháng sau.</li>
+        <li>Hai anh chị em cùng học, bạn thứ hai bớt 10%.</li>
+        <li>Muốn nghỉ hẳn thì báo trước một tuần, trả lại tiền buổi chưa học.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="thay-co">
+    <h2>Ba người cầm bút đỏ</h2>
+    <ul class="thay">
+      <li><svg viewBox="0 0 150 150" data-hinh="hanh" aria-hidden="true"></svg><div><h3>Cô Hạnh</h3>Toán 6, Toán 7 và lớp Vá gốc. Dạy phân số bằng cách gấp giấy.<p class="do">Hay ghi bên lề: "Dấu đâu rồi?"</p></div></li>
+      <li><svg viewBox="0 0 150 150" data-hinh="khai" aria-hidden="true"></svg><div><h3>Thầy Khải</h3>Toán 8 và lớp Bài khó. Hình học lúc nào cũng bắt vẽ lại lần hai.<p class="do">Hay ghi bên lề: "Vì sao?"</p></div></li>
+      <li><svg viewBox="0 0 150 150" data-hinh="vy" aria-hidden="true"></svg><div><h3>Cô Vy</h3>Toán 9 và ôn thi vào 10. Chữa đề theo từng dạng, không giải mẹo.<p class="do">Hay ghi bên lề: "Đọc lại đề."</p></div></li>
+    </ul>
+  </section>
+
+  <section id="bao-cao" class="bao">
+    <div><h2>Tối chủ nhật, phụ huynh nhận một tờ</h2>
+    <p style="margin-top:32px">Mỗi tuần một phiếu, gửi qua tin nhắn. Phiếu nói con đang vướng gì và ở nhà nên làm gì, kèm ảnh trang vở đã chữa. Không so con với bạn khác.</p></div>
+    <div class="phieu" data-khung="giay">
+      <h3>Phiếu mẫu: một bạn lớp 8, tuần 3</h3>
+      <dl>
+        <div><dt>Làm được</dt><dd>Khai triển bình phương của một tổng, không cần nhìn công thức.</dd><dt>Còn vướng</dt><dd class="do">Gặp dấu trừ trước ngoặc là quên đổi dấu. Sai 4 trên 7 câu.</dd><dt>Ở nhà</dt><dd>Làm lại 3 câu khoanh đỏ, mỗi câu hai phút. Không cần làm thêm.</dd></div>
+        <div><dt>Bốn kỹ năng của tháng</dt><dd><div class="muc-do" id="muc-do"></div></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="hoi" class="hoi">
+    <h2>Phụ huynh hay hỏi</h2>
+    <div>
+      <details open><summary>Con sợ toán, vào nhóm có theo kịp không?</summary><p>Lớp sáu bạn nên ai chưa hiểu là thấy ngay. Nếu bài thử cho thấy hổng từ hai lớp dưới trở lên, tụi mình khuyên học Vá gốc trước, đừng vào lớp thường vội.</p></details>
+      <details><summary>Có dạy trước chương trình ở trường không?</summary><p>Đi trước trường khoảng một tuần. Đủ để con vào lớp thấy quen, không đủ để con chán nghe giảng.</p></details>
+      <details><summary>Bài về nhà nhiều không?</summary><p>Ba đến năm câu một buổi, chừng hai mươi phút. Không làm kịp thì mang tới lớp, phút đầu sẽ chữa.</p></details>
+      <details><summary>Lớp con muốn học đã hết chỗ thì sao?</summary><p>Ghi tên chờ trong mẫu học thử. Có bạn nghỉ là gọi theo thứ tự ghi tên. Khi đủ bốn bạn chờ, tụi mình mở thêm ca.</p></details>
+      <details><summary>Có học qua mạng không?</summary><p>Không. Tụi mình cần nhìn tay con viết thì mới biết con sai từ dòng nào.</p></details>
+    </div>
+  </section>
+
+  <section id="thu" class="hoc-thu">
+    <div><h2>Học thử một buổi</h2>
+    <p style="margin-top:32px;max-width:40ch">Con ngồi học cùng lớp thật, không tính tiền. Hết buổi, thầy cô nói chuyện với phụ huynh mười phút về trang vở con vừa viết. Mang theo vở toán ở trường.</p></div>
+    <form id="don" novalidate>
+      <p class="o"><label for="ten">Tên phụ huynh</label><input id="ten" autocomplete="name" aria-describedby="e-ten"><span class="loi" id="e-ten"></span></p>
+      <p class="o"><label for="dt">Số điện thoại</label><input id="dt" type="tel" autocomplete="tel" aria-describedby="e-dt"><span class="loi" id="e-dt"></span></p>
+      <p class="o rong"><label for="con">Tên con</label><input id="con" aria-describedby="e-con"><span class="loi" id="e-con"></span></p>
+      <p class="o rong"><label for="lop">Lớp muốn học thử</label><select id="lop"></select></p>
+      <div class="rong" style="margin-top:32px"><button class="nut" data-khung="vang">Ghi tên học thử</button><output id="xong"></output></div>
+    </form>
+  </section>
+
+  <footer>
+    <div><span class="ten-tiem">Vở Nháp</span>Toán lớp 6 đến lớp 9</div>
+    <p>17 Ngõ Bút Chì, phường Giấy Dó.<br>Tầng hai, trên tiệm photocopy.</p>
+    <p>Nghe máy 8:00 đến 21:00<br><a href="tel:0900000017">090 000 00 17</a></p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+const $=id=>document.getElementById(id), ink='#4b2a8c', red='#c0242c', vang='#ffe66b', nhat='#c9b8ea', R=window.rough; if(!R) document.documentElement.classList.add('khong-rough');
+const NS='http://www.w3.org/2000/svg', bo=(svg,ds,k=1)=>{ if(!R) return; const r=R.svg(svg); ds.forEach(([d,fill,o],i)=>svg.append(r.path(d,{stroke:ink,strokeWidth:2,roughness:1.1,bowing:1.3,fill:fill||undefined,fillStyle:'hachure',fillWeight:1.8,hachureGap:5,hachureAngle:-38+i*5,seed:k*31+i+2,...o}))); };
+const chu=(svg,ds)=>ds.forEach(([x,y,t,o={}])=>{ const e=document.createElementNS(NS,'text'); e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('text-anchor','middle'); for(const k in o) e.style[k]=o[k]; e.textContent=t; svg.append(e); });
+const tron=(x,y,a,b=a)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${a*2} 0a${a} ${b} 0 1 0 ${-a*2} 0`;
+const doi={stroke:red,strokeWidth:2.6}, dac={fillStyle:'solid'};
+
+/* Hình vẽ tay. Mỗi hình là danh sách [đường, màu tô, tùy chọn] và chữ kèm theo */
+const mat=[[tron(75,72,34,38),'#fffdf3',dac],[`M62 68q4 -4 8 0`],[`M80 68q4 -4 8 0`],['M75 72L72 82L77 83']];
+const hinh={
+ tamgiac:[[['M20 190L320 190L128 46Z',vang,{hachureGap:8,strokeWidth:2.4}],['M128 46L128 190',null,{stroke:red,strokeWidth:2.4}],['M128 176L142 176L142 190'],['M117 62L128 74L141 56']],[[128,34,'A'],[8,206,'B'],[332,206,'C'],[128,214,'H'],[42,112,'6 cm'],[246,104,'8 cm'],[146,140,'?',{fill:red,fontWeight:700,fontSize:'22px'}]]],
+ tich:[[['M4 16L11 24L26 4',null,doi]],[]],
+ cheo:[[['M5 5L23 24',null,doi],['M24 4L5 24',null,doi]],[]],
+ vuong:[[['M14 84L154 84L14 24Z',vang,{hachureGap:7}],['M14 72L26 72L26 84']],[[4,60,'5'],[84,104,'12'],[98,44,'?',{fill:red,fontWeight:700}]]],
+ hanh:[[['M38 78Q30 24 75 22Q120 24 112 78L118 104L104 100Q112 60 96 48Q70 56 52 50Q38 62 46 100L32 104Z',ink,{hachureGap:3.4}],...mat,['M64 92Q75 102 87 91'],['M22 148Q26 116 60 110L75 124L90 110Q124 116 128 148',nhat],['M60 110L75 124L90 110']],[]],
+ khai:[[['M42 62Q40 26 76 28Q112 28 108 62Q100 48 84 46Q66 54 52 48Z',ink,{hachureGap:3.4}],...mat,[tron(66,69,10)],[tron(88,69,10)],['M76 68L78 68'],['M66 94Q76 98 86 92'],['M22 148Q26 116 60 110Q75 122 90 110Q124 116 128 148',vang],['M75 118L75 148']],[]],
+ vy:[[['M44 70Q36 26 76 24Q116 26 106 70Q104 50 90 42Q72 58 44 70Z',ink,{hachureGap:3.4}],[tron(98,22,15,13),ink,{hachureGap:3.4}],...mat,['M66 92Q75 100 86 92'],['M22 148Q26 116 60 110Q75 122 90 110Q124 116 128 148',red,{hachureGap:7}],['M112 40L128 24',null,doi],['M60 110Q75 124 90 110']],[]]};
+const veHinh=goc=>goc.querySelectorAll('svg[data-hinh]:empty').forEach((s,i)=>{ const [d,t]=hinh[s.dataset.hinh]; bo(s,d,i+1); chu(s,t); });
+
+/* Khung, gạch chân, khoanh tròn: vẽ theo cỡ thật của khối */
+const kieu={vang:{fill:vang,hachureGap:5,fillWeight:3.2,strokeWidth:2.2},giay:{strokeWidth:2},do:{stroke:red,strokeWidth:2.6},o:{strokeWidth:2}};
+const veKhung=e=>{ if(!R) return; const w=e.offsetWidth, h=e.offsetHeight; if(!w||e.dataset.co==w+'x'+h) return; e.dataset.co=w+'x'+h; e.querySelector(':scope>.net')?.remove(); const s=document.createElementNS(NS,'svg'); s.setAttribute('class','net'); s.setAttribute('aria-hidden','true'); const r=R.svg(s), k=e.dataset.khung||e.dataset.ve, n=w%97+3;
+  if(k=='gach') s.append(r.path(`M0 ${h-1}Q${w*.5} ${h-7} ${w} ${h-3}M${w} ${h-3}Q${w*.5} ${h+1} ${w*.06} ${h+4}`,{stroke:red,strokeWidth:2.8,roughness:1.1,seed:n}));
+  else if(k=='tron') for(const i of [0,1]) s.append(r.ellipse(w/2,h/2,w+26+i*5,Math.min(h+4,w*.72+18)-i*3,{stroke:red,strokeWidth:2.2,roughness:1.3,seed:n+i}));
+  else s.append(r.rectangle(1,1,w-2,h-2,{stroke:ink,roughness:1.5,bowing:1.2,fillStyle:'hachure',hachureAngle:-24,seed:n,...kieu[k]}));
+  if(e.dataset.ve) s.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; e.append(s); };
+const ro=new ResizeObserver(x=>x.forEach(q=>veKhung(q.target))), khung=goc=>goc.querySelectorAll('[data-khung],[data-ve]').forEach(e=>ro.observe(e));
+
+/* Đề thử: dung là vị trí đáp án đúng; mỗi đáp án sai có lời chỉ ra chỗ nhầm */
+const de=[
+ {lop:6,ten:'dấu và thứ tự phép tính',hoi:'−3 − (−5) × 2 = ?',dung:2,chon:[['4','Con trừ trước rồi mới nhân. Nhân chia làm trước.'],['−13','Con đánh rơi dấu: trừ đi −10 thành cộng 10.'],['7',''],['−16','Con bỏ dấu trừ của số 5 và trừ trước khi nhân.']],giai:'(−5) × 2 = −10, rồi −3 + 10 = 7.'},
+ {lop:7,ten:'tỉ lệ nghịch',hoi:'6 người sơn xong bức tường trong 10 ngày. 4 người, làm cùng sức, thì mấy ngày?',dung:1,chon:[['12 ngày','Bớt 2 người không có nghĩa là thêm 2 ngày.'],['15 ngày',''],['Gần 7 ngày','Con tính theo tỉ lệ thuận. Ít người hơn thì phải lâu hơn.'],['24 ngày','Con lấy 6 × 4. Cần tính tổng công là 6 × 10 trước.']],giai:'Tổng công 6 × 10 = 60, chia 4 người là 15 ngày.'},
+ {lop:8,ten:'hằng đẳng thức',hoi:'(x − 3)² bằng gì?',dung:3,chon:[['x² − 9','Đó là (x − 3)(x + 3).'],['x² + 9','Con quên số hạng ở giữa.'],['x² − 3x + 9','Số hạng giữa phải nhân 2.'],['x² − 6x + 9','']],giai:'x² − 2 · x · 3 + 3² = x² − 6x + 9.'},
+ {lop:8,ten:'định lí Pythagore',hoi:'Tam giác vuông có hai cạnh góc vuông 5 và 12. Cạnh huyền dài bao nhiêu?',ve:1,dung:0,chon:[['13',''],['17','Con cộng hai cạnh. Phải cộng hai bình phương.'],['60','Con nhân hai cạnh, đó là hai lần diện tích.'],['7','Cạnh huyền luôn dài nhất, 7 còn ngắn hơn 12.']],giai:'5² + 12² = 169, mà 13² = 169.'},
+ {lop:9,ten:'bất phương trình',hoi:'Giải −2x < 6.',dung:1,chon:[['x < −3','Chia cho số âm thì phải đổi chiều.'],['x > −3',''],['x > 3','Con đổi chiều đúng, nhưng 6 : (−2) là −3.'],['x < 3','Con quên cả dấu lẫn đổi chiều.']],giai:'Chia hai vế cho −2, đổi chiều: x > −3.'}];
+$('de').insertAdjacentHTML('afterbegin',de.map((c,i)=>`<fieldset class="cau"><legend>Câu ${i+1}. ${c.hoi} <small>(lớp ${c.lop})</small></legend>${c.ve?'<svg class="nho" viewBox="0 0 170 108" data-hinh="vuong" role="img" aria-label="Tam giác vuông, hai cạnh góc vuông 5 và 12"></svg>':''}<div class="chon">${c.chon.map((q,j)=>`<label class="c"><input type="radio" name="c${i}" value="${j}"><span>${q[0]}</span></label>`).join('')}<label class="c rong"><input type="radio" name="c${i}" value="x"><span>Chưa học tới</span></label></div><p class="cham do" id="cham${i}"></p></fieldset>`).join(''));
+
+/* Lớp: [mã, tên, khối, nhóm ngày, giờ, chỗ còn]. Đổi lịch thì sửa ở đây */
+const lop=[['6','Toán 6',6,'Thứ hai, thứ năm','17:30',2],['8a','Toán 8',8,'Thứ hai, thứ năm','19:15',0],['7','Toán 7',7,'Thứ ba, thứ sáu','17:30',3],['9','Toán 9',9,'Thứ ba, thứ sáu','19:15',1],['8b','Toán 8',8,'Thứ tư, thứ bảy','17:30',2],['9t','Toán 9 thi vào 10',9,'Thứ tư, thứ bảy','19:15',0],['va','Vá gốc',0,'Sáng chủ nhật','8:30',1],['kho','Bài khó',0,'Sáng chủ nhật','10:15',4]];
+const goi=l=>`${l[1]}, ${l[3].toLowerCase()} ${l[4]}`;
+$('tkb').innerHTML=[...new Set(lop.map(l=>l[3]))].map(n=>`<div class="ngay" data-khung="o"><h3>${n}</h3>${lop.filter(l=>l[3]==n).map(l=>`<div class="ca${l[5]?'':' het'}"><b>${l[1]}</b>${l[4]}, <span class="con">${l[5]?`còn ${l[5]} chỗ`:'hết chỗ'}</span><br><a href="#thu" data-lop="${l[0]}" aria-label="${l[5]?'Học thử':'Ghi tên chờ'} ${goi(l)}">${l[5]?'Học thử lớp này':'Ghi tên chờ'}</a></div>`).join('')}</div>`).join('');
+$('lop').innerHTML=lop.map(l=>`<option value="${l[0]}"${l[0]=='8b'?' selected':''}>${goi(l)}${l[5]?'':' (hết, ghi tên chờ)'}</option>`).join('');
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-lop]'); if(a){ $('lop').value=a.dataset.lop; $('xong').textContent=''; } });
+
+const f=$('bai'), kq=$('kq');
+f.onsubmit=e=>{ e.preventDefault(); const tl=de.map((_,i)=>f['c'+i].value), thieu=tl.flatMap((v,i)=>v===''?[i+1]:[]);
+  if(thieu.length){ $('thieu').textContent=`Còn câu ${thieu.join(', ')} chưa chọn.`; f['c'+(thieu[0]-1)][0].focus(); return; } $('thieu').textContent='';
+  const k=+f.khoi.value; let diem=0; const hong=[], xa=[];
+  de.forEach((c,i)=>{ const v=tl[i], dung=v==c.dung, bo_=v=='x'; diem+=dung; if(!dung) (c.lop<=k?hong:xa).push(c);
+    [...f['c'+i]].forEach((r,j)=>{ const l=r.closest('label'); l.classList.toggle('dung',j==c.dung); l.classList.toggle('sai',r.checked&&!dung&&!bo_); });
+    $('cham'+i).innerHTML=`${bo_?'':`<svg viewBox="0 0 28 28" data-hinh="${dung?'tich':'cheo'}" role="img" aria-label="${dung?'Đúng':'Sai'}"></svg>`}${dung?'Đúng rồi.':(bo_?(c.lop>k?'Chưa học thì để đó.':'Phần này lớp '+c.lop+' đã học.'):c.chon[v][1])+' '+c.giai}`; });
+  const thap=Math.min(...hong.map(c=>c.lop)), con=lop.filter(l=>l[2]==k&&l[5]), l=!hong.length&&diem>=4?lop.find(x=>x[0]=='kho'):hong.length&&k-thap>=2?lop.find(x=>x[0]=='va'):con[0];
+  const vi=l[0]=='va'?`Chỗ hổng nằm từ lớp ${thap}, nên vá trước rồi mới vào lớp ${k} cho đỡ nản.`:l[0]=='kho'?'Phần nền của con chắc. Lớp Bài khó hợp hơn, một buổi một tuần.':hong.length?`Chỗ hổng gần với lớp đang học. Hai buổi đầu thầy cô sẽ vá phần này trong giờ tự làm.`:'Phần đã học con làm được. Lớp thường là vừa sức.';
+  kq.innerHTML=`<div class="tren"><p class="do so"><span class="nhan" data-ve="tron">${diem}/5</span></p><h3>${hong.length?`Có ${hong.length} chỗ cần vá`:'Chưa thấy chỗ hổng nào'}</h3></div><div class="kq-hai"><div>${hong.length?`<ul>${hong.map(c=>`<li>Lớp ${c.lop}: ${c.ten}</li>`).join('')}</ul>`:''}${xa.length?`<p>Con chưa làm được ${xa.map(c=>c.ten).join(', ')}, nhưng phần đó ở lớp trên, chưa cần lo.</p>`:''}</div><div><p><b>Nên học thử: ${goi(l)}</b>, còn ${l[5]} chỗ. ${vi}</p>${k==6?'<p>Đề này chỉ có một câu lớp 6, nên buổi học thử sẽ nói được nhiều hơn.</p>':''}<p><a class="nut" style="margin-top:16px" data-khung="vang" href="#thu" data-lop="${l[0]}">Ghi tên học thử</a></p></div></div>`;
+  kq.hidden=false; $('nop').firstChild.data='Chấm lại'; veHinh(f); khung(kq); delete kq.dataset.co; veKhung(kq); kq.focus({preventScroll:true}); kq.scrollIntoView({block:'nearest'}); };
+
+/* Trục số: bốn bước nhảy trong 90 phút */
+const veTruc=()=>{ const s=$('truc'), W=s.clientWidth||320, x=m=>14+m/90*(W-34); s.setAttribute('viewBox',`0 0 ${W} 132`); s.innerHTML=''; const d=[[`M2 92L${W-4} 92`],[`M${W-16} 85L${W-4} 92L${W-16} 100`]]; for(let m=0;m<=90;m+=5) d.push([`M${x(m)} ${m%10?88:85}L${x(m)} ${m%10?96:99}`,null,{strokeWidth:1.5}]);
+  [[0,10],[10,35],[35,75],[75,90]].forEach(([a,b],i)=>{ const p=x(a), q=x(b), h=Math.min(78,(q-p)*.62+14); d.push([`M${p} 84Q${(p+q)/2} ${84-h*1.5} ${q} 82`,i==2?vang:null,{stroke:red,strokeWidth:2.5,hachureGap:8}],[`M${q-9} ${76}L${q} 83L${q+2} 71`,null,{stroke:red,strokeWidth:2.5}]); });
+  bo(s,d,5); chu(s,[0,10,35,75,90].map(m=>[x(m),124,m,{fontWeight:700}])); };
+
+$('muc-do').innerHTML=[['Bình phương của tổng',5],['Hiệu hai bình phương',4],['Dấu trừ trước ngoặc',2],['Đọc đề, tóm tắt',3]].map(([t,n])=>`<span>${t}</span><svg viewBox="0 0 96 18" data-n="${n}" role="img" aria-label="${n} trên 5"></svg>`).join('');
+document.querySelectorAll('[data-n]').forEach((s,i)=>bo(s,[1,2,3,4,5].map(j=>[`M${j*19-17} 2h14v13h-14Z`,j<=s.dataset.n?ink:null,{hachureGap:3,strokeWidth:1.5,roughness:.8}]),i+9));
+document.querySelectorAll('.quy li').forEach((l,i)=>{ l.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 28 28" data-hinh="tich" aria-hidden="true"></svg>'); });
+const vach=()=>{ const h=document.querySelector('.thanh'); h.querySelector(':scope>.net')?.remove(); if(!R) return; const s=document.createElementNS(NS,'svg'); s.setAttribute('class','net'); s.setAttribute('aria-hidden','true'); s.append(R.svg(s).line(0,2,h.offsetWidth,2,{stroke:ink,strokeWidth:2,roughness:1.6,seed:4})); h.append(s); };
+veHinh(document); khung(document); let cu=0; const theo=()=>{ if(innerWidth==cu) return; cu=innerWidth; veTruc(); vach(); }; addEventListener('resize',theo); theo(); document.fonts?.ready.then(()=>document.querySelectorAll('[data-co]').forEach(veKhung));
+
+/* Học thử */
+const kiem={ten:v=>v.trim()?'':'Cho tụi mình biết tên.',dt:v=>/^0\d{9}$/.test(v.replace(/[\s.]/g,''))?'':'Cần đủ 10 chữ số, bắt đầu bằng 0.',con:v=>v.trim()?'':'Ghi tên con để thầy cô gọi.'};
+const xet=k=>{ const e=kiem[k]($(k).value); $('e-'+k).textContent=e; $(k).setAttribute('aria-invalid',!!e); return !e; };
+for(const k in kiem) $(k).oninput=()=>$(k).getAttribute('aria-invalid')=='true'&&xet(k);
+$('don').onsubmit=e=>{ e.preventDefault(); $('xong').textContent=''; const sai=Object.keys(kiem).filter(k=>!xet(k)); if(sai[0]) return $(sai[0]).focus(); const l=lop.find(x=>x[0]==$('lop').value); $('xong').textContent=`${l[5]?'Đã ghi tên':'Đã ghi tên chờ cho'} ${$('con').value.trim()}: ${goi(l)}. Đây là bản mẫu, chưa gửi đi.`; };
+const nut=$('nut'), muc=$('muc'), mo=b=>{ muc.classList.toggle('mo',b); nut.setAttribute('aria-expanded',b); nut.textContent=b?'Đóng':'Mục lục'; };
+nut.onclick=()=>mo(!muc.classList.contains('mo')); muc.onclick=e=>e.target.closest('a')&&mo(false); addEventListener('keydown',e=>{ if(e.key=='Escape'&&muc.classList.contains('mo')){ mo(false); nut.focus(); } });
+/* Báo chiều cao cho trang danh mục index.html */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-hand-drawn', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nắng Muộn | Du thuyền nhỏ ngắm hoàng hôn ở Nha Trang</title>
+<meta name="description" content="Thuyền 14 ghế ra vịnh Nha Trang ngắm mặt trời lặn. Đi theo ghế từ 450.000đ hoặc thuê nguyên thuyền. Giờ rời bến tính theo giờ mặt trời lặn từng ngày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Kính chỉ đẹp khi phía sau có màu để làm mờ: trời hoàng hôn ở đầu trang, rồi những quả cầu ở dưới.
+   Lớp khói tím --smoke đủ đậm để chữ trắng luôn đọc được, đừng hạ xuống dưới .6 */
+:root{--soft:#fbe6f3;--smoke:rgba(52,8,92,.64);--edge:rgba(255,255,255,.42);--tim:#4a1597}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:92px}
+body{font:500 17px/1.55 Manrope,sans-serif;color:#fff;background:#411289 linear-gradient(#f8946c 0,#cc3676 780px,#a92fa6 1900px,#8226ab 3400px,#411289 100%);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.16;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul,ol{list-style:none;padding:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px;position:relative}
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 40%),var(--smoke);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);border:1px solid var(--edge);border-radius:28px;box-shadow:0 18px 44px rgba(60,6,80,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px 13px;border:0;border-radius:99px;background:#fff;color:var(--tim);font-weight:800;text-decoration:none;line-height:1.25}
+.nut:hover{background:#fbe6f3}
+.nut.mo{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.nut.mo:hover{background:rgba(255,255,255,.14)}
+
+/* Thanh điều hướng */
+/* Nằm ngoài đầu trang để dính suốt cả trang; cao 0 nên không đẩy nội dung xuống */
+.giu{position:sticky;top:12px;z-index:9;height:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;border-radius:32px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.nav ul{display:none}
+.nav li a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-weight:600;font-size:16px;text-decoration:none;border-radius:99px}
+.nav li a:hover{background:rgba(255,255,255,.16)}
+.mn{min-height:44px;padding:8px 20px 9px;border-radius:99px;border:1px solid var(--edge);background:none;font-weight:700}
+.nav.mo{flex-wrap:wrap;background:rgba(52,8,92,.94)}.nav.mo ul{display:grid;order:3;width:100%;padding:6px 0 8px}.nav.mo li a{padding-left:0;font-size:18px;border-top:1px solid rgba(255,255,255,.22);border-radius:0;min-height:50px;margin-right:12px}
+
+/* Cảnh biển: --w là bề rộng ảnh trời, đường chân trời nằm ở 43,09% bề rộng đó. Ly nước ở mép phải ảnh được đẩy ra ngoài khung */
+.hero{--w:1520px;--x:-670px;--y:-240px;--chan:calc(var(--w)*.4309 + var(--y));position:relative;padding:74px 0 30px}
+.canh{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent);transition:filter .9s}
+.canh img{position:absolute;width:var(--w);max-width:none;height:auto;left:var(--x);top:var(--y)}
+.bien{position:absolute;left:0;right:0;top:var(--chan);bottom:0;background:linear-gradient(#ffb266,#f8805f 70px,#e2497f 260px,#c93a86)}
+.bien svg{position:absolute;inset:0;width:100%;height:340px}
+.thuyen{position:absolute;width:368px;left:50%;margin-left:-178px;top:calc(var(--chan) - 172px)}
+.hero[data-g="0"] .canh{filter:hue-rotate(16deg) brightness(1.05)}
+.hero[data-g="2"] .canh{filter:hue-rotate(-28deg) saturate(1.1) brightness(.68)}
+@keyframes nhun{50%{transform:translateY(5px) rotate(-.7deg)}}
+.thuyen{animation:nhun 6s ease-in-out infinite}
+.say{margin-top:418px;padding:26px 22px 24px}
+h1{font-size:clamp(34px,9.2vw,56px)}
+.say p{margin-top:14px;color:var(--soft)}
+.say p b{color:#fff}
+.say .hang{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.lan{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.26)}
+.lan b{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.lan span{line-height:1.35;color:var(--soft);font-size:16px}
+
+.ball{position:absolute;border-radius:50%;background:radial-gradient(circle at 36% 27%,rgba(255,255,255,.75) 0 3%,transparent 11%),radial-gradient(circle at 38% 30%,var(--a),var(--b) 72%);pointer-events:none}
+section{position:relative;padding-top:64px}
+section>*:not(.ball){position:relative}
+h2{font-size:clamp(30px,8vw,46px);text-shadow:0 2px 22px rgba(74,8,80,.45)}
+.dan{margin-top:10px;max-width:56ch;text-shadow:0 1px 14px rgba(60,6,80,.5)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.25}
+
+/* Chọn chuyến */
+.may{margin-top:24px;padding:22px 18px 22px}
+.may fieldset{border:0;padding:0;min-width:0}
+.may fieldset+fieldset{margin-top:22px}
+.may legend{font-weight:700;padding:0;margin-bottom:9px}
+.o{position:relative;display:block}
+.o input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.o>span{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:58px;padding:8px 4px 9px;border-radius:16px;border:1px solid var(--edge);font-weight:700;line-height:1.3;background:rgba(255,255,255,.08)}
+.o small{font-weight:600;font-size:14px}
+.o input:checked+span{background:#fff;color:var(--tim);border-color:#fff}
+.o input:hover:not(:checked,:disabled)+span{background:rgba(255,255,255,.2)}
+.o input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.o input:disabled{cursor:not-allowed}
+.o input:disabled+span{border-style:dashed;background:none;color:#e9cfe6}
+.o input:disabled+span b{text-decoration:line-through}
+.ngay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gio{display:grid;gap:8px}
+.gio .o>span{flex-direction:row;justify-content:space-between;align-items:center;padding:10px 16px;text-align:left}
+.tr{text-align:right;line-height:1.3}.tr small{display:block}
+.gio b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.kieu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.khach{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.dem{display:flex;align-items:center;gap:6px}
+.dem button{width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.1);font-size:24px;font-weight:700;line-height:1;padding:0 0 3px}
+.dem button:disabled{border-style:dashed;color:#e9cfe6;cursor:not-allowed}
+.dem output{min-width:44px;text-align:center;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+.ve{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.26)}
+.ghe{display:block;width:100%;height:auto;margin:14px 0 4px}
+.ghe .g{fill:rgba(255,255,255,.1);stroke:#fff;stroke-width:1.6}
+.ghe .kin{fill:none;stroke-dasharray:3 3;opacity:.75}
+.ghe .ban{fill:#fff}
+.chu{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--soft)}
+.chu i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.6px solid #fff;margin-right:7px;vertical-align:-2px}
+.chu .k{border-style:dashed}.chu .b{background:#fff}
+.gia{display:block;margin-top:16px}
+.gia b{display:block;font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.gia em{display:block;font-style:normal;color:var(--soft)}
+.ve .nut{width:100%;margin-top:18px}
+.nut[aria-disabled=true]{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);cursor:not-allowed}
+
+/* Hải trình: chấm mặt trời hạ dần rồi chìm qua đường chân trời */
+.trinh{margin-top:24px;padding:8px 20px}
+.trinh li{position:relative;padding:16px 0 16px 46px}
+.trinh li+li{border-top:1px solid rgba(255,255,255,.2)}
+.trinh i{position:absolute;left:2px;top:20px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe7a6,#f8946c 60%,#e2497f);box-shadow:0 0 16px rgba(248,148,108,.8)}
+.trinh .toi i{background:none;border:2px solid #fff;box-shadow:none}
+.trinh b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;margin-right:4px}
+.trinh h3{display:inline;font-size:19px}
+.trinh p{font-size:16px;color:var(--soft);margin-top:3px}
+
+/* Thuyền */
+.tau{margin-top:26px;display:grid;gap:18px}
+.tau figure{margin:0;padding:18px 12px 14px;border-radius:28px;background:linear-gradient(#5c1fb0,#b8349a 58%,#f8805f 78%,#e2497f 78.4%,#8a2799);overflow:hidden;border:1px solid var(--edge)}
+.tau figure svg{display:block;width:100%;height:auto}
+.so{display:grid;grid-template-columns:1fr 1fr;padding:6px 20px}
+.so div{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.so div:nth-last-child(-n+2){border:0}
+.so dt{color:var(--soft);font-size:15px}
+.so dd{margin:0;font-weight:800;font-size:20px;line-height:1.3}
+.co{margin-top:20px;columns:1}
+.co li{padding:9px 0 9px 32px;position:relative;break-inside:avoid;text-shadow:0 1px 12px rgba(50,4,70,.5)}
+.co li::before{content:"";position:absolute;left:3px;top:15px;width:14px;height:8px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+
+/* Gói riêng: một tấm kính, ba hàng */
+.goi{margin-top:24px;padding:4px 20px}
+.goi article{padding:22px 0;display:grid;gap:10px}
+.goi article+article{border-top:1px solid rgba(255,255,255,.26)}
+.goi p{color:var(--soft)}
+.goi strong{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.goi .cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+
+/* Thang gió */
+.gioT{margin-top:24px;display:grid;gap:18px}
+.thang{padding:22px 20px}
+.thang ol{display:grid;gap:10px;margin-top:16px}
+.thang li{padding:13px 16px 14px;border-radius:16px;border:1px solid var(--edge)}
+.thang li b{display:block;font-weight:800;font-size:19px}
+.thang li:nth-child(1){background:rgba(255,255,255,.2)}
+.thang li:nth-child(2){background:rgba(255,255,255,.1)}
+.thang li:nth-child(3){border-style:dashed}
+.huy{padding:22px 20px}
+.huy table{width:100%;border-collapse:collapse;margin-top:10px}
+.huy td{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.22);vertical-align:top}
+.huy td:last-child{text-align:right;font-weight:800;padding-left:14px;white-space:nowrap}
+.huy p{margin-top:14px;color:var(--soft);font-size:16px}
+
+.an{display:grid;gap:0;margin-top:20px}
+.an div{padding:18px 0;border-top:1.5px solid rgba(255,255,255,.5)}
+.an p{margin-top:5px;color:#fdeef8}
+
+.ben{margin-top:24px;overflow:hidden}
+.ben svg{display:block;width:100%;height:auto;border-radius:27px 27px 0 0}
+.ben .loi{padding:20px 20px 24px}
+.ben dl{display:grid;gap:12px;margin-top:14px}
+.ben dt{font-weight:700}.ben dd{margin:0;color:var(--soft)}
+
+/* Đặt chỗ */
+.dat{margin-top:24px;padding:24px 20px 26px}
+.tom{padding:0 0 18px;border-bottom:1px solid rgba(255,255,255,.26);margin-bottom:20px}
+.tom b{display:block;font-size:21px;font-weight:800;line-height:1.35}
+.tom a{display:inline-block;padding:10px 0;font-weight:700}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label{font-weight:700}
+.f input,.f textarea,.f select{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid #c9a8d8;background:#fff;color:#33085c}
+.f textarea{min-height:96px;resize:vertical}
+.f [aria-invalid=true]{border:3px solid #ffd3a8}
+.loiO{font-weight:700;color:#ffe0bd}
+.loiO:empty{display:none}
+.xong:not(:empty){margin-top:16px;padding:16px 18px;border-radius:16px;background:#fff;color:var(--tim);font-weight:700}
+.dat .nut{width:100%}
+
+footer{margin-top:64px;padding:34px 0 40px;background:rgba(40,6,86,.72);border-top:1px solid var(--edge);position:relative}
+footer .wrap{display:grid;gap:20px}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+footer p{color:var(--soft)}
+footer strong{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff}
+
+@media (min-width:900px){
+  .hero{--w:max(1640px,139vw);--x:0px;--y:-190px;padding:18px 0 76px}
+  .thuyen{width:560px;left:auto;margin:0;right:max(24px,calc(50vw - 590px));top:calc(var(--chan) - 236px)}
+  .nav{padding:10px 10px 10px 26px;top:16px}
+  .nav ul{display:flex}.mn{display:none}
+  .nav .cta{padding:0 22px;background:#fff;color:var(--tim);font-weight:800}.nav .cta:hover{background:#fbe6f3}
+  .say{margin-top:78px;width:530px;padding:38px 38px 32px;border-radius:34px}
+  .lan b{font-size:56px}
+  section{padding-top:100px}
+  .may{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);padding:34px;gap:36px;border-radius:34px;margin-top:30px}
+  .ngay{grid-template-columns:repeat(7,1fr)}
+  .gio{grid-template-columns:repeat(3,1fr)}
+  .gio .o>span{flex-direction:column;align-items:flex-start;padding:13px 16px 14px;min-height:104px}
+  .gio b{font-size:27px}.tr{text-align:left}
+  .ve{margin:0;padding:0 0 0 36px;border:0;border-left:1px solid rgba(255,255,255,.26);display:flex;flex-direction:column}
+  .ve .nut{margin-top:auto}
+  .gia{margin-bottom:18px}.gia b{font-size:46px}
+  .trinh{margin-top:30px;padding:26px 30px 30px}
+  .trinh ol{display:grid;grid-template-columns:repeat(6,1fr);gap:0 18px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)) 0 112px/100% 1.5px no-repeat}
+  .trinh li{padding:176px 0 0}.trinh li+li{border:0}
+  .trinh i{left:0;top:0;width:34px;height:34px;transform:translateY(var(--h))}
+  .trinh b{display:block;font-size:25px}
+  .tau{grid-template-columns:1.5fr 1fr;align-items:stretch}
+  .tau figure{padding:26px 26px 0;display:flex;align-items:flex-end}
+  .so{padding:14px 26px;align-content:space-evenly}
+  .co{columns:3;column-gap:34px}
+  .goi{padding:8px 34px;border-radius:34px}
+  .goi article{grid-template-columns:1.1fr 1.7fr auto;gap:30px;align-items:center;padding:28px 0}
+  .goi .cuoi{text-align:right;display:grid;gap:10px;justify-items:end}.goi .nut{justify-self:end}
+  .gioT{grid-template-columns:1.35fr 1fr;gap:22px}
+  .thang,.huy{padding:30px 32px}
+  .thang{display:flex;flex-direction:column}.thang ol{flex:1;grid-template-columns:1fr 1fr 1fr;gap:0}
+  .thang li{border-radius:0;min-height:190px}
+  .thang li:first-child{border-radius:18px 0 0 18px;border-right:0}.thang li:last-child{border-radius:0 18px 18px 0;border-left:0}
+  .an{grid-template-columns:repeat(4,1fr);gap:30px;margin-top:28px}
+  .ben{display:grid;grid-template-columns:1.45fr 1fr}
+  .ben svg{height:100%;border-radius:27px 0 0 27px}
+  .ben .loi{padding:34px 34px 36px}
+  .dat{display:grid;grid-template-columns:1fr 1.5fr;gap:44px;padding:38px;border-radius:34px}
+  .tom{border:0;margin:0;padding:0}.tom b{font-size:27px;margin-top:6px}
+  .dat form{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .dat .rong{grid-column:1/3}
+  footer .wrap{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!-- Con thuyền dùng hai lần: đầu trang và phần giới thiệu thuyền. Mực nước ở y=250 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="vo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbdcea"/><stop offset="1" stop-color="#d9a3d8"/></linearGradient>
+    <linearGradient id="kinh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc58f"/><stop offset=".45" stop-color="#e2497f"/><stop offset="1" stop-color="#411289"/></linearGradient>
+    <linearGradient id="bat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a24b4"/><stop offset="1" stop-color="#ff9a6c"/></linearGradient>
+    <linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb27d"/><stop offset="1" stop-color="#c14f5d"/></linearGradient>
+    <symbol id="tau" viewBox="0 0 600 300">
+      <!-- cột cờ, dây đèn -->
+      <path d="M58 172V96" stroke="#fff" stroke-width="3"/><path d="M58 98C42 92 34 104 16 97V120C34 126 42 114 58 121Z" fill="#e2497f"/>
+      <path d="M352 84Q470 122 548 134" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <g fill="#ffe7a6"><circle cx="376" cy="96" r="4"/><circle cx="404" cy="107" r="4"/><circle cx="433" cy="117" r="4"/><circle cx="463" cy="125" r="4"/><circle cx="494" cy="132" r="4"/><circle cx="522" cy="136" r="4"/></g>
+      <!-- buồng lái -->
+      <path d="M232 182L250 116H362C392 118 410 146 430 176Z" fill="url(#vo)"/>
+      <path d="M262 126H302V160H252Z" fill="url(#kinh)"/><path d="M310 126H359C377 128 388 142 400 160H310Z" fill="url(#kinh)"/>
+      <path d="M268 130L258 156M322 130L346 156" stroke="#fff" stroke-width="4" opacity=".55"/>
+      <!-- khách ngồi sau lái -->
+      <g fill="#4a1597"><circle cx="108" cy="140" r="11"/><path d="M92 180C92 158 98 152 108 152S125 158 126 180Z"/><circle cx="188" cy="138" r="11"/><path d="M171 180C171 157 178 150 188 150S206 158 206 180Z"/></g>
+      <g fill="#c4124f"><circle cx="148" cy="143" r="10.500"/><path d="M132 180C132 160 138 154 148 154S164 160 165 180Z"/></g>
+      <path d="M98 134C100 126 114 125 119 134L128 137H96Z" fill="#ffd873"/>
+      <!-- mái bạt và cột -->
+      <path d="M84 180L92 86M218 180V80M344 118L340 86" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>
+      <path d="M66 88Q212 46 368 82Q376 86 368 92Q212 64 70 98Q60 96 66 88Z" fill="url(#bat)"/><path d="M66 88Q212 46 368 82" fill="none" stroke="#fff" stroke-width="2.500" opacity=".8"/>
+      <!-- khách ngoài mũi -->
+      <g fill="#4a1597"><circle cx="462" cy="136" r="10"/><path d="M446 172C446 153 452 147 462 147C470 147 474 152 484 160L504 162V170L470 172Z"/></g>
+      <!-- lan can mũi -->
+      <path d="M432 146Q500 140 566 122M432 176V146M466 172V143M500 164V138M534 154V131M566 146V122" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <!-- vỏ thuyền -->
+      <path d="M34 180C200 192 400 184 584 142C556 196 520 234 476 256H84C54 252 40 216 34 180Z" fill="url(#vo)"/>
+      <path d="M34 180C200 192 400 184 584 142L578 152C400 196 200 203 36 191Z" fill="url(#go)"/>
+      <path d="M43 218C200 230 410 226 541 196L530 207C400 236 200 241 48 229Z" fill="#9c2cae"/>
+      <g fill="url(#kinh)" stroke="#fff" stroke-width="2.500"><circle cx="300" cy="211" r="8"/><circle cx="334" cy="210" r="8"/><circle cx="368" cy="208" r="8"/></g>
+      <text x="96" y="219" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#4a1597" letter-spacing="-.5">Nắng Muộn</text>
+      <path d="M22 184H70V192H22Z" fill="#fff"/><path d="M30 192V222M46 192V226" stroke="#fff" stroke-width="3"/>
+      <!-- bọt nước và bóng -->
+      <path d="M44 250Q70 240 96 250T150 250T204 250T258 250T312 250T366 250T420 250T474 249Q500 240 532 252Q480 264 300 264T44 250Z" fill="#fff" opacity=".85"/>
+      <g fill="#6a1c9e" opacity=".34"><rect x="96" y="268" width="390" height="6" rx="3"/><rect x="140" y="280" width="290" height="5" rx="2.500"/><rect x="196" y="291" width="190" height="4" rx="2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap giu">
+  <nav class="nav glass" id="nav" aria-label="Chính">
+    <a class="logo" href="#dau">Nắng Muộn</a>
+    <button type="button" class="mn" id="mn" aria-expanded="false" aria-controls="muc">Mục lục</button>
+    <ul id="muc">
+      <li><a href="#hai-trinh">Hải trình</a></li><li><a href="#thuyen">Thuyền</a></li><li><a href="#thue-rieng">Thuê riêng</a></li><li><a href="#thoi-tiet">Hoàn hủy</a></li><li><a href="#ben">Bến đón</a></li><li><a class="cta" href="#chuyen">Chọn chuyến</a></li>
+    </ul>
+  </nav>
+</div>
+<div class="hero" id="dau" data-g="1">
+  <div class="canh" aria-hidden="true">
+    <img src="hinh/nang-muon.webp" alt="" width="1520" height="950">
+    <div class="bien"><svg id="song" preserveAspectRatio="none" viewBox="0 0 1000 340"></svg></div>
+    <svg class="thuyen" viewBox="0 0 600 300"><use href="#tau"/></svg>
+  </div>
+  <div class="wrap" style="position:static">
+    <div class="say glass">
+      <h1>Ra giữa vịnh trước khi mặt trời chạm nước.</h1>
+      <p>Thuyền 14 ghế rời bến Gió, Nha Trang mỗi chiều, đi hai giờ rồi về. <b>Từ 450.000đ một ghế</b>, hoặc thuê nguyên thuyền cho nhóm của bạn.</p>
+      <div class="hang"><a class="nut" href="#chuyen">Xem chuyến còn ghế</a><a class="nut mo" href="#thue-rieng">Thuê nguyên thuyền</a></div>
+      <div class="lan"><b id="lan">17:28</b><span>mặt trời lặn hôm nay<br><span id="con">tại Nha Trang</span></span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="chuyen">
+    <i class="ball" style="--a:#ffb35c;--b:#e2491f;width:240px;height:240px;right:-90px;top:230px"></i>
+    <i class="ball" style="--a:#8a5cff;--b:#3b0fb5;width:220px;height:220px;left:-90px;bottom:-40px"></i>
+    <h2>Chọn ngày, chọn màu trời</h2>
+    <p class="dan">Mặt trời mỗi ngày lặn một giờ khác, nên giờ rời bến cũng đổi theo. Dưới đây là bảy ngày tới.</p>
+    <div class="may glass" id="may">
+      <div>
+        <fieldset><legend>Ngày đi</legend><div class="ngay" id="ngay"></div></fieldset>
+        <fieldset><legend>Giờ rời bến</legend><div class="gio" id="gio"></div></fieldset>
+        <fieldset><legend>Đi thế nào</legend><div class="kieu">
+          <label class="o"><input type="radio" name="kieu" value="ghe" checked><span>Theo ghế<small>đi chung thuyền</small></span></label>
+          <label class="o"><input type="radio" name="kieu" value="nguyen" id="nguyen"><span>Nguyên thuyền<small id="nguyenChu">tối đa 14 người</small></span></label>
+        </div>
+        <div class="khach"><span id="nhanKhach"><b>Số khách</b></span><div class="dem" role="group" aria-labelledby="nhanKhach"><button type="button" id="bot" aria-label="Bớt một khách">−</button><output id="so">2</output><button type="button" id="them" aria-label="Thêm một khách">+</button></div></div></fieldset>
+      </div>
+      <div class="ve">
+        <h3 id="veTen"></h3>
+        <svg class="ghe" id="ghe" viewBox="0 0 440 158" role="img" aria-label="Sơ đồ ghế"></svg>
+        <div class="chu"><span><i class="b"></i>của bạn</span><span><i></i>còn trống</span><span><i class="k"></i>có người</span></div>
+        <output class="gia" id="gia" aria-live="polite"></output>
+        <a class="nut" href="#dat" id="tiep">Đặt chuyến này</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="hai-trinh">
+    <h2>Hai giờ trên vịnh</h2>
+    <p class="dan" id="trinhLoi"></p>
+    <div class="trinh glass"><ol id="trinh"></ol></div>
+  </section>
+
+  <section id="thuyen">
+    <i class="ball" style="--a:#57e0de;--b:#0f7fa8;width:210px;height:210px;right:-70px;top:32%"></i>
+    <h2>Con thuyền và những thứ có sẵn</h2>
+    <div class="tau">
+      <figure><svg viewBox="0 0 600 300" role="img" aria-label="Thuyền Nắng Muộn nhìn từ mạn phải: mái bạt phía sau, buồng lái ở giữa, mũi thuyền có lan can"><use href="#tau"/></svg></figure>
+      <dl class="so glass"><div><dt>Dài</dt><dd>11,5 m</dd></div><div><dt>Chở</dt><dd>14 khách</dd></div><div><dt>Người lái và phụ</dt><dd>2 người</dd></div><div><dt>Tốc độ đi ngắm</dt><dd>6 hải lý/giờ</dd></div><div><dt>Ghế có mái che</dt><dd>10 ghế</dd></div><div><dt>Ghế ngoài mũi</dt><dd>4 ghế</dd></div></dl>
+    </div>
+    <ul class="co"><li>Phòng vệ sinh có cửa khóa, có nước rửa tay</li><li>Trái cây cắt sẵn, nước suối và trà đá trong giá vé</li><li>Khăn choàng mỏng, sau khi tắt nắng gió khá lạnh</li><li>Loa nhỏ, khách tự nối điện thoại khi thuê nguyên thuyền</li><li>Thùng đá để bạn mang đồ uống theo, không tính phí</li><li>Ổ sạc điện thoại ở bàn giữa</li></ul>
+  </section>
+
+  <section id="thue-rieng">
+    <i class="ball" style="--a:#ff7aa8;--b:#c4124f;width:260px;height:260px;left:-120px;top:30%"></i>
+    <i class="ball" style="--a:#ffd873;--b:#f0832b;width:150px;height:150px;right:-30px;bottom:-40px"></i>
+    <h2>Thuê riêng cho một dịp</h2>
+    <p class="dan">Giá cộng thêm vào tiền thuê nguyên thuyền của ngày bạn chọn.</p>
+    <div class="goi glass" id="goi">
+      <article><h3>Hỏi cưới</h3><p>Hoa và nến điện ngoài mũi thuyền. Người lái tắt máy đúng lúc mặt trời chạm nước. Chỉ hai bạn và hai người trên thuyền.</p><div class="cuoi"><strong>+ 1.400.000đ</strong><button type="button" class="nut mo" data-goi="Hỏi cưới">Chọn gói này</button></div></article>
+      <article><h3>Sinh nhật</h3><p>Dây cờ, bánh 20 cm của tiệm gần bến, bàn giữa kê lại cho mười người đứng quanh. Tự mang bánh thì trừ 350.000đ.</p><div class="cuoi"><strong>+ 950.000đ</strong><button type="button" class="nut mo" data-goi="Sinh nhật">Chọn gói này</button></div></article>
+      <article><h3>Câu mực đêm</h3><p>Thêm một giờ thả neo ngoài hòn Chài, đèn dụ mực và tám cần câu. Câu được bao nhiêu hấp tại chỗ bấy nhiêu.</p><div class="cuoi"><strong>+ 1.800.000đ</strong><button type="button" class="nut mo" data-goi="Câu mực đêm">Chọn gói này</button></div></article>
+    </div>
+  </section>
+
+  <section id="thoi-tiet">
+    <i class="ball" style="--a:#57e0de;--b:#0f7fa8;width:230px;height:230px;left:-80px;bottom:-70px"></i>
+    <i class="ball" style="--a:#ff7aa8;--b:#c4124f;width:280px;height:280px;left:46%;top:46%"></i>
+    <h2>Trời xấu thì sao, đổi ý thì sao</h2>
+    <div class="gioT">
+      <div class="thang glass"><h3>Gió quyết định chuyến đi</h3><ol>
+        <li><b>Cấp 1 đến 3</b>Đi bình thường, đúng hải trình.</li>
+        <li><b>Cấp 4</b>Đi vòng trong vịnh kín gió. Ai ngại sóng được đổi ngày.</li>
+        <li><b>Cấp 5 trở lên, hoặc có giông</b>Không rời bến. Bạn chọn ngày khác hoặc nhận lại đủ tiền.</li></ol></div>
+      <div class="huy glass"><h3>Bạn hủy chuyến</h3><table><tbody>
+        <tr><td>Trước 48 giờ</td><td>Hoàn 100%</td></tr><tr><td>Từ 48 đến 12 giờ</td><td>Hoàn 50%</td></tr><tr><td>Dưới 12 giờ</td><td>Không hoàn</td></tr><tr><td>Đổi ngày trước 12 giờ</td><td>Miễn phí</td></tr></tbody></table>
+        <p>Chúng tôi xem dự báo lúc 14:00 và nhắn cho bạn nếu chuyến phải đổi.</p></div>
+    </div>
+  </section>
+
+  <section id="an-toan">
+    <h2>An toàn trên thuyền</h2>
+    <div class="an">
+      <div><h3>Áo phao cho từng người</h3><p>Có cỡ trẻ em từ 10 kg. Mặc lúc lên, xuống thuyền và khi ra mũi.</p></div>
+      <div><h3>Dặn trước khi đi</h3><p>Năm phút tại bến: chỗ để phao, lối đi, cách gọi người lái.</p></div>
+      <div><h3>Không chở quá 14</h3><p>Em bé cũng tính một người. Đông hơn thì chia hai chuyến.</p></div>
+      <div><h3>Nên hỏi trước</h3><p>Bạn đang mang thai, đau lưng nặng hoặc say sóng thì gọi để chúng tôi chọn ngày êm.</p></div>
+    </div>
+  </section>
+
+  <section id="ben">
+    <i class="ball" style="--a:#ffb35c;--b:#e2491f;width:200px;height:200px;right:-60px;bottom:-50px"></i>
+    <h2>Bến Gió, cầu tàu số 3</h2>
+    <div class="ben glass">
+      <svg viewBox="0 0 620 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bản đồ bến: từ đường Bến Gió đi vào cổng, bãi xe bên trái, cầu tàu số 3 là cầu ngoài cùng">
+        <defs><linearGradient id="nuoc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a92fa6"/><stop offset="1" stop-color="#411289"/></linearGradient></defs>
+        <rect width="620" height="420" fill="url(#nuoc)"/>
+        <g fill="none" stroke="#fff" opacity=".2" stroke-width="2"><path d="M330 60q14-8 28 0t28 0 28 0M380 390q14-8 28 0t28 0M520 90q14-8 28 0t28 0"/></g>
+        <path d="M0 0H230C262 70 214 130 236 200S270 330 226 420H0Z" fill="#f8b08c"/>
+        <path d="M0 0H230C262 70 214 130 236 200S270 330 226 420" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>
+        <path d="M118 -10C140 90 96 160 112 250S136 360 118 430" fill="none" stroke="#fff" stroke-width="30"/>
+        <path d="M112 250L236 232" stroke="#fff" stroke-width="18"/>
+        <rect x="18" y="266" width="70" height="62" rx="10" fill="#7a24b4"/><text x="53" y="308" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">P</text>
+        <g fill="#ffe3cf" stroke="#c14f5d" stroke-width="2"><path d="M226 108H352V122H226ZM228 170H352V184H228ZM238 224H420V242H238Z"/></g>
+        <g font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#fff"><text x="364" y="122">cầu 1</text><text x="364" y="184">cầu 2</text></g>
+        <circle cx="236" cy="232" r="13" fill="#4a1597" stroke="#fff" stroke-width="4"/><path d="M126 248L212 235" stroke="#4a1597" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>
+        <g transform="translate(366 262)"><path d="M0 22C0 6 60 0 104 4C132 8 146 16 154 22C146 28 132 36 104 40C60 44 0 38 0 22Z" fill="#fff"/><path d="M14 22C14 14 50 12 70 12V32C50 32 14 30 14 22Z" fill="#e2497f"/></g>
+        <text x="340" y="336" font-family="Manrope,sans-serif" font-weight="800" font-size="22" fill="#fff">cầu 3, thuyền đợi ở đây</text>
+        <text transform="translate(106 52) rotate(86)" font-family="Manrope,sans-serif" font-weight="800" font-size="19" fill="#4a1597">đường Bến Gió</text>
+      </svg>
+      <div class="loi"><h3>Có mặt trước giờ rời bến 15 phút</h3><dl>
+        <div><dt>Địa chỉ</dt><dd>21 đường Bến Gió, Nha Trang</dd></div>
+        <div><dt>Gửi xe</dt><dd>Bãi trong cổng, xe máy 5.000đ, ô tô 30.000đ</dd></div>
+        <div><dt>Đến trễ</dt><dd>Thuyền đợi tối đa 10 phút, vì mặt trời không đợi. Kẹt xe thì gọi 090 000 00 21.</dd></div></dl></div>
+    </div>
+  </section>
+
+  <section id="dat">
+    <i class="ball" style="--a:#ff7aa8;--b:#c4124f;width:230px;height:230px;left:-90px;top:220px"></i>
+    <i class="ball" style="--a:#ffd873;--b:#f0832b;width:170px;height:170px;right:-40px;bottom:-60px"></i>
+    <h2>Đặt chỗ</h2>
+    <div class="dat glass">
+      <div class="tom"><span>Chuyến bạn đang chọn</span><b id="tom"></b><a href="#chuyen">Đổi chuyến</a></div>
+      <form id="form" novalidate>
+        <div class="f"><label for="ten">Tên người đặt</label><input id="ten" autocomplete="name" aria-describedby="l-ten"><span class="loiO" id="l-ten"></span></div>
+        <div class="f"><label for="dt">Số điện thoại</label><input id="dt" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="l-dt"><span class="loiO" id="l-dt"></span></div>
+        <div class="f rong"><label for="dip">Gói thêm</label><select id="dip"><option value="">Không thêm gói</option><option>Hỏi cưới</option><option>Sinh nhật</option><option>Câu mực đêm</option></select><span class="loiO" id="l-dip"></span></div>
+        <div class="f rong"><label for="nhan">Điều cần dặn trước (không bắt buộc)</label><textarea id="nhan" placeholder="Ví dụ: có em bé 14 kg, một người say sóng"></textarea></div>
+        <button class="nut rong">Gửi yêu cầu giữ chỗ</button>
+        <div class="xong rong" id="xong" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Nắng Muộn</strong><p>Du thuyền nhỏ ngắm hoàng hôn trên vịnh Nha Trang.</p></div>
+  <div><p>21 đường Bến Gió, Nha Trang<br>Trực điện thoại 8:00 đến 21:00 mỗi ngày</p><a href="tel:0900000021">090 000 00 21</a></div>
+  <div style="display:grid"><a href="#chuyen">Chọn chuyến</a><a href="#thoi-tiet">Hoàn hủy và thời tiết</a><a href="#an-toan">An toàn</a></div>
+</div></footer>
+
+<script>
+const $=i=>document.getElementById(i), vn=n=>n.toLocaleString('vi-VN')+'đ';
+const gio=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+/* Giờ mặt trời lặn ở Nha Trang (12,24 độ bắc, 109,19 độ đông), tính theo ngày trong năm, ra số phút từ nửa đêm */
+const matTroiLan=n=>{ const rad=Math.PI/180, d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(n.getFullYear(),0,0))/864e5), B=2*Math.PI*(d-81)/364;
+  const eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B), dec=23.44*Math.sin(2*Math.PI*(284+d)/365);
+  const H=Math.acos((Math.cos(90.833*rad)-Math.sin(12.24*rad)*Math.sin(dec*rad))/(Math.cos(12.24*rad)*Math.cos(dec*rad)))/rad;
+  return Math.round(720-4*(109.19-105)-eot+4*H); };
+/* Giờ Việt Nam, dù khách mở trang ở múi giờ nào */
+const vnNow=new Date(Date.now()+(7*60+new Date().getTimezoneOffset())*6e4), phutNay=vnNow.getHours()*60+vnNow.getMinutes();
+const lanNay=matTroiLan(vnNow), con=lanNay-phutNay;
+$('lan').textContent=gio(lanNay);
+$('con').textContent=con>0?`còn ${con>59?Math.floor(con/60)+' giờ ':''}${con%60} phút nữa`:'đã lặn, mai lại có';
+
+/* BẢNG CHUYẾN: sửa giá và số ghế đã có người ở đây. lech = rời bến trước giờ mặt trời lặn bao nhiêu phút */
+const TONG=14, CUOI_TUAN={ghe:60000,nguyen:800000};
+const chuyen=[
+  {ten:'Nắng vàng',lech:115,ghe:450000,nguyen:5200000,dung:[[0,'Rời bến Gió','Mặc áo phao, nghe dặn dò, tháo dây.'],[20,'Qua ghềnh đá Én','Nắng còn cao, nước trong, dễ thấy rạn.'],[45,'Thả neo, xuống bơi','Ba mươi phút ở vịnh cạn, có thang lên xuống.'],[78,'Trái cây trên boong','Lau khô, ngồi lại, nắng bắt đầu ngả.'],[100,'Quay mũi về bến','Đi ngược nắng, cả thuyền ngồi mạn trái.']]},
+  {ten:'Nắng đỏ',lech:75,ghe:590000,nguyen:6900000,dung:[[0,'Rời bến Gió','Mặc áo phao, nghe dặn dò, tháo dây.'],[20,'Qua ghềnh đá Én','Chạy chậm sát ghềnh, nắng xiên qua kẽ đá.'],[45,'Tắt máy giữa vịnh','Trái cây và trà đá. Chọn chỗ ngồi đẹp.'],[95,'Trời chuyển tím','Bật dây đèn, phát khăn choàng.'],[120,'Cập bến','Phố đã lên đèn.']]},
+  {ten:'Trời tím',lech:25,ghe:490000,nguyen:5800000,dung:[[0,'Rời bến Gió','Mặc áo phao, nghe dặn dò, tháo dây.'],[45,'Trời tím ngoài hòn Chài','Mười lăm phút màu đẹp nhất.'],[70,'Tắt máy, tắt đèn','Nhìn thuyền câu mực lên đèn ngoài xa.'],[95,'Chạy dọc bờ','Cả dải phố sáng bên mạn phải.'],[120,'Cập bến','Còn sớm để đi ăn tối.']]}];
+/* ghế đã có người, theo thứ (0 là chủ nhật) và theo chuyến */
+const daCo=[[9,14,6],[0,4,0],[2,7,0],[0,9,3],[4,8,0],[6,12,5],[11,14,8]];
+const THU=['CN','T2','T3','T4','T5','T6','T7'], THUD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+
+const ngay=Array.from({length:7},(_,i)=>new Date(vnNow.getFullYear(),vnNow.getMonth(),vnNow.getDate()+i));
+const GOI={'Hỏi cưới':1400000,'Sinh nhật':950000,'Câu mực đêm':1800000};
+const S={n:0,g:1,kieu:'ghe',k:2};
+const di=(n,g)=>matTroiLan(ngay[n])-chuyen[g].lech, daDi=(n,g)=>n===0&&phutNay>=di(n,g)-20, trong=(n,g)=>daDi(n,g)?0:TONG-daCo[ngay[n].getDay()][g];
+if(![0,1,2].some(g=>trong(0,g)>0)) S.n=1;
+const ve=()=>{
+  const d=ngay[S.n], ct=[0,5,6].includes(d.getDay()), lan=matTroiLan(d);
+  if(!trong(S.n,S.g)) S.g=[1,2,0].find(g=>trong(S.n,g)>0)??1;
+  const c=chuyen[S.g], t=trong(S.n,S.g), rieng=t===TONG;
+  if(S.kieu==='nguyen'&&!rieng) S.kieu='ghe';
+  const max=S.kieu==='nguyen'?TONG:t; S.k=Math.max(1,Math.min(S.k,max));
+  $('ngay').innerHTML=ngay.map((x,i)=>{ const h=[0,1,2].every(g=>!trong(i,g)); return `<label class="o"><input type="radio" name="n" value="${i}"${i===S.n?' checked':''}${h?' disabled':''}><span><b>${i?THU[x.getDay()]:'Nay'}</b><small>${h?'kín':x.getDate()+'/'+(x.getMonth()+1)}</small></span></label>`; }).join('');
+  $('gio').innerHTML=chuyen.map((x,g)=>{ const r=trong(S.n,g); return `<label class="o"><input type="radio" name="g" value="${g}"${g===S.g&&r?' checked':''}${r?'':' disabled'}><span><b>${gio(di(S.n,g))}</b><span class="tr">${x.ten}<small>${r?`còn ${r} ghế`:daDi(S.n,g)?'đã rời bến':'kín chỗ'}</small></span></span></label>`; }).join('');
+  document.querySelector(`[name=kieu][value=${S.kieu}]`).checked=true;
+  $('nguyen').disabled=!rieng; $('nguyenChu').textContent=rieng?'tối đa 14 người':'đã có người đặt ghế';
+  $('so').textContent=S.k; $('bot').disabled=S.k<=1; $('them').disabled=S.k>=max;
+  $('dau').dataset.g=S.g;
+  /* giá */
+  const gGhe=c.ghe+(ct?CUOI_TUAN.ghe:0), gNg=c.nguyen+(ct?CUOI_TUAN.nguyen:0), tien=S.kieu==='ghe'?gGhe*S.k:gNg;
+  $('veTen').textContent=`${S.n?THUD[d.getDay()]:'Hôm nay'} ${d.getDate()}/${d.getMonth()+1}, rời bến ${gio(di(S.n,S.g))}`;
+  let g=S.kieu==='ghe'?`${S.k} ghế, mỗi ghế ${vn(gGhe)}.`:`Nguyên thuyền cho ${S.k} người, khoảng ${vn(Math.round(gNg/S.k/1000)*1000)} một người.`;
+  g+=` Mặt trời lặn lúc ${gio(lan)}.`;
+  if(S.kieu==='ghe'&&rieng&&gGhe*S.k>=gNg) g+=` Đi ${S.k} người thì thuê nguyên thuyền ${vn(gNg)} lợi hơn.`;
+  else if(S.kieu==='ghe'&&S.k===t) g+=' Bạn đang lấy hết ghế còn lại.';
+  $('gia').innerHTML=`<b>${vn(tien)}</b><em>${g}</em>`;
+  $('tom').textContent=`${$('veTen').textContent}, ${S.kieu==='ghe'?S.k+' ghế':'nguyên thuyền, '+S.k+' người'}. ${vn(tien+(GOI[$('dip').value]||0))}`;
+  /* sơ đồ ghế: ghế có người tô nét đứt, ghế của bạn tô trắng */
+  const cho=[[52,46],[52,79],[52,112],[96,38],[136,38],[176,38],[96,120],[136,120],[176,120],[216,120],[318,52],[318,106],[356,64],[356,94]], thu=[3,7,4,0,8,10,5,1,9,12,6,2,11,13], nk=TONG-t;
+  $('ghe').innerHTML=`<path d="M22 32Q22 14 44 14H270Q370 18 428 79Q370 140 270 144H44Q22 144 22 126Z" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="2"/><rect x="238" y="42" width="52" height="74" rx="12" fill="rgba(255,255,255,.16)" stroke="#fff"/><text x="264" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">lái</text><rect x="92" y="66" width="104" height="26" rx="9" fill="rgba(255,255,255,.22)"/><text x="144" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">bàn</text>`+thu.map((s,i)=>`<circle class="g ${i<nk?'kin':(S.kieu==='nguyen'||i<nk+S.k)?'ban':''}" cx="${cho[s][0]}" cy="${cho[s][1]}" r="13.500"/>`).join('');
+  $('ghe').setAttribute('aria-label',`Sơ đồ 14 ghế: ${nk} ghế có người, còn ${t} ghế, bạn lấy ${S.kieu==='nguyen'?14:S.k}`);
+  /* hải trình, chèn mốc mặt trời lặn đúng chỗ */
+  const moc=[...c.dung,[c.lech,'Mặt trời chạm nước',S.g===2?'Thuyền vừa ra khỏi bến, nhìn thẳng về phía tây.':'Người lái xoay mũi để ai cũng thấy.',1]].sort((a,b)=>a[0]-b[0]);
+  $('trinhLoi').textContent=`Theo chuyến ${c.ten.toLowerCase()} bạn đang chọn: rời bến ${gio(di(S.n,S.g))}, về lại lúc ${gio(di(S.n,S.g)+120)}. Đổi chuyến ở trên thì giờ ở đây đổi theo.`;
+  $('trinh').innerHTML=moc.map(m=>{ const p=m[0]-c.lech; return `<li class="${p>0?'toi':''}" style="--h:${Math.round(95+p*(p<0?.8:.45))}px"><i></i><b>${gio(di(S.n,S.g)+m[0])}</b> <h3>${m[1]}</h3><p>${m[2]}</p></li>`; }).join('');
+};
+$('may').onchange=e=>{ const i=e.target; if(i.name==='n') S.n=+i.value; else if(i.name==='g') S.g=+i.value; else if(i.name==='kieu') S.kieu=i.value; const k=i.name, v=i.value; if(S.kieu==='ghe') $('dip').value=''; $('l-dip').textContent=''; ve(); document.querySelector(`[name=${k}][value="${v}"]`)?.focus(); };
+$('bot').onclick=()=>{ S.k--; ve(); }; $('them').onclick=()=>{ S.k++; ve(); };
+ve();
+$('dip').onchange=ve;
+$('goi').onclick=e=>{ const b=e.target.closest('[data-goi]'); if(!b) return; $('dip').value=b.dataset.goi;
+  /* gói chỉ đi với nguyên thuyền: tìm chuyến còn trống nguyên gần nhất. Câu mực thì phải là chuyến tối */
+  const ds=b.dataset.goi==='Câu mực đêm'?[2]:[S.g,1,2,0], thu=[S.n,0,1,2,3,4,5,6];
+  tim: for(const n of thu) for(const g of ds) if(trong(n,g)===TONG){ S.n=n; S.g=g; break tim; }
+  S.kieu='nguyen'; if(b.dataset.goi==='Hỏi cưới') S.k=2; ve(); $('l-dip').textContent=''; $('dat').scrollIntoView(); $('dip').focus({preventScroll:true}); };
+
+$('mn').onclick=()=>{ const m=$('nav').classList.toggle('mo'); $('mn').setAttribute('aria-expanded',m); $('mn').textContent=m?'Đóng':'Mục lục'; };
+const dong=()=>{ if($('nav').classList.contains('mo')) $('mn').click(); };
+$('muc').onclick=e=>e.target.closest('a')&&dong();
+$('nav').onkeydown=e=>{ if(e.key==='Escape'){ dong(); $('mn').focus(); } };
+
+const bao=(id,l)=>{ $('l-'+id).textContent=l; $(id).setAttribute('aria-invalid',!!l); return !l; };
+$('form').onsubmit=e=>{ e.preventDefault(); $('xong').textContent='';
+  const a=bao('ten',$('ten').value.trim().length>1?'':'Cho chúng tôi biết tên để gọi ở bến.');
+  const b=bao('dt',/^0\d{9}$/.test($('dt').value.replace(/[\s.]/g,''))?'':'Số điện thoại gồm 10 số, bắt đầu bằng 0.');
+  const c=bao('dip',$('dip').value&&S.kieu!=='nguyen'?'Gói này chỉ đi kèm thuê nguyên thuyền. Đổi cách đi ở phần chọn chuyến.':$('dip').value==='Câu mực đêm'&&S.g!==2?'Câu mực chỉ có ở chuyến trời tím. Đổi giờ ở phần chọn chuyến.':'');
+  if(!(a&&b&&c)){ document.querySelector('#form [aria-invalid=true]').focus(); return; }
+  $('xong').textContent=`Đã ghi yêu cầu của ${$('ten').value.trim()}: ${$('tom').textContent}${$('dip').value?', đã gồm gói '+$('dip').value.toLowerCase():''}. Đây là bản mẫu, chưa gửi đi đâu cả.`; };
+
+/* Vệt nắng trên mặt nước: dày và sáng nhất ngay dưới mặt trời */
+$('song').innerHTML=Array.from({length:90},(_,i)=>{ const r=k=>{ const v=Math.sin(i*k)*43758.5; return v-Math.floor(v); }, y=6+r(12.9)**1.5*250, gan=i%2, x=gan?500+(r(78.2)-.5)*(120+y):r(37.7)*1000, w=(gan?26:16)+y*.16; return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${(1+y*.008).toFixed(1)}" fill="${gan?'#fff0c8':'#fff'}" opacity="${(gan?.62:.26)*(1-y/330)}"/>`; }).join('');
+/* Báo chiều cao cho trang danh mục index.html */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-glassmorphism', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cứu Máy | Sửa máy tính và cứu dữ liệu</title>
+<meta name="description" content="Cứu Máy sửa laptop, máy bàn và lấy lại dữ liệu từ ổ hỏng. Tự chẩn đoán tại trang, xem bảng giá, tra phiếu sửa, đặt người tới nhận máy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+<style>
+:root{--face:#c0c0c0;--navy:#000080;
+  /* Cạnh nổi, cạnh chìm: toàn bộ chiều sâu của giao diện nằm ở hai dòng này */
+  --out:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
+  --in:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #000;
+  --ranh:inset 1px 1px #808080,inset -1px -1px #fff}
+*{box-sizing:border-box;margin:0}
+html{background:#008080;scroll-behavior:smooth;scroll-padding-top:14px}
+body{font:400 16px/1.5 Tahoma,Verdana,Arimo,sans-serif;color:#000;background:#008080;overflow-x:clip}
+svg{shape-rendering:crispEdges;display:block;flex:none}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.desk{max-width:1320px;margin:0 auto;padding:14px 10px 26px;display:grid;gap:20px}
+
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.icons a{color:#fff;text-decoration:none;padding:6px 0;display:grid;justify-items:center;gap:5px;font-size:14px;line-height:1.25;text-align:center}
+.icons svg{width:48px;height:48px}
+.icons span{padding:1px 4px;border:1px dotted transparent}
+.icons a:focus-visible{outline:0}
+.icons a:hover span,.icons a:focus-visible span{background:var(--navy);border-color:#ffff80}
+
+/* Cửa sổ */
+.o{display:grid;gap:20px;min-width:0;align-content:start}
+.win{background:var(--face);box-shadow:var(--out);padding:4px;min-width:0;position:relative}
+.bar{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,#5a5a5a,#707070);color:#fff;font-weight:700;padding:3px 3px 3px 6px;font-size:15px;user-select:none}
+.win.on .bar{background:linear-gradient(90deg,var(--navy),#1a67a8)}
+.bar svg{width:18px;height:18px}
+.bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{background:var(--face);color:#000;border:0;box-shadow:var(--out);width:44px;height:30px;padding:0;font:700 16px/1 Tahoma,Arimo,sans-serif;cursor:pointer;position:relative}
+.bar button::after{content:"";position:absolute;inset:-8px -4px}
+.gon>:not(.bar){display:none!important}
+.in{padding:18px 14px 16px}
+h1{font-size:30px;line-height:1.18;letter-spacing:-.01em}
+h2{font-size:23px;line-height:1.25}
+h2+p,h1+p{margin-top:8px}
+.btn{background:var(--face);color:#000;border:0;box-shadow:var(--out);cursor:pointer;padding:9px 18px 10px;min-width:104px;min-height:44px;text-decoration:none;display:inline-block;text-align:center}
+.btn:active{box-shadow:var(--in)}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-7px}
+.btn:disabled{color:#4a4a4a;text-shadow:1px 1px #fff;cursor:default}
+/* Nút mặc định có thêm một viền đen, đúng kiểu hộp thoại cũ */
+.chinh{outline:2px solid #000;font-weight:700}.chinh:focus-visible{outline:2px solid #000;outline-offset:0;text-decoration:underline dotted}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.menu-bar{display:flex;flex-wrap:wrap;padding:2px 4px 0}
+.menu-bar a{color:#000;text-decoration:none;padding:8px 10px;min-height:42px}
+.menu-bar a:hover{background:var(--navy);color:#fff}
+.menu-bar u{text-underline-offset:3px}
+.status{display:flex;gap:3px;padding-top:4px;font-size:14px;flex-wrap:wrap}
+.status span{box-shadow:var(--ranh);padding:4px 8px;flex:1 1 auto}
+.canh{box-shadow:var(--in);padding:2px;background:#004c4c;overflow:hidden}
+canvas{display:block;flex:none;width:392px;height:224px;image-rendering:pixelated}
+.paper{background:#fff;box-shadow:var(--in);padding:14px 14px 16px;overflow-x:auto}
+
+/* Hộp chẩn đoán */
+.setup{display:grid}
+.side{background:#006a6a repeating-conic-gradient(#005c5c 0 25%,#006a6a 0 50%) 0 0/4px 4px;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:var(--in)}
+.side svg{width:56px;height:56px}.side h2{font-size:21px}
+.step{padding:16px 12px 10px;min-height:384px}
+.step h3{font-size:19px;line-height:1.3}
+.step h4{font-size:16px;margin-top:14px}
+.step ul{list-style:square;padding-left:20px}
+.pick{border:0;padding:0;margin-top:10px;min-width:0}
+.pick label{display:flex;gap:10px;align-items:center;padding:8px 4px;min-height:44px;cursor:pointer}
+.pick label:has(:focus-visible){outline:1px dotted #000}
+.pick input{appearance:none;flex:none;width:20px;height:20px;border-radius:50%;margin:0;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #000;cursor:pointer;outline:0}
+.pick input:checked{background:radial-gradient(circle,#000 0 4px,#fff 4.6px)}
+.pick label:has(:disabled){color:#4a4a4a;text-shadow:1px 1px #fff;cursor:default}
+.pick input:disabled{background:var(--face)}
+.nut{display:flex;justify-content:flex-end;gap:8px;padding:12px 10px 10px;border-top:1px solid #808080;box-shadow:inset 0 1px #fff}
+.gia{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
+.gia p{flex:1 1 150px;background:#fff;box-shadow:var(--in);padding:8px 12px}
+.gia b{display:block;font-size:18px;line-height:1.35}
+
+/* Bảng giá có thẻ */
+.tabs{display:flex;margin-top:16px;position:relative;z-index:1;padding-left:2px}
+.tabs button{background:var(--face);border:0;box-shadow:inset 1px 1px #fff,inset -1px 0 #000,inset -2px 0 #808080;padding:9px 8px;white-space:nowrap;min-height:44px;cursor:pointer;margin-bottom:-2px;flex:0 1 auto}
+.tabs [aria-selected=true]{font-weight:700;margin:-3px -2px -2px;padding-top:12px;padding-bottom:12px;z-index:2;position:relative}
+.tabs button:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+.trang{box-shadow:var(--out);padding:12px 10px}
+table{border-collapse:collapse;width:100%}
+.luoi{background:#fff;box-shadow:var(--in);padding:2px;overflow-x:auto}
+.luoi th,.luoi td{border:1px solid #c0c0c0;padding:9px 9px;text-align:left;vertical-align:top;font-weight:400}
+.luoi thead th{background:var(--face);box-shadow:inset 1px 1px #fff,inset -1px -1px #808080;font-weight:700;border-color:#808080}
+.luoi td{white-space:nowrap}.luoi td:nth-child(2){text-align:right;font-weight:700}
+
+/* Tra phiếu */
+.tim{display:flex;gap:8px;margin-top:14px;align-items:center}
+.f{background:#fff;border:0;box-shadow:var(--in);padding:10px 10px;min-height:44px;width:100%;display:block}
+.f:focus-visible,.f[aria-invalid=true]{outline:2px solid var(--navy);outline-offset:0}
+.f[aria-invalid=true]{outline-color:#b00000}
+.ma{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin-top:6px}
+.ma button{background:none;border:0;color:var(--navy);text-decoration:underline;padding:10px 0;min-height:44px;cursor:pointer}
+.buoc{margin-top:14px;padding:14px;background:#fff;box-shadow:var(--in)}
+.buoc li{display:grid;grid-template-columns:26px 1fr;padding:5px 0}
+.buoc li::before{content:"";width:14px;height:14px;margin-top:5px;background:#fff;box-shadow:var(--in)}
+.buoc .roi::before{background:#00803c}.buoc .dang::before{background:#ffe000}
+.buoc .dang{font-weight:700}.buoc .chua{color:#555}
+
+.msg{padding:18px 14px 16px;display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start}
+.warn{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid #000;color:#0000c0;font:700 28px/38px Georgia,serif;text-align:center}
+
+/* Bản đồ ô đĩa */
+.cuu{display:grid;gap:18px;margin-top:14px}
+.dia{background:#fff;box-shadow:var(--in);padding:8px;display:grid;grid-template-columns:repeat(20,1fr);gap:2px}
+.dia i{aspect-ratio:1/1.25;border:1px solid #808080;background:#fff}
+.dia .a{background:#1a67a8}.dia .b{background:#ffe000}.dia .c{background:#d40000}.dia .d{background:#00a050}
+.chu{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px}
+.chu span::before{content:"";display:inline-block;width:13px;height:16px;border:1px solid #808080;background:var(--c);vertical-align:-3px;margin-right:6px}
+.pro{height:28px;box-shadow:var(--in);padding:4px;margin:12px 0 10px;background:#fff}
+.pro i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--navy) 0 13px,transparent 13px 16px)}
+
+.note{font:400 16px/1.6 'Courier New',Courier,monospace}
+.note h3{font:700 17px/1.5 Tahoma,Arimo,sans-serif}.note ul+h3{margin-top:14px}
+.note li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-family:Tahoma,Arimo,sans-serif}
+.note li b{white-space:nowrap}
+.note .kh li{display:list-item;list-style:"- ";margin-left:14px}
+
+/* Bản đồ khu nhận máy: mỗi ô là một phường */
+.do{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#fff repeating-conic-gradient(#d8d8d8 0 25%,#fff 0 50%) 0 0/4px 4px;box-shadow:var(--in);padding:9px;margin-top:14px}
+.do button{background:#ffffd0;border:0;box-shadow:var(--out);min-height:78px;padding:6px 4px;cursor:pointer;line-height:1.3}
+.do button b{display:block}
+.do button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:var(--in)}
+.do button:disabled{background:var(--face);color:#444;cursor:default}
+.do .song{grid-column:1/-1;height:26px;background:#1a67a8 repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 26px) 0 11px/100% 2px no-repeat;color:#fff}
+.lcd{background:#000;color:#3dff5a;box-shadow:var(--in);font:700 17px/1.45 'Courier New',monospace;padding:10px 14px;margin-top:12px;min-height:69px;display:block}
+
+.hoi summary{font-weight:700;cursor:pointer;padding:9px 0;min-height:44px}.hoi details{border-top:1px solid #808080;box-shadow:inset 0 1px #fff;padding-bottom:4px}.hoi h2{margin-bottom:10px}.hoi p{padding-bottom:8px}
+
+/* Thư */
+.thu{display:grid;gap:12px}
+.thu .h{display:grid;gap:4px 12px}
+.thu label.k,.thu legend{font-weight:700;padding:0}
+.loi{color:#8e0000;font-weight:700;display:block}.loi:empty{display:none}
+.lich{display:grid;grid-template-columns:repeat(2,1fr)}
+#xong{background:#ffffd0;border:1px solid #000;padding:10px 12px}#xong:empty{display:none}
+
+footer{color:#fff;padding:4px 14px 30px;max-width:1320px;margin:0 auto}
+
+/* Thanh tác vụ */
+.task{position:sticky;bottom:0;background:var(--face);box-shadow:inset 0 1px #fff,inset 0 2px #dfdfdf;padding:5px 5px 4px;display:flex;gap:5px;z-index:99}
+.task>a,.start{background:var(--face);color:#000;border:0;box-shadow:var(--out);padding:6px 10px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:7px;text-decoration:none;min-width:0}
+.task svg{width:22px;height:22px}
+.start{font-weight:700;flex:none}.start[aria-expanded=true]{box-shadow:var(--in)}
+.task>a{display:none;flex:0 1 180px}
+.task>a[aria-current]{box-shadow:var(--in);background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px;font-weight:700}
+.gio{margin-left:auto;box-shadow:var(--ranh);padding:9px 12px;white-space:nowrap;font-size:15px}
+.start:focus-visible,.task a:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+.menu{position:absolute;left:4px;bottom:calc(100% - 2px);background:var(--face);box-shadow:var(--out);padding:4px 4px 4px 36px;width:268px}
+.menu::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:28px;background:linear-gradient(#1a67a8,var(--navy))}
+.menu a{display:flex;gap:12px;align-items:center;color:#000;text-decoration:none;padding:8px 10px;min-height:44px}
+.menu a:hover,.menu a:focus-visible{background:var(--navy);color:#fff;outline:0}
+.menu svg{width:26px;height:26px}
+
+@media (max-width:599px){.luoi thead{display:none}.luoi tr{display:flex;flex-wrap:wrap;justify-content:space-between;padding:9px 8px;gap:0 10px}.luoi tr+tr{border-top:1px solid #c0c0c0}.luoi th,.luoi td{border:0;padding:0}.luoi th{flex-basis:100%}.luoi .x{display:none}}
+@media (min-width:600px){.tabs button{padding-inline:14px}.setup{grid-template-columns:150px 1fr}.side{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:16px 14px}.side svg{width:112px;height:112px}
+  .thu .h.hai{grid-template-columns:1fr 1fr}.lich{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){
+  .desk{grid-template-columns:96px minmax(0,1fr);gap:22px;padding:22px 26px 44px 14px}
+  .icons{grid-template-columns:1fr;align-content:start;gap:8px;position:sticky;top:20px;align-self:start}
+  .khu{display:grid;align-items:start;grid-template-columns:repeat(24,minmax(0,1fr));gap:34px 26px}
+  canvas{width:588px;height:336px}
+  .in{padding:22px 22px 20px}
+  h1{font-size:38px}h2{font-size:26px}
+  .bar{cursor:grab;touch-action:none}
+  /* Đặt lệch và chồng mép để ra dáng màn hình đang mở nhiều cửa sổ */
+  .c1{grid-column:1/15}.c1 .in{padding-right:40px}.c1 .status{padding-right:24px}.c2{grid-column:15/25;margin:64px 0 0 -48px;z-index:2}
+  footer{padding-left:132px}
+  .c3{grid-column:1/15}.c4{grid-column:15/25;margin-top:26px}
+  .c5{grid-column:3/25}
+  .c6{grid-column:1/12;margin-top:22px}.c7{grid-column:12/25}
+  .c4 .riengtu{margin:-6px 22px 0 -44px;z-index:3}
+  .cuu{grid-template-columns:270px 1fr;gap:26px}
+  .dia{grid-template-columns:repeat(30,1fr)}
+  .task>a{display:flex}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="kho">
+  <symbol id="may" viewBox="0 0 16 16"><path fill="#000" d="M1 0h13v1h-13zM1 1h1v1h-1zM13 1h1v1h-1zM1 2h1v1h-1zM3 2h9v1h-9zM13 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM3 8h9v1h-9zM13 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM1 10h13v1h-13zM4 11h1v1h-1zM10 11h1v1h-1zM0 12h15v1h-15zM0 13h1v1h-1zM14 13h1v1h-1zM0 14h1v1h-1zM14 14h1v1h-1zM0 15h15v1h-15z"/><path fill="#c0c0c0" d="M2 1h11v1h-11zM2 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM2 8h1v1h-1zM12 8h1v1h-1zM2 9h8v1h-8zM11 9h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM1 14h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h2v1h-2z"/><path fill="#808080" d="M14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM5 11h5v1h-5z"/><path fill="#008080" d="M4 3h7v1h-7zM4 4h1v1h-1zM6 4h5v1h-5zM4 5h2v1h-2zM7 5h4v1h-4zM4 6h7v1h-7zM4 7h7v1h-7z"/><path fill="#fff" d="M5 4h1v1h-1zM6 5h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1z"/><path fill="#00a000" d="M10 9h1v1h-1z"/></symbol>
+  <symbol id="txt" viewBox="0 0 16 16"><path fill="#000" d="M3 0h1v1h-1zM5 0h1v1h-1zM7 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM1 1h13v1h-13zM1 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM10 11h4v1h-4zM1 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM1 13h1v1h-1zM10 13h2v1h-2zM1 14h10v1h-10z"/><path fill="#fff" d="M2 2h11v1h-11zM2 3h1v1h-1zM10 3h3v1h-3zM2 4h11v1h-11zM2 5h1v1h-1zM8 5h5v1h-5zM2 6h11v1h-11zM2 7h1v1h-1zM11 7h2v1h-2zM2 8h11v1h-11zM2 9h1v1h-1zM8 9h5v1h-5zM2 10h11v1h-11zM2 11h8v1h-8zM2 12h8v1h-8zM2 13h8v1h-8z"/><path fill="#808080" d="M14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM13 12h2v1h-2zM12 13h2v1h-2zM11 14h2v1h-2zM2 15h10v1h-10z"/><path fill="#000080" d="M3 3h7v1h-7zM3 5h5v1h-5zM3 7h8v1h-8zM3 9h5v1h-5z"/><path fill="#c0c0c0" d="M11 12h1v1h-1z"/></symbol>
+  <symbol id="gio" viewBox="0 0 16 16"><path fill="#000" d="M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM7 2h2v1h-2zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM7 8h5v1h-5zM13 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM7 13h2v1h-2zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z"/><path fill="#fff" d="M5 1h6v1h-6zM3 2h4v1h-4zM9 2h4v1h-4zM2 3h12v1h-12zM2 4h5v1h-5zM8 4h6v1h-6zM1 5h6v1h-6zM8 5h7v1h-7zM1 6h6v1h-6zM8 6h7v1h-7zM1 7h1v1h-1zM3 7h4v1h-4zM8 7h5v1h-5zM14 7h1v1h-1zM1 8h1v1h-1zM3 8h4v1h-4zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h14v1h-14zM1 10h14v1h-14zM2 11h12v1h-12zM2 12h12v1h-12zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z"/><path fill="#d40000" d="M7 4h1v1h-1zM7 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1z"/></symbol>
+</defs></svg>
+
+<main class="desk" id="dau">
+  <nav class="icons" aria-label="Các phần trong trang">
+    <a href="#chan-doan"><svg aria-hidden="true"><use href="#kinh"/></svg><span>Chẩn đoán</span></a>
+    <a href="#bang-gia"><svg aria-hidden="true"><use href="#txt"/></svg><span>Bảng giá</span></a>
+    <a href="#theo-doi"><svg aria-hidden="true"><use href="#phieu"/></svg><span>Tra phiếu</span></a>
+    <a href="#cuu-du-lieu"><svg aria-hidden="true"><use href="#ocung"/></svg><span>Cứu dữ liệu</span></a>
+    <a href="#bao-hanh"><svg aria-hidden="true"><use href="#khien"/></svg><span>Bảo hành</span></a>
+    <a href="#tan-noi"><svg aria-hidden="true"><use href="#xe"/></svg><span>Nhận tận nơi</span></a>
+    <a href="#lien-he"><svg aria-hidden="true"><use href="#thu"/></svg><span>Đặt lịch</span></a>
+  </nav>
+
+  <div class="khu o">
+    <section class="win on c1" data-ten="Cứu Máy">
+      <div class="bar"><svg aria-hidden="true"><use href="#may"/></svg><span>Cứu Máy - Tiệm sửa máy tính</span></div>
+      <nav class="menu-bar" aria-label="Thực đơn cửa sổ"><a href="#bang-gia"><u>G</u>iá sửa</a><a href="#cuu-du-lieu"><u>D</u>ữ liệu</a><a href="#bao-hanh"><u>B</u>ảo hành</a><a href="#lien-he"><u>L</u>iên hệ</a></nav>
+      <div class="canh"><canvas id="ban" width="196" height="112" role="img" aria-label="Bàn sửa máy: màn hình đang chép tệp từ ổ hỏng sang ổ mới, bên cạnh là thùng máy mở nắp"></canvas></div>
+      <div class="in">
+        <h1>Máy hỏng thì sửa. Ảnh với tài liệu thì cứu trước.</h1>
+        <p>Tiệm nhỏ ở Ngõ Ổ Cứng, sửa laptop và máy bàn, lấy lại dữ liệu từ ổ hỏng. Kiểm tra không tính tiền. Báo giá xong, bạn gật đầu thì mới mở máy.</p>
+        <div class="act"><a class="btn chinh" href="#chan-doan">Máy tôi bị gì?</a><a class="btn" href="#lien-he">Đặt lịch mang máy tới</a></div>
+      </div>
+      <div class="status"><span id="tt">Mở 8:30 đến 19:30, nghỉ chủ nhật</span><span>12 Ngõ Ổ Cứng</span><span>090 000 00 95</span></div>
+    </section>
+
+    <section class="win c2" id="chan-doan" data-ten="Chẩn đoán">
+      <div class="bar"><svg aria-hidden="true"><use href="#kinh"/></svg><span>Trình chẩn đoán</span></div>
+      <div class="setup"><div class="side"><svg aria-hidden="true"><use href="#kinh"/></svg><h2>Hỏi bệnh cho máy</h2></div>
+      <form class="step" id="buoc"></form></div>
+      <div class="nut"><button type="button" class="btn" id="lui" disabled>&lt; Quay lại</button><button type="button" class="btn chinh" id="toi">Tiếp &gt;</button></div>
+    </section>
+
+    <section class="win c3" id="bang-gia" data-ten="Bảng giá">
+      <div class="bar"><svg aria-hidden="true"><use href="#txt"/></svg><span>bang-gia.xls</span></div>
+      <div class="in"><h2>Bảng giá sửa</h2><p>Giá gồm công và linh kiện, trừ dòng ghi "công". Giá cuối cùng ghi trên phiếu, không cộng thêm sau.</p>
+        <div class="tabs" role="tablist" aria-label="Nhóm dịch vụ" id="the"></div>
+        <div class="trang" role="tabpanel" id="trang" tabindex="0"></div></div>
+      <div class="status"><span>Kiểm tra máy: 0đ</span><span>Không sửa nữa: 0đ</span></div>
+    </section>
+
+    <div class="o c4">
+      <section class="win" id="theo-doi" data-ten="Tra phiếu">
+        <div class="bar"><svg aria-hidden="true"><use href="#phieu"/></svg><span>Tra phiếu sửa</span></div>
+        <div class="in"><h2>Máy của tôi tới đâu rồi?</h2>
+          <form id="tra" novalidate><div class="tim"><label for="ma">Mã phiếu</label><input class="f" id="ma" autocomplete="off" placeholder="CM-0000" aria-describedby="l-ma"><button class="btn" style="min-width:76px">Tìm</button></div><span class="loi" id="l-ma" role="alert"></span></form>
+          <div class="ma"><span>Phiếu mẫu:</span><button type="button">CM-0412</button><button type="button">CM-0398</button><button type="button">CM-0377</button></div>
+          <div id="kqp" aria-live="polite"></div></div>
+      </section>
+      <section class="win riengtu" data-ten="Riêng tư">
+        <div class="bar"><span>Trước khi giao máy</span></div>
+        <div class="msg"><span class="warn" aria-hidden="true">i</span><div><h2 style="font-size:19px">Chúng tôi không mở tệp của bạn</h2><p>Cần thử máy thì dùng tài khoản riêng của tiệm. Cần xem tệp cứu được có mở ra không, bạn ngồi cạnh và tự chọn tệp.</p></div></div>
+      </section>
+    </div>
+
+    <section class="win c5" id="cuu-du-lieu" data-ten="Cứu dữ liệu">
+      <div class="bar"><svg aria-hidden="true"><use href="#ocung"/></svg><span>Trình cứu dữ liệu</span></div>
+      <div class="in"><h2>Mất dữ liệu kiểu nào thì cứu kiểu đó</h2><p>Không lấy lại được tệp bạn cần thì không tính tiền.</p>
+        <div class="cuu"><fieldset class="pick" id="kieu" style="margin:0"><legend><b>Ổ của bạn bị gì?</b></legend></fieldset>
+          <div><div class="dia" id="dia" aria-hidden="true"></div>
+            <div class="chu"><span style="--c:#fff">chưa đọc</span><span style="--c:#1a67a8">đọc được</span><span style="--c:#ffe000">đọc lại nhiều lần</span><span style="--c:#d40000">hỏng hẳn</span></div>
+            <div class="pro" aria-hidden="true"><i id="tien"></i></div>
+            <div id="kqd" aria-live="polite"></div></div></div></div>
+      <div class="status"><span>Hình ô đĩa là minh hoạ. Ổ thật phải đo mới biết.</span></div>
+    </section>
+
+    <div class="o c6">
+      <section class="win" id="bao-hanh" data-ten="Bảo hành">
+        <div class="bar"><svg aria-hidden="true"><use href="#khien"/></svg><span>bao-hanh.txt - Sổ ghi chép</span></div>
+        <div class="paper note"><h2 style="font-family:Tahoma,Arimo,sans-serif">Bảo hành</h2>
+          <ul style="margin-top:8px"><li>Công sửa <b>3 tháng</b></li><li>Pin, bàn phím, màn hình <b>6 tháng</b></li><li>Nguồn máy bàn, quạt <b>12 tháng</b></li><li>Ổ SSD, thanh RAM <b>36 tháng</b></li><li>Dữ liệu cứu được <b>giữ bản sao 14 ngày</b></li></ul>
+          <h3>Không bảo hành khi</h3><ul class="kh"><li>máy rơi, vào nước sau khi nhận về</li><li>tem của tiệm bị rách, có người khác mở</li><li>cài lại phần mềm lạ, dính mã độc lần nữa</li></ul>
+          <p style="margin-top:12px;font-family:Tahoma,Arimo,sans-serif">Lỗi cũ quay lại trong hạn: mang máy tới, không cần tìm phiếu. Tiệm tra theo số điện thoại.</p></div>
+      </section>
+      <section class="win" id="tan-noi" data-ten="Nhận tận nơi">
+        <div class="bar"><svg aria-hidden="true"><use href="#xe"/></svg><span>Nhận máy tận nơi</span></div>
+        <div class="in"><h2>Bạn ở phường nào?</h2><p>Phí một lượt, đã gồm mang máy về lại sau khi sửa.</p>
+          <div class="do" id="do" role="group" aria-label="Chọn phường"></div>
+          <output class="lcd" id="phi" aria-live="polite">Chọn một ô trên bản đồ.</output></div>
+      </section>
+    </div>
+
+    <div class="o c7"><section class="win" id="lien-he" data-ten="Đặt lịch">
+      <div class="bar"><svg aria-hidden="true"><use href="#thu"/></svg><span>Thư mới - gửi tiệm Cứu Máy</span></div>
+      <div class="in"><h2>Đặt lịch mang máy tới</h2><p>Có hẹn thì được kiểm tra ngay, khoảng 20 phút là có giá. Không hẹn vẫn nhận, có thể phải chờ.</p>
+        <form class="thu" id="don" novalidate style="margin-top:16px">
+          <div class="h hai"><div><label class="k" for="ten">Tên bạn</label><input class="f" id="ten" autocomplete="name" aria-describedby="l-ten"><span class="loi" id="l-ten"></span></div>
+          <div><label class="k" for="so">Số điện thoại</label><input class="f" id="so" type="tel" autocomplete="tel" aria-describedby="l-so"><span class="loi" id="l-so"></span></div></div>
+          <div><label class="k" for="benh">Máy gì, bị làm sao</label><textarea class="f" id="benh" rows="4" aria-describedby="l-benh"></textarea><span class="loi" id="l-benh"></span></div>
+          <fieldset class="pick" style="margin:0" aria-describedby="l-hen"><legend>Lúc nào tiện?</legend><div class="lich" id="lich"></div><span class="loi" id="l-hen"></span></fieldset>
+          <p id="xong" role="status"></p>
+          <div><button class="btn chinh">Gửi thư</button></div>
+        </form></div>
+      <div class="status"><span>Tới: 12 Ngõ Ổ Cứng, phường Bàn Phím</span><span>Gọi: 090 000 00 95</span></div>
+    </section>
+    <section class="win" data-ten="Hỏi nhanh"><div class="bar"><svg aria-hidden="true"><use href="#gio"/></svg><span>Trợ giúp</span></div>
+      <div class="in hoi"><h2>Khách hay hỏi</h2>
+        <details open><summary>Sửa lâu thì tôi làm việc bằng gì?</summary><p>Tiệm có vài laptop cũ cho mượn khi máy bạn nằm lại quá hai ngày. Đặt cọc 500.000đ, trả máy thì nhận lại đủ.</p></details>
+        <details><summary>Báo giá xong tôi không sửa thì sao?</summary><p>Tiệm lắp lại như cũ và trả máy, không tính tiền kiểm tra.</p></details>
+        <details><summary>Máy cũ quá có đáng sửa không?</summary><p>Giá sửa mà quá nửa giá máy cùng loại đã qua sử dụng thì tiệm sẽ khuyên đừng sửa, chỉ chép dữ liệu ra.</p></details></div>
+    </section></div>
+  </div>
+</main>
+<footer><p><b>Cứu Máy</b>, 12 Ngõ Ổ Cứng, phường Bàn Phím. Mở 8:30 đến 19:30 từ thứ hai tới thứ bảy. Gọi 090 000 00 95.<br>Đi xe máy thì chống xe trong sân, có người khiêng máy giúp.</p></footer>
+
+<nav class="task" aria-label="Thanh tác vụ">
+  <button type="button" class="start" id="start" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#may"/></svg>Bắt đầu</button>
+  <a href="#chan-doan"><svg aria-hidden="true"><use href="#kinh"/></svg>Chẩn đoán</a><a href="#bang-gia"><svg aria-hidden="true"><use href="#txt"/></svg>Bảng giá</a><a href="#theo-doi"><svg aria-hidden="true"><use href="#phieu"/></svg>Tra phiếu</a><a href="#lien-he"><svg aria-hidden="true"><use href="#thu"/></svg>Đặt lịch</a>
+  <span class="gio"><time id="dh">08:30</time></span>
+  <div class="menu" id="menu" hidden><a href="#dau"><svg aria-hidden="true"><use href="#may"/></svg>Đầu trang</a><a href="#chan-doan"><svg aria-hidden="true"><use href="#kinh"/></svg>Chẩn đoán máy</a><a href="#bang-gia"><svg aria-hidden="true"><use href="#txt"/></svg>Bảng giá</a><a href="#theo-doi"><svg aria-hidden="true"><use href="#phieu"/></svg>Tra phiếu sửa</a><a href="#cuu-du-lieu"><svg aria-hidden="true"><use href="#ocung"/></svg>Cứu dữ liệu</a><a href="#bao-hanh"><svg aria-hidden="true"><use href="#khien"/></svg>Bảo hành</a><a href="#tan-noi"><svg aria-hidden="true"><use href="#xe"/></svg>Nhận máy tận nơi</a><a href="#lien-he"><svg aria-hidden="true"><use href="#thu"/></svg>Đặt lịch, liên hệ</a></div>
+</nav>
+
+<script>
+const $=i=>document.getElementById(i), $$=(s,e=document)=>[...e.querySelectorAll(s)], ngan=n=>n.toLocaleString('vi-VN')+'.000đ', gia=([a,b])=>{ const f=n=>(n*1000).toLocaleString('vi-VN')+'đ'; return a===b?f(a):f(a)+' đến '+f(b); }, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- Biểu tượng 16x16, mỗi chữ là một màu ---- */
+const MAU={k:'#000',w:'#fff',g:'#c0c0c0',d:'#808080',n:'#000080',b:'#1a67a8',r:'#d40000',y:'#ffe000',e:'#00a050',c:'#a8e8f0',o:'#d08a3c'};
+const IC={
+kinh:'....kkkkk.......|..kkcccwwkk.....|.kccwwcccwck....|.kcwcccccwck....|kccwccckcccck...|kcccckckcccck...|kckkkccckkkck...|kcccccccccccck..|.kccccccccck....|.kccccccccck....|..kkcccccckkk...|....kkkkk.kook..|...........kook.|............kook|.............kok|..............k.',
+phieu:'..kkkkkkkkkkk...|..kwwwwwwwwwk...|..kwnnnnnwwwkd..|..kwwwwwwwwwkd..|..kwkkwkwkkwkd..|..kwkkwkwkkwkd..|..kwkkwkwkkwkd..|..kwwwwwwwwwkd..|kkkkkkkkkkkkkkk.|kyyyyyyyyyyyyyk.|kyrrryyyyyyyyyk.|kyyyyyykkkkkyyk.|kyrrrryyyyyyyyk.|kyyyyyyyyyyyyyk.|kkkkkkkkkkkkkkk.|.ddddddddddddddd',
+ocung:'.kkkkkkkkkkkkkk.|kggggggggggggggk|kggkkkkkkkkkkggk|kgkcwwwccccccckk|kgkwwccccccccckk|kgkcccckkkcccckk|kgkccckwwwkccckk|kgkccckwkwkccckk|kgkccckwwwkccckk|kgkcccckkkkcccgk|kgkccccccckdccgk|kggkkccccckddkgk|kgggkkkkkkkddkgk|kgegggggggkkkkgk|kggggggggggggggk|.kkkkkkkkkkkkkk.',
+khien:'.......kk.......|.....kkeekk.....|.kkkkeeeewkkkkk.|.keeeeeeewwwwwk.|.keeeeeeewwwwwk.|.keeeeeeewwkwwk.|.keeeeeeewkkwwk.|.kekeeeewkkwwwk.|.kekkeekkkwwwwk.|..keekkkkwwwwk..|..keeekkewwwwk..|...keeeeewwwk...|...kkeeeewwkk...|.....keeewk.....|......kewk......|.......kk.......',
+xe:'................|kkkkkkkkkkk.....|kyyyyyyyyyk.....|kyrryrryyykkkk..|kyyyyyyyyykcck..|kyrrrrryyykccck.|kyyyyyyyyykcccck|kyyyyyyyyykkkkkk|kyyyyyyyyykyyyyk|kyyyyyyyyykyyywk|kykkkyyyyykykkkk|kkdddkkkkkkkdddk|.kdwdk....kkdwdk|..ddd.......ddd.|...k.........k..|................',
+thu:'................|................|kkkkkkkkkkkkkkkk|kkwwwwwwwwwwwwkk|kwkwwwwwwwwwwkwk|kwwkwwwwwwwwkwwk|kwwwkwwwwwwkwwwk|kwwwwkwwwwkwwwwk|kwwwkwkwwkwkwwwk|kwwkwwwkkwwwkwwk|kwkwwwwwwwwwwkwk|kkwwwwwwwwwwwwkk|kkkkkkkkkkkkkkkk|.ddddddddddddddd|................|................'};
+$('kho').insertAdjacentHTML('beforeend',Object.entries(IC).map(([id,s])=>`<symbol id="${id}" viewBox="0 0 16 16">${s.split('|').map((r,y)=>[...r].map((c,x)=>MAU[c]?`<path fill="${MAU[c]}" d="M${x} ${y}h1v1h-1z"/>`:'').join('')).join('')}</symbol>`).join(''));
+
+/* ---- Bàn sửa máy: vẽ bằng từng ô vuông trên lưới 196x112 ---- */
+const g=$('ban').getContext('2d'), R=(x,y,w,h,c)=>{ g.fillStyle=c; g.fillRect(x,y,w,h); }, hop=(x,y,w,h,m,s,t)=>{ R(x-1,y-1,w+2,h+2,'#000'); R(x,y,w,h,m); R(x,y,w,1,s); R(x,y,1,h,s); R(x,y+h-1,w,1,t); R(x+w-1,y,1,h,t); }, ro=(x,y,w,h,c)=>{ for(let j=0;j<h;j++) for(let i=j%2;i<w;i+=2) R(x+i,y+j,1,1,c); }, duong=(p,c,k=1)=>{ for(let i=1;i<p.length;i++){ let [a,b]=p[i-1],[u,v]=p[i],n=Math.max(Math.abs(u-a),Math.abs(v-b)); for(let t=0;t<=n;t++) R(Math.round(a+(u-a)*t/n),Math.round(b+(v-b)*t/n),k,k,c); } };
+const giay=(x,y)=>{ R(x,y,8,10,'#000'); R(x+1,y+1,6,8,'#fff'); R(x+2,y+3,4,1,'#1a67a8'); R(x+2,y+5,4,1,'#1a67a8'); R(x+2,y+7,3,1,'#1a67a8'); };
+const ve=f=>{
+  R(0,0,196,112,'#006a6a'); for(let y=3;y<78;y+=5) for(let x=3;x<196;x+=5) R(x,y,1,1,'#004848');
+  /* Ánh đèn bàn và chụp đèn */
+  for(let y=20;y<82;y++){ const w=Math.round((y-16)*.62); for(let x=134-w+(y%2);x<134+w;x+=2) R(x,y,1,1,'#3f9a8a'); }
+  duong([[173,82],[173,34],[160,10],[146,10]],'#000',4); duong([[174,82],[174,35],[161,11],[146,11]],'#d40000',2);
+  R(128,8,22,3,'#000'); R(124,11,30,6,'#000'); R(129,9,20,3,'#ff5a4a'); R(125,12,28,4,'#d40000'); R(125,12,8,1,'#fff'); R(127,17,24,2,'#ffe000'); R(131,19,16,1,'#fff');
+  /* Đồ nghề treo tường */
+  [[98,'#d40000',9],[105,'#ffe000',12],[112,'#1a67a8',10]].forEach(([x,c,h])=>{ R(x,6,5,8,'#000'); R(x+1,7,3,6,c); R(x+1,7,1,6,'#fff'); R(x+1,14,3,h+1,'#000'); R(x+2,14,1,h,'#dfdfdf'); });
+  /* Kệ nhỏ bên trái: hộp ốc, cuộn dây */
+  R(4,17,84,3,'#000'); R(5,17,82,1,'#d08a3c'); R(5,18,82,1,'#8a5a20');
+  [[7,'#1a67a8'],[20,'#d40000'],[33,'#ffe000']].forEach(([x,c])=>{ hop(x,8,10,8,'#dfdfdf','#fff','#808080'); R(x+1,12,8,3,c); });
+  hop(49,5,5,11,'#fffff0','#fff','#808080'); hop(55,7,4,9,'#1a67a8','#7ab8e8','#000080'); hop(60,4,6,12,'#00803c','#50c080','#004820');
+  R(72,7,12,9,'#000'); R(73,8,10,7,'#d08a3c'); R(75,8,1,7,'#8a5a20'); R(78,8,1,7,'#8a5a20'); R(81,8,1,7,'#8a5a20');
+  /* Mặt bàn */
+  R(0,82,196,30,'#8a5a20'); R(0,82,196,1,'#000'); R(0,83,196,2,'#d08a3c'); R(0,106,196,6,'#5a3810'); R(0,105,196,1,'#000'); ro(0,88,196,3,'#a06a28'); ro(0,97,196,2,'#744a18');
+  /* Phiếu chờ sửa ghim trên tường */
+  [[179,20,'#ffe000'],[182,38,'#fff'],[179,56,'#ffe000']].forEach(([x,y,c])=>{ R(x,y,13,14,'#000'); R(x+1,y+1,11,12,c); R(x+5,y-1,3,3,'#d40000'); R(x+3,y+5,7,1,'#808080'); R(x+3,y+7,7,1,'#808080'); R(x+3,y+9,4,1,'#808080'); });
+  hop(8,87,88,16,'#1a67a8','#7ab8e8','#000080'); ro(9,88,86,14,'#2f7cbc');
+  /* Màn hình đèn hình */
+  R(12,79,72,6,'#000'); R(34,76,30,8,'#808080'); R(24,83,50,3,'#a8a48c'); hop(10,24,78,52,'#dcd8c0','#fffff0','#8f8b74'); R(12,72,74,1,'#a8a48c'); hop(16,29,66,40,'#808080','#404040','#fff');
+  R(17,30,64,38,'#008080'); R(78,72,5,2,f%2?'#3dff5a':'#00803c'); R(16,72,12,1,'#8f8b74'); R(16,74,8,1,'#8f8b74');
+  hop(21,34,56,30,'#c0c0c0','#fff','#808080'); R(22,35,54,5,'#000080'); R(24,37,16,1,'#fff'); R(71,36,4,3,'#c0c0c0');
+  /* Tệp bay từ ổ hỏng sang ổ lành, tám khung một vòng */
+  hop(25,48,12,7,'#808080','#c0c0c0','#404040'); R(27,51,4,1,'#000'); duong([[33,48],[31,51],[34,53]],'#d40000'); hop(61,48,12,7,'#dfdfdf','#fff','#808080'); R(63,51,4,1,'#000'); R(70,52,2,2,'#00a050');
+  const u=(f%8)/7; g.save(); g.translate(Math.round(28+u*34),Math.round(45-Math.sin(u*Math.PI)*4)); g.scale(1,1); R(0,0,7,8,'#000'); R(1,1,5,6,'#fff'); R(2,3,3,1,'#1a67a8'); R(2,5,3,1,'#1a67a8'); g.restore();
+  R(25,58,48,4,'#808080'); R(26,59,46,2,'#fff'); for(let i=0;i<Math.min(11,2+(f>>2)%11);i++) R(26+i*4,59,3,2,'#000080');
+  /* Bàn phím và chuột */
+  hop(14,90,60,9,'#dcd8c0','#fffff0','#8f8b74'); for(let y=0;y<3;y++) for(let x=0;x<14;x++) if(!(y===2&&x>3&&x<9)) R(16+x*4,91+y*2.6|0,3,2,'#fff'); R(32,96,20,2,'#fff'); hop(80,91,8,9,'#dcd8c0','#fffff0','#8f8b74'); R(84,91,1,4,'#000'); duong([[84,90],[84,84]],'#404040');
+  /* Thùng máy mở nắp */
+  hop(100,28,60,54,'#dcd8c0','#fffff0','#8f8b74'); R(103,31,42,48,'#000'); R(104,32,40,46,'#404040');
+  hop(105,33,18,12,'#808080','#c0c0c0','#404040'); R(109,35,8,8,'#000'); f%2?(R(112,35,2,8,'#c0c0c0'),R(109,38,8,2,'#c0c0c0')):(duong([[110,36],[115,41]],'#c0c0c0',2),duong([[115,36],[110,41]],'#c0c0c0',2));
+  hop(105,48,26,29,'#00803c','#50c080','#004820'); hop(109,52,9,9,'#c0c0c0','#fff','#808080'); R(111,54,5,5,'#808080'); [121,124,127].forEach((x,i)=>{ R(x,51,2,14,'#000'); R(x,52,1,12,i===2?'#ffe000':'#a8e8f0'); }); R(108,65,10,1,'#ffe000'); R(108,68,18,2,'#000'); R(108,68,17,1,'#fff'); R(108,72,18,2,'#000'); R(108,72,17,1,'#fff'); R(120,66,3,1,'#d40000');
+  [33,44,55].forEach((y,i)=>{ hop(133,y,10,8,i===1?'#202020':'#808080',i===1?'#404040':'#c0c0c0','#000'); }); duong([[123,38],[129,38],[129,47]],'#ffe000'); duong([[123,40],[127,40],[127,50]],'#d40000');
+  R(147,33,11,4,'#8f8b74'); R(147,40,11,4,'#8f8b74'); R(148,41,9,1,'#000'); R(148,34,9,1,'#000'); R(150,68,4,4,'#000'); R(151,69,2,2,f%2?'#3dff5a':'#00803c'); for(let y=50;y<64;y+=3) R(148,y,9,1,'#8f8b74');
+  /* Dây cáp từ thùng ra ổ đang cứu, ổ mở nắp thấy đĩa */
+  duong([[138,60],[138,70],[126,80],[126,90]],'#000',4); duong([[139,60],[139,71],[127,81],[127,90]],'#d40000',2);
+  hop(112,90,38,15,'#c0c0c0','#fff','#808080'); R(117,91,22,13,'#000'); R(118,92,20,11,'#dfdfdf'); R(120,92,16,11,'#fff'); R(f%2?122:126,93,4,2,'#a8e8f0'); R(126,96,4,3,'#000'); R(127,97,2,1,'#fff'); duong([[145,102],[142,99],[f%4<2?134:131,97]],'#000',2); R(144,100,4,4,'#808080'); R(114,93,1,1,'#000'); R(114,102,1,1,'#000'); R(148,92,1,1,'#000');
+  /* Ca trà và tua vít trên bàn */
+  hop(160,90,9,11,'#fff','#fff','#c0c0c0'); R(161,91,7,2,'#8a5a20'); R(170,92,3,1,'#000'); R(172,92,1,6,'#000'); R(170,97,3,1,'#000'); R(162,96,5,2,'#008080'); R(163,86-f%2,1,2,'#c0c0c0'); R(166,85+f%2,1,2,'#c0c0c0');
+  R(99,99,7,4,'#000'); R(100,100,5,2,'#d40000'); R(90,100,10,2,'#000'); R(91,100,9,1,'#dfdfdf');
+};
+let khung=20; ve(khung); if(!calm) setInterval(()=>ve(++khung),220);
+
+/* ---- Bệnh, nguyên nhân, giá (nghìn đồng) ---- */
+const LOAI=[['l','Laptop'],['b','Máy bàn'],['d','Ổ cứng rời, USB, thẻ nhớ']];
+const BENH={
+ nguon:{ten:'Bấm nguồn mà không lên gì',cho:'lb',vi:['Hỏng sạc hoặc nguồn: hay gặp nhất','Hỏng mạch nguồn trên bo mạch chủ'],nen:['Thử ổ điện khác, dây sạc khác','Rút sạc, giữ nút nguồn 30 giây, cắm lại rồi bật'],dung:['Đừng bấm nguồn liên tục','Đừng dùng sạc khác điện áp'],gia:{l:[250,1800],b:[450,1100]},ngay:{l:'1 tới 5 ngày',b:'trong ngày'}},
+ den:{ten:'Đèn sáng, quạt chạy nhưng màn hình đen',cho:'lb',vi:['Lỏng thanh RAM hoặc cáp màn hình: hay gặp nhất','Hỏng tấm nền hoặc card hình'],nen:['Cắm thử sang màn hình khác hay tivi','Nhớ lại xem máy có vừa rơi không'],dung:['Đừng ấn tay vào màn hình'],gia:{l:[250,2600],b:[100,900]},ngay:{l:'trong ngày tới 2 ngày',b:'trong ngày'}},
+ cham:{ten:'Chạy rất chậm, hay đứng hình',cho:'lb',vi:['Ổ cứng cũ đọc chậm: hay gặp nhất','Đầy ổ, thiếu RAM hoặc dính mã độc'],nen:['Chép tệp quan trọng ra ổ khác ngay hôm nay','Xem ổ còn trống bao nhiêu'],dung:['Đừng cài thêm phần mềm dọn máy tải trên mạng'],gia:{l:[200,1600],b:[200,1600]},ngay:{l:'trong ngày',b:'trong ngày'}},
+ nong:{ten:'Nóng ran rồi tự tắt',cho:'lb',vi:['Bụi kín khe gió, keo tản nhiệt khô: hay gặp nhất','Quạt hỏng'],nen:['Tắt máy, để nguội rồi hãy mang đi'],dung:['Đừng kê máy lên chăn nệm','Đừng thổi quạt bằng máy nén khí'],gia:{l:[250,900],b:[200,700]},ngay:{l:'2 giờ tới 1 ngày',b:'2 giờ tới 1 ngày'}},
+ xanh:{ten:'Màn xanh, tự khởi động lại',cho:'lb',vi:['Lỗi hệ điều hành hoặc trình điều khiển','RAM hay ổ cứng bắt đầu hỏng'],nen:['Chụp lại màn hình báo lỗi','Nhớ xem trước đó vừa cài gì'],dung:['Đừng cài lại máy khi chưa chép dữ liệu'],gia:{l:[200,1600],b:[200,1600]},ngay:{l:'trong ngày',b:'trong ngày'}},
+ nuoc:{ten:'Vừa bị đổ nước',cho:'l',vi:['Nước đang ăn mòn bo mạch, càng để lâu càng hỏng'],nen:['Rút sạc, tắt hẳn máy ngay','Úp máy hình chữ V cho nước chảy ra','Mang tới trong hôm nay'],dung:['Đừng bật thử xem còn chạy không','Đừng sấy nóng, đừng vùi vào gạo'],gia:{l:[500,1500]},ngay:{l:'2 tới 4 ngày'}},
+ khong:{ten:'Cắm vào không thấy ổ',cho:'d',vi:['Hỏng cáp hoặc mạch trong hộp ổ: hay gặp nhất','Hỏng mạch điều khiển của ổ'],nen:['Thử cáp khác, máy khác'],dung:['Máy hỏi có định dạng ổ không thì bấm Không'],gia:{d:[500,3500]},ngay:{d:'1 tới 5 ngày'}},
+ lach:{ten:'Có tiếng lạch cạch',cho:'d',vi:['Đầu đọc hỏng, có thể đang cào vào mặt đĩa'],nen:['Rút ổ ra ngay và để yên','Bọc khăn mềm khi mang đi'],dung:['Đừng cắm lại dù chỉ một lần','Đừng gõ, đừng bỏ tủ lạnh'],gia:{d:[3500,7500]},ngay:{d:'7 tới 15 ngày'}},
+ xoa:{ten:'Lỡ xoá hoặc định dạng nhầm',cho:'d',vi:['Tệp còn trên ổ, chỉ mất mục lục'],nen:['Rút ổ ra, đừng dùng nữa','Ghi lại tên vài tệp cần nhất'],dung:['Đừng chép thêm gì vào ổ','Đừng cài phần mềm cứu tệp lên chính ổ đó'],gia:{d:[600,1500]},ngay:{d:'1 tới 3 ngày'}},
+ gay:{ten:'Gãy đầu cắm, rơi vỡ',cho:'d',vi:['Đứt chân mạch, chip nhớ thường vẫn còn'],nen:['Giữ lại mọi mảnh rời'],dung:['Đừng tự hàn, đừng dán keo'],gia:{d:[500,2000]},ngay:{d:'2 tới 5 ngày'}}};
+const THEM=300, chon={}; let i=0;
+const buoc3=()=>chon.loai==='d'?['Bạn cần dữ liệu gấp không?',[['1',`Gấp, làm trước (cộng ${ngan(THEM)})`],['0','Không gấp']]]:['Trong máy có gì chưa sao lưu không?',[['1',`Có, phải giữ bằng được (chép ra trước, cộng ${ngan(THEM)})`],['0','Không có, hoặc mất cũng được']]];
+const veBuoc=()=>{ const f=$('buoc'), hoi=(n,t,ds)=>`<p>Câu ${n} trên 3</p><h3 id="hoi" tabindex="-1">${t}</h3><fieldset class="pick" aria-labelledby="hoi">${ds.map(([v,s])=>`<label><input type="radio" name="b" value="${v}" ${chon[['loai','benh','du'][i]]===v?'checked':''}>${s}</label>`).join('')}</fieldset><span class="loi" id="l-buoc" role="alert"></span>`;
+  $('lui').disabled=i===0; $('toi').textContent=i===2?'Xem kết quả':i===3?'Đặt lịch':'Tiếp >';
+  if(i===0) f.innerHTML=hoi(1,'Thứ bị hỏng là gì?',LOAI);
+  else if(i===1) f.innerHTML=hoi(2,'Nó đang bị làm sao?',Object.entries(BENH).filter(([,b])=>b.cho.includes(chon.loai)).map(([k,b])=>[k,b.ten]));
+  else if(i===2) f.innerHTML=hoi(3,...buoc3());
+  else { const b=BENH[chon.benh], du=chon.du==='1'?THEM:0, d=b.gia[chon.loai].map(x=>x+du), ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    f.innerHTML=`<h3 id="hoi" tabindex="-1">${b.ten}</h3><h4>Khả năng</h4>${ul(b.vi)}<h4>Nên làm</h4>${ul(b.nen)}<h4>Đừng làm</h4>${ul(b.dung)}<div class="gia"><p>Khoảng giá<b id="kg">${gia(d)}</b></p><p>Thời gian<b>${b.ngay[chon.loai]}</b></p></div><p style="margin-top:10px">${du?`Đã cộng ${ngan(THEM)} ${chon.loai==='d'?'làm gấp':'chép dữ liệu ra trước'}. `:''}Đoán qua lời kể thôi, giá thật có sau khi kiểm tra.</p>`; } };
+$('buoc').onsubmit=e=>e.preventDefault();
+$('buoc').onchange=e=>{ const k=['loai','benh','du'][i]; if(k==='loai'&&chon.loai!==e.target.value){ delete chon.benh; delete chon.du; } chon[k]=e.target.value; $('l-buoc').textContent=''; };
+$('toi').onclick=()=>{ if(i<3&&!chon[['loai','benh','du'][i]]){ $('l-buoc').textContent='Chọn một dòng rồi bấm tiếp.'; return; }
+  if(i===3){ const b=BENH[chon.benh]; $('benh').value=`${LOAI.find(l=>l[0]===chon.loai)[1]}: ${b.ten.toLowerCase()}. ${chon.du==='1'?(chon.loai==='d'?'Cần gấp.':'Cần giữ dữ liệu.'):''} Trang ước ${$('kg').textContent}.`.replace('  ',' '); location.hash='lien-he'; $('ten').focus({preventScroll:true}); return; }
+  i++; veBuoc(); $('hoi').focus({preventScroll:true}); };
+$('lui').onclick=()=>{ i--; veBuoc(); $('hoi').focus({preventScroll:true}); }; veBuoc();
+
+/* ---- Bảng giá ---- */
+const BG={Laptop:[['Vệ sinh, thay keo tản nhiệt',[250,250],'2 giờ'],['Thay quạt tản nhiệt',[350,900],'1 ngày'],['Thay pin',[650,1400],'1 giờ'],['Thay bàn phím',[350,900],'2 giờ'],['Thay màn hình 13 tới 16 inch',[1350,2600],'trong ngày'],['Sửa bo mạch chủ',[600,1800],'3 tới 5 ngày'],['Xử lý đổ nước',[500,1500],'2 tới 4 ngày']],
+ 'Máy bàn':[['Vệ sinh, đi lại dây',[200,200],'2 giờ'],['Thay nguồn',[450,1100],'1 giờ'],['Nâng ổ SSD, gồm ổ',[900,1600],'2 giờ'],['Gắn thêm RAM (công)',[100,100],'30 phút'],['Ráp máy từ linh kiện bạn mua (công)',[300,300],'3 giờ']],
+ 'Phần mềm':[['Cài lại hệ điều hành, giữ tệp',[250,250],'3 giờ'],['Diệt mã độc',[200,350],'trong ngày'],['Chuyển hết sang máy mới',[300,300],'trong ngày'],['Chép dữ liệu ra trước khi sửa',[300,300],'theo dung lượng']],
+ 'Dữ liệu':[['Xoá nhầm, định dạng nhầm',[600,1500],'1 tới 3 ngày'],['USB, thẻ nhớ gãy',[500,2000],'2 tới 5 ngày'],['Ổ không nhận',[500,3500],'1 tới 5 ngày'],['Ổ kêu lạch cạch',[3500,7500],'7 tới 15 ngày']]};
+const TEN=Object.keys(BG), veThe=k=>{ $$('#the button').forEach((b,n)=>{ b.setAttribute('aria-selected',n===k); b.tabIndex=n===k?0:-1; }); $('trang').setAttribute('aria-labelledby','the'+k); $('trang').innerHTML=`<div class="luoi"><table><thead><tr><th scope="col">Việc</th><th scope="col">Giá</th><th scope="col">Lấy máy sau</th></tr></thead><tbody>${BG[TEN[k]].map(([t,d,n])=>`<tr><th scope="row">${t}</th><td>${gia(d).replace(' đến ',' <br class="x">đến ')}</td><td>${n}</td></tr>`).join('')}</tbody></table></div>`; };
+$('the').innerHTML=TEN.map((t,k)=>`<button type="button" role="tab" id="the${k}" aria-controls="trang">${t}</button>`).join('');
+$$('#the button').forEach((b,k)=>{ b.onclick=()=>veThe(k); b.onkeydown=e=>{ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(d){ const n=(k+d+4)%4; veThe(n); $('the'+n).focus(); } }; }); veThe(0);
+
+/* ---- Tra phiếu ---- */
+const CHANG=['Nhận máy, ghi tình trạng','Kiểm tra','Bạn duyệt giá','Sửa','Chạy thử 24 giờ','Lấy máy'], PH={'0412':['Laptop 14 inch, vỡ màn hình',3,'Màn hình về trưa mai. Dự kiến xong chiều mai.'],'0398':['Ổ cứng rời, xoá nhầm',5,'Đã lấy lại được thư mục ảnh. Ghé lấy trước 19:30, nhớ mang phiếu.'],'0377':['Máy bàn, không lên nguồn',2,'Hỏng nguồn, thay mới 650.000đ. Tiệm đang chờ bạn gật đầu.']};
+const tra=v=>{ const m=v.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/^CM/,'').padStart(4,'0'), p=PH[m]; $('ma').setAttribute('aria-invalid',!p); $('l-ma').textContent=p?'':v.trim()?`Không thấy phiếu "${v.trim().slice(0,14)}". Xem lại số ở góc phải tờ phiếu.`:'Nhập mã trên phiếu, ví dụ CM-0412.';
+  $('kqp').innerHTML=p?`<div class="buoc"><p><b>CM-${m}</b>: ${p[0]}</p><ol>${CHANG.map((c,k)=>`<li class="${k<p[1]?'roi':k===p[1]?'dang':'chua'}">${c}</li>`).join('')}</ol><p>${p[2]}</p></div>`:''; };
+$('tra').onsubmit=e=>{ e.preventDefault(); tra($('ma').value); }; $$('.ma button').forEach(b=>b.onclick=()=>{ $('ma').value=b.textContent; tra(b.textContent); }); $('ma').value='CM-0412'; tra('CM-0412');
+
+/* ---- Cứu dữ liệu: bản đồ 240 ô ---- */
+const KIEU=[['Xoá nhầm, định dạng nhầm',[.02,0],'Quét cả ổ, dựng lại mục lục, chép tệp sang ổ mới.','Thường lấy lại được gần đủ, miễn là chưa ghi đè.',[600,1500],'1 tới 3 ngày'],['Ổ đọc rất chậm, hay treo',[.22,.05],'Đọc chỗ lành trước, chỗ hỏng để sau cùng, đọc từng chút.','Phần lớn tệp còn. Vài tệp nằm đúng chỗ hỏng thì mất.',[900,2500],'2 tới 6 ngày'],['Ổ kêu lạch cạch',[.3,.2],'Mở trong tủ sạch, thay đầu đọc, chép một lượt duy nhất.','Khó đoán trước. Đo xong tiệm nói thẳng còn bao nhiêu.',[3500,7500],'7 tới 15 ngày'],['USB, thẻ nhớ không nhận',[.12,.07],'Tháo chip nhớ, đọc thẳng từ chip rồi ghép lại.','Chip không nứt thì còn hy vọng.',[500,2000],'2 tới 5 ngày']];
+BG['Dữ liệu'].splice(1,0,['Ổ đọc chậm, hay treo',[900,2500],'2 tới 6 ngày']);
+$('kieu').insertAdjacentHTML('beforeend',KIEU.map((k,n)=>`<label><input type="radio" name="k" value="${n}" ${n===1?'checked':''}>${k[0]}</label>`).join('')); $('dia').innerHTML='<i></i>'.repeat(240);
+let chay; const quet=n=>{ clearInterval(chay); const [,[v,d],cach,kn,gi,ng]=KIEU[n], o=$$('#dia i'); let s=n*97+11; const L=o.map((_,x)=>{ s=(s*1103515245+12345)%2147483648; const r=s/2147483648, cum=.35+1.5*Math.abs(Math.sin(x/17+n)); return r<d*cum?'c':r<(d+v)*cum?'b':'a'; });
+  $('kqd').innerHTML=`<p><b>Cách làm:</b> ${cach}</p><p><b>Khả năng:</b> ${kn}</p><div class="gia"><p>Khoảng giá<b>${gia(gi)}</b></p><p>Thời gian<b>${ng}</b></p></div>`;
+  let x=0; const to=t=>{ o.forEach((e,k)=>e.className=k<t?L[k]:''); $('tien').style.width=t/2.4+'%'; }; if(calm) return to(240); chay=setInterval(()=>{ to(x+=6); if(x>=240) clearInterval(chay); },40); };
+$('kieu').onchange=e=>quet(+e.target.value); quet(1);
+
+/* ---- Khu nhận máy ---- */
+const KHU=[['Quạt Gió',50],['Màn Hình',30],['Dây Mạng',50],['Bàn Phím',0],['Ổ Cứng',30],['Loa Thùng',50],null,['Bờ Bên Kia',90],['Cầu Mới',90],['Ngoại Ô',-1]];
+$('do').innerHTML=KHU.map(k=>k?`<button type="button" aria-pressed="false" data-t="${k[0]}" data-g="${k[1]}" ${k[1]<0?'disabled':''}><b>${k[0]}</b>${k[1]<0?'chưa tới':k[1]?ngan(k[1]):'gần tiệm, 0đ'}</button>`:'<div class="song" aria-hidden="true"></div>').join('');
+$('do').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; $$('#do button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const n=+b.dataset.g; $('phi').textContent=`Phường ${b.dataset.t}: ${n?ngan(n):'0đ'}. ${n>50?'Chỉ đi buổi sáng.':'Tới trong ngày nếu báo trước 15:00.'}`; };
+
+/* ---- Lịch hẹn và thư ---- */
+const T=['chủ nhật','thứ hai','thứ ba','thứ tư','thứ năm','thứ sáu','thứ bảy'], hen=[]; for(let d=1;hen.length<6;d++){ const n=new Date(Date.now()+d*864e5); if(n.getDay()) hen.push(...['sáng','chiều'].map(b=>`${b} ${T[n.getDay()]}, ${n.getDate()}/${n.getMonth()+1}`)); }
+$('lich').innerHTML=hen.map((h,k)=>`<label><input type="radio" name="hen" value="${h}" ${k===0||k===3?'disabled':''}><span>${h[0].toUpperCase()+h.slice(1)}${k===0||k===3?'<br>kín chỗ':''}</span></label>`).join('');
+const KT={ten:v=>v.trim()?'':'Tiệm cần tên để ghi phiếu.',so:v=>/^0\d{9}$/.test(v.replace(/[\s.]/g,''))?'':'Số điện thoại có 10 chữ số, bắt đầu bằng 0.',benh:v=>v.trim().length>5?'':'Kể vài chữ về máy và chỗ hỏng.'};
+const xet=k=>{ const l=KT[k]($(k).value); $('l-'+k).textContent=l; $(k).setAttribute('aria-invalid',!!l); return !l; };
+$('don').onsubmit=e=>{ e.preventDefault(); const sai=Object.keys(KT).filter(k=>!xet(k)), h=$('don').querySelector('[name=hen]:checked'); $('l-hen').textContent=h?'':'Chọn một buổi còn chỗ.'; $('xong').textContent='';
+  if(sai.length) return $(sai[0]).focus(); if(!h) return $('don').querySelector('[name=hen]:enabled').focus(); $('xong').textContent=`Xong. Hẹn ${$('ten').value.trim()} ${h.value}. Đây là bản mẫu, thư chưa gửi đi đâu.`; };
+Object.keys(KT).forEach(k=>$(k).oninput=()=>$(k).getAttribute('aria-invalid')==='true'&&xet(k)); $('lich').onchange=()=>$('l-hen').textContent='';
+
+/* ---- Cửa sổ: thu gọn, kéo, đang dùng cái nào ---- */
+const W=$$('.win'), rong=matchMedia('(min-width:1000px)'); let z=5;
+const len=w=>{ W.forEach(x=>x.classList.toggle('on',x===w)); $$('.task>a').forEach(a=>a.getAttribute('href')==='#'+w.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')); };
+const moRa=(w,m)=>{ w.classList.toggle('gon',!m); const b=w.querySelector('.bar button'); b.setAttribute('aria-expanded',m); b.textContent=m?'_':'□'; };
+W.forEach(w=>{ const b=w.querySelector('.bar'); b.insertAdjacentHTML('beforeend',`<button type="button" aria-label="Thu gọn hoặc mở cửa sổ ${w.dataset.ten}"></button>`); moRa(w,true); b.lastChild.onclick=()=>moRa(w,w.classList.contains('gon')); w.addEventListener('pointerdown',()=>len(w)); w.addEventListener('focusin',()=>len(w));
+  let x=0,y=0; b.onpointerdown=e=>{ if(!rong.matches||e.target.tagName==='BUTTON') return; const u=e.clientX-x, v=e.clientY-y; w.style.zIndex=++z; b.setPointerCapture(e.pointerId); const r=w.getBoundingClientRect(), a=innerWidth-r.left+x-120, c=x-r.right+120; b.onpointermove=m=>{ x=Math.min(a,Math.max(c,m.clientX-u)); y=m.clientY-v; w.style.translate=x+'px '+y+'px'; }; b.onpointerup=b.onpointercancel=()=>b.onpointermove=null; }; });
+rong.onchange=()=>W.forEach(w=>w.style.translate='');
+const dong=v=>{ $('menu').hidden=!v; $('start').setAttribute('aria-expanded',v); };
+$('start').onclick=()=>dong($('menu').hidden); addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('menu').hidden){ dong(false); $('start').focus(); } }); addEventListener('pointerdown',e=>!e.target.closest('.menu,.start')&&dong(false));
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{ dong(false); const w=$(a.hash.slice(1)); if(w.matches('.win')){ moRa(w,true); w.style.translate=''; len(w); } }));
+const gio=()=>{ const d=new Date(), h=d.getHours()+d.getMinutes()/60; $('dh').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); $('tt').textContent=(d.getDay()&&h>=8.5&&h<19.5?'Đang mở, tới 19:30':'Đang đóng. Mở 8:30 đến 19:30, nghỉ chủ nhật'); }; gio(); setInterval(gio,15000);
+/* Báo chiều cao cho trang danh mục index.html */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-retro-os', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

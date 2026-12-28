@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dịu | Phòng khám nha khoa cho người sợ đi nha sĩ</title>
+<meta name="description" content="Phòng khám răng ở phường Hồ Sen dành cho người sợ nha sĩ. Giơ tay là dừng, báo giá trước khi làm, mỗi khách một phòng riêng. Đặt lịch và xem giá ngay trên trang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
+<style>
+/* Một màu nền duy nhất. Nổi hay chìm do hai bóng: sáng từ góc trên trái, tối ở góc dưới phải.
+   Riêng thứ bấm được luôn có thêm viền --vien, và khi chọn thì tô hẳn màu --sage, để không ai phải đoán qua bóng */
+:root{--bg:#e6eaf0;--ink:#3a4353;--soft:#566073;--dark:#bcc4d1;--light:#fff;--sage:#276b55;--vien:#7b8798;
+  --up:-7px -7px 15px var(--light),7px 7px 15px var(--dark);
+  --up-l:-14px -14px 30px var(--light),14px 14px 32px var(--dark);
+  --up-s:-3px -3px 7px var(--light),4px 4px 8px var(--dark);
+  --in:inset -5px -5px 10px var(--light),inset 5px 5px 11px var(--dark);
+  --in-s:inset -3px -3px 6px var(--light),inset 3px 3px 7px var(--dark)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{font:500 17px/1.55 Quicksand,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--sage);font-weight:700;text-underline-offset:3px}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.22;text-wrap:balance}
+h2{font-size:clamp(29px,7.6vw,42px)}
+h3{font-size:21px}
+ul,ol{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--sage);outline-offset:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.phu{color:var(--soft);margin-top:10px;max-width:58ch}
+section{padding-top:84px}
+.nut{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:13px 26px 14px;border:0;border-radius:18px;background:var(--sage);color:#fff;font-weight:700;text-decoration:none;line-height:1.25;box-shadow:-4px -4px 9px var(--light),5px 6px 12px #a7b1c1}
+.nut:hover{background:#1f5a47}.nut:active{box-shadow:inset 3px 3px 7px #174536}
+.nut.em{background:var(--bg);color:var(--sage);border:2px solid var(--sage)}.nut.em:hover{background:#dbe4e6}
+
+/* Thanh trên */
+header{position:sticky;top:0;z-index:8;background:var(--bg)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:700;font-size:25px;line-height:1.2;padding:8px 24px 10px;border-radius:99px;box-shadow:var(--up-s);text-decoration:none;color:var(--ink)}
+nav ul{display:none}
+nav li a{display:flex;align-items:center;min-height:46px;padding:0 13px;color:var(--ink);text-decoration:none;font-weight:600}
+nav li a:hover{color:var(--sage)}
+.mn{min-height:46px;padding:0 20px 2px;border-radius:14px;border:1.5px solid var(--vien);background:var(--bg);font-weight:700;box-shadow:var(--up-s)}
+.mn[aria-expanded=true]{box-shadow:var(--in-s);color:var(--sage);border-color:var(--sage)}
+nav.mo ul{display:grid;width:100%;padding:6px 18px;border-radius:22px;box-shadow:var(--in);margin-bottom:8px}
+nav.mo li+li{border-top:1px solid #c6cdd8}nav.mo li a{min-height:52px;padding:0 4px}
+
+/* Đầu trang: chiếc răng nằm trong đĩa lõm, vòng thở chạy quanh */
+.dau{display:grid;gap:30px;padding-top:26px}
+h1{font-size:clamp(37px,10.2vw,64px);line-height:1.14}
+.dau .phu{font-size:18px}
+.hang{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.canh{position:relative;width:100%;max-width:350px;margin:6px auto 0}
+.dia{position:relative;aspect-ratio:1;border-radius:50%;box-shadow:var(--up-l);display:grid;place-items:center}
+.dia::before{content:"";position:absolute;inset:9%;border-radius:50%;box-shadow:inset -12px -12px 24px var(--light),inset 13px 13px 28px #b3bccb}
+.dia svg{position:relative;width:62%;height:auto;overflow:visible}
+.vong{position:absolute;inset:3.500%;border-radius:50%;border:7px solid var(--sage);opacity:.18;transition:transform 4s ease-in-out,opacity 4s}
+.dangtho .vong{opacity:.4}
+.dangtho.hit .vong{transform:scale(1.07);opacity:1}
+.dangtho:not(.hit) .vong{transition-duration:6s}
+.tho{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;min-height:54px;flex-wrap:wrap}
+.tho output:empty{display:none}
+.tho output{font-weight:700;color:var(--sage);min-width:92px}
+.chon{border:1.5px solid var(--vien);background:var(--bg);border-radius:16px;box-shadow:var(--up-s);font-weight:700;min-height:50px;padding:10px 20px 11px}
+.chon[aria-pressed=true]{background:var(--sage);color:#fff;border-color:var(--sage);box-shadow:inset 3px 3px 7px #174536}
+.hua{display:grid;gap:0;margin-top:44px;border-radius:26px;box-shadow:var(--in);padding:8px 24px}
+.hua li{padding:16px 0}.hua li+li{border-top:1px solid #c6cdd8}
+.hua b{display:block;font-size:19px}
+
+/* Nỗi sợ */
+.so{display:grid;gap:24px;margin-top:26px}
+.sods{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sods button{text-align:left;line-height:1.3;min-height:62px}
+.sotl{border-radius:28px;box-shadow:var(--in);padding:28px 24px 30px;min-height:268px}
+.sotl h3{font-size:25px}
+.sotl p{margin-top:10px}
+.sotl li{position:relative;padding:9px 0 9px 30px}
+.sotl ul{margin-top:8px}
+.sotl li::before,.gia li::before{content:"";position:absolute;left:4px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--sage)}
+
+/* Đặt lịch */
+.lich{display:grid;gap:26px;margin-top:28px}
+fieldset{border:0;padding:0;min-width:0}
+.buoc{display:grid;gap:34px}
+legend{font-weight:700;font-size:21px;padding:0;margin-bottom:14px}
+.r{position:relative;display:block}
+.r input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.r>span{display:block;border-radius:18px;border:1.5px solid var(--vien);box-shadow:var(--up-s);padding:13px 16px 14px;font-weight:700;line-height:1.35;height:100%}
+.r small{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.r input:hover:not(:disabled)+span{border-color:var(--sage);color:var(--sage)}
+.r input:checked+span,.r input:checked:hover+span{background:var(--sage);border-color:var(--sage);color:#fff;box-shadow:inset 3px 3px 7px #174536}
+.r input:checked+span small{color:#e4f2ec}
+.r input:focus-visible+span{outline:3px solid var(--sage);outline-offset:4px}
+.r input:disabled{cursor:not-allowed}
+.r input:disabled+span{box-shadow:none;border:1.5px dashed #98a3b3;color:var(--soft)}
+.r input:disabled+span b{text-decoration:line-through;font-weight:600}
+.dv{display:grid;gap:13px}
+.dv .r>span{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.dv em{font-style:normal;white-space:nowrap}
+.bs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bs .r>span{padding:12px 10px 13px;text-align:center}
+.ngay{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ngay .r>span,.gio .r>span{text-align:center;padding:10px 2px 11px}
+.gio{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.buoi{grid-column:1/-1;font-weight:600;color:var(--soft);margin-top:4px}
+.lo{border-radius:24px;box-shadow:var(--in);padding:22px 20px}
+.lo output{display:block;margin-top:12px;min-height:80px}
+.lo output b{display:block;font-size:19px;color:var(--sage)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:99px;border:1.5px solid var(--vien);background:linear-gradient(var(--sage),var(--sage)) 0/var(--p,30%) 100% no-repeat}
+input[type=range]::-moz-range-track{height:16px;border-radius:99px;border:1.5px solid var(--vien);background:linear-gradient(var(--sage),var(--sage)) 0/var(--p,30%) 100% no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-12px;border-radius:50%;background:linear-gradient(145deg,#fbfdff,#d3dae4);border:3px solid var(--sage);box-shadow:3px 4px 8px #9aa5b8}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#f3f6fa;border:3px solid var(--sage)}
+.moc{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:var(--soft)}
+.phieu{border-radius:30px;box-shadow:var(--up);padding:26px 22px 28px;align-self:start}
+.phieu dl{margin-top:12px}
+.phieu dl div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #c6cdd8}
+.phieu dt{color:var(--soft)}.phieu dd{margin:0;font-weight:700;text-align:right}
+.tong{font-size:32px;font-weight:700;line-height:1.2;margin-top:16px}
+.f{margin-top:16px}
+.f label{font-weight:700;display:block;margin-bottom:7px}
+.f input{width:100%;min-height:54px;padding:11px 18px 12px;border-radius:16px;border:1.5px solid var(--vien);background:var(--bg);box-shadow:var(--in-s)}
+.f [aria-invalid=true]{border:2.500px solid #a3312f}
+.e{color:#97292a;font-weight:700;margin-top:7px}.e:empty{display:none}
+.phieu .nut{width:100%;margin-top:20px}
+.xong:not(:empty){margin-top:18px;padding:16px 18px;border-radius:18px;border:2px solid var(--sage);font-weight:600}
+
+/* Một buổi khám: rãnh lõm, hạt nổi */
+.buoikham{display:grid;gap:26px}
+.ranh{position:relative;padding-left:62px}
+.ranh::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:32px;border-radius:99px;box-shadow:var(--in-s)}
+.ranh li{position:relative;padding-bottom:30px}.ranh li:last-child{padding-bottom:6px}
+.ranh li::before{content:"";position:absolute;left:-49px;top:5px;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#fbfdff,#cfd6e1);box-shadow:2px 3px 5px #98a3b6}
+.ranh li.lam::before{background:var(--sage);height:calc(100% - 38px);border-radius:99px;box-shadow:2px 3px 6px #98a3b6}
+.ranh span{color:var(--sage);font-weight:700}
+.ranh p{margin-top:3px;max-width:56ch}
+
+/* Nút dừng */
+.dung{display:grid;gap:30px;margin-top:84px;padding:34px 24px 36px;border-radius:36px;box-shadow:var(--up-l)}
+.dungnut{justify-self:center;text-align:center}
+.to{width:216px;height:216px;border-radius:50%;border:0;background:linear-gradient(145deg,#33806a,#1f5a47);color:#fff;font-weight:700;font-size:25px;line-height:1.25;box-shadow:0 0 0 14px var(--bg),0 0 0 16px var(--vien),-12px -12px 28px 12px var(--light),14px 14px 30px 12px var(--dark)}
+.to:active,.to[aria-pressed=true]{background:#1c5140;box-shadow:0 0 0 14px var(--bg),0 0 0 16px var(--vien),inset 8px 8px 16px #123a2d}
+.to svg{display:block;margin:0 auto 6px;width:66px}
+.dungnut output{display:block;margin-top:34px;font-weight:700;min-height:54px;max-width:300px}
+.dung ul{margin-top:16px}.dung li{padding:13px 0;border-top:1px solid #c6cdd8}.dung li b{display:block}
+
+/* Bảng giá */
+.gia{margin-top:26px;border-radius:28px;box-shadow:var(--in);padding:8px 22px}
+.gia table{width:100%;border-collapse:collapse}
+.gia th,.gia td{text-align:left;padding:16px 0;border-bottom:1px solid #c6cdd8;vertical-align:top;font-weight:500}
+.gia tr:last-child>*{border:0}
+.gia th b{display:block;font-size:18px}.gia th span{color:var(--soft);display:block;font-size:16px}
+.gia td{text-align:right;font-weight:700;padding-left:14px;font-size:18px}
+.gia .t{display:none}
+.gia .ng{color:var(--soft)}
+.sau{margin-top:22px}
+
+/* Bác sĩ */
+.nguoi{display:grid;gap:30px;margin-top:30px}
+.nguoi article{display:grid;grid-template-columns:104px 1fr;gap:4px 20px;align-items:start}
+.nguoi svg{width:104px;height:104px;border-radius:50%;box-shadow:var(--up);grid-row:1/4}
+.nguoi b{color:var(--sage)}
+
+/* Cấp cứu */
+.cap{display:grid;gap:26px;margin-top:84px;padding:32px 24px;border-radius:32px;border:2.500px solid #a3312f}
+.cap h2{color:#8f2726}
+.cap a.goi{display:block;font-size:34px;color:#8f2726;margin-top:14px;white-space:nowrap}
+.cap dt{font-weight:700;font-size:19px}.cap dd{margin:4px 0 18px}.cap dd:last-child{margin:4px 0 0}
+
+details{border-radius:20px;border:1.5px solid var(--vien);box-shadow:var(--up-s);margin-top:16px}
+summary{list-style:none;cursor:pointer;padding:17px 20px 18px;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center;border-radius:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;border:solid var(--sage);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details[open]{box-shadow:var(--in-s)}
+details p{padding:0 20px 20px;max-width:66ch}
+
+footer{margin-top:90px;padding:36px 0 44px;border-top:1px solid #c6cdd8}
+footer .wrap{display:grid;gap:22px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer strong{font-size:25px}
+
+@media (min-width:900px){
+  .wrap{padding:0 36px}
+  nav ul{display:flex}.mn{display:none}
+  nav .ct{border:2px solid var(--sage);border-radius:14px;color:var(--sage);padding:0 18px;margin-left:8px}
+  section{padding-top:116px}
+  .dau{grid-template-columns:1.12fr 1fr;align-items:center;gap:50px;padding-top:34px}
+  .dau .phu{font-size:20px}
+  .canh{max-width:450px}
+  .hua{grid-template-columns:repeat(4,1fr);padding:26px 14px;margin-top:66px}
+  .hua li{padding:2px 20px}.hua li+li{border:0;border-left:1px solid #c6cdd8}
+  .so{grid-template-columns:1fr 1.1fr;gap:44px;align-items:stretch;margin-top:32px}
+  .sotl{padding:38px 40px}
+  .lich{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;margin-top:36px}
+  .dv{grid-template-columns:1fr 1fr}
+  .dv .r>span{flex-direction:column;align-items:flex-start;gap:4px;justify-content:flex-start}
+  .ngay{grid-template-columns:repeat(7,1fr)}.gio{grid-template-columns:repeat(6,1fr)}
+  .phieu{position:sticky;top:92px;padding:30px 30px 32px}
+  .buoikham{grid-template-columns:1fr 1.5fr;gap:60px}
+  .dung{grid-template-columns:1.25fr 1fr;gap:50px;align-items:center;padding:56px 60px;margin-top:116px;border-radius:44px}
+  .gia{padding:14px 38px}
+  .gia .t{display:table-cell;color:var(--soft);font-weight:600;font-size:17px}
+  .gia .d{display:none}
+  .nguoi{grid-template-columns:repeat(3,1fr);gap:40px}
+  .nguoi article{grid-template-columns:1fr}.nguoi svg{width:150px;height:150px;grid-row:auto;margin-bottom:18px}
+  .cap{grid-template-columns:1fr 1.5fr;gap:56px;padding:46px 52px;margin-top:116px}
+  .hoi{display:grid;grid-template-columns:1fr 1.7fr;gap:56px}
+  .hoi details:first-child{margin-top:0}
+  footer .wrap{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav id="nav" aria-label="Chính">
+  <a class="logo" href="#dau">Dịu</a>
+  <button type="button" class="mn" id="mn" aria-expanded="false" aria-controls="muc">Mục lục</button>
+  <ul id="muc"><li><a href="#so">Nỗi sợ</a></li><li><a href="#buoi">Buổi khám</a></li><li><a href="#gia">Bảng giá</a></li><li><a href="#bac-si">Bác sĩ</a></li><li><a href="#cap-cuu">Đau gấp</a></li><li><a class="ct" href="#lich">Đặt lịch</a></li></ul>
+</nav></div></header>
+
+<main>
+<div class="wrap">
+  <div class="dau" id="dau">
+    <div>
+      <h1>Sợ nha sĩ thì tới đây, mình làm từ từ.</h1>
+      <p class="phu">Dịu là phòng khám răng ở phường Hồ Sen. Bạn giơ tay là bác sĩ dừng, giá báo trước khi làm, và buổi đầu chỉ xem răng thôi cũng được. Khám lần đầu 150.000đ.</p>
+      <div class="hang"><a class="nut" href="#lich">Xem giờ còn trống</a><a class="nut em" href="#so">Mình sợ thì sao?</a></div>
+    </div>
+    <div class="canh" id="canh">
+      <div class="dia"><i class="vong"></i>
+        <svg viewBox="0 0 240 262" role="img" aria-label="Chiếc răng tròn trịa đang nhắm mắt thư giãn">
+          <defs>
+            <linearGradient id="men" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fdfeff"/><stop offset=".5" stop-color="#e9edf3"/><stop offset="1" stop-color="#c3cbd8"/></linearGradient>
+            <filter id="noi" x="-40%" y="-40%" width="190%" height="190%"><feDropShadow dx="-9" dy="-9" stdDeviation="9" flood-color="#fff"/><feDropShadow dx="13" dy="16" stdDeviation="13" flood-color="#9fabbd"/></filter>
+            <filter id="mo" x="-60%" y="-160%" width="220%" height="420%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <path filter="url(#noi)" fill="url(#men)" d="M120 34C98 16 60 4 34 30C6 58 14 104 28 138C40 168 42 204 52 234C58 254 80 254 86 232C92 208 98 176 120 176S148 208 154 232C160 254 182 254 188 234C198 204 200 168 212 138C226 104 234 58 206 30C180 4 142 16 120 34Z"/>
+          <path d="M44 52C52 32 74 30 90 38" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" filter="url(#mo)"/>
+          <path d="M44 56C50 42 62 36 74 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+          <path d="M120 38C126 54 142 60 158 56" fill="none" stroke="#b4bdcc" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <g fill="none" stroke="#3a4353" stroke-width="6" stroke-linecap="round"><path d="M66 100Q80 114 94 100M146 100Q160 114 174 100M106 126Q120 138 134 126"/></g>
+          <g fill="#276b55" opacity=".2" filter="url(#mo)"><ellipse cx="62" cy="126" rx="15" ry="9"/><ellipse cx="178" cy="126" rx="15" ry="9"/></g>
+        </svg>
+      </div>
+      <div class="tho"><button type="button" class="chon" id="tho" aria-pressed="false">Thở chậm một phút</button><output id="thoLoi" aria-live="off"></output></div>
+    </div>
+  </div>
+  <ul class="hua"><li><b>Mỗi khách một phòng</b>Không phải ngồi nghe máy khoan của người khác.</li><li><b>Giá báo trước</b>Bạn gật đầu rồi mới làm.</li><li><b>Không trách</b>Mười năm chưa khám cũng cứ tới.</li><li><b>Dừng lúc nào cũng được</b>Đã làm tới đâu trả tiền tới đó.</li></ul>
+
+  <section id="so">
+    <h2>Bạn sợ điều gì nhất?</h2>
+    <p class="phu">Chọn một điều, xem phòng khám làm gì với nó.</p>
+    <div class="so"><div class="sods" id="sods"></div><div class="sotl" id="sotl" aria-live="polite"></div></div>
+  </section>
+
+  <section id="lich">
+    <h2>Đặt lịch</h2>
+    <p class="phu">Chọn việc cần làm trước, giờ trống sẽ tính theo thời lượng của việc đó.</p>
+    <form class="lich" id="form" novalidate>
+      <div class="buoc" id="buoc">
+        <fieldset><legend>Bạn cần làm gì?</legend><div class="dv" id="dv"></div></fieldset>
+        <fieldset><legend>Bác sĩ</legend><div class="bs" id="bs"></div></fieldset>
+        <fieldset><legend>Bạn lo cỡ nào?</legend>
+          <div class="lo"><input type="range" id="lo" min="0" max="10" value="3" aria-label="Mức lo lắng từ 0 đến 10"><div class="moc" aria-hidden="true"><span>0, bình thường</span><span>10, muốn bỏ về</span></div><output id="loLoi" for="lo"></output></div></fieldset>
+        <fieldset><legend>Ngày</legend><div class="ngay" id="ngay"></div></fieldset>
+        <fieldset><legend>Giờ bắt đầu</legend><div class="gio" id="gio"></div></fieldset>
+      </div>
+      <div class="phieu">
+        <h3>Buổi hẹn của bạn</h3>
+        <div aria-live="polite"><dl id="tom"></dl><p class="tong" id="tong"></p><p id="tongPhu" style="color:var(--soft)"></p></div>
+        <p class="e" id="e-gio"></p>
+        <div class="f"><label for="ten">Tên bạn</label><input id="ten" autocomplete="name" aria-describedby="e-ten"><p class="e" id="e-ten"></p></div>
+        <div class="f"><label for="dt">Số điện thoại</label><input id="dt" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-dt"><p class="e" id="e-dt"></p></div>
+        <div class="f"><label for="dan">Điều muốn dặn trước (không bắt buộc)</label><input id="dan" placeholder="Ví dụ: đừng cho mình thấy kim"></div>
+        <button class="nut">Giữ giờ này</button>
+        <div class="xong" id="xong" role="status"></div>
+      </div>
+    </form>
+  </section>
+
+  <section id="buoi" class="buoikham">
+    <div><h2>Một buổi 60 phút diễn ra thế nào</h2><p class="phu">Lấy ví dụ một buổi trám răng. Đoạn màu xanh là lúc bác sĩ thật sự làm trong miệng bạn.</p></div>
+    <ol class="ranh">
+      <li><span>5 phút đầu</span><h3>Ngồi ghế thường, nói chuyện</h3><p>Bạn kể mình sợ gì, lần trước bị sao. Chưa ai mặc áo trắng, chưa ai cầm đồ.</p></li>
+      <li><span>10 phút</span><h3>Xem răng bằng gương và máy ảnh nhỏ</h3><p>Hình hiện lên màn hình để bạn thấy đúng cái bác sĩ thấy. Không muốn nhìn thì tắt màn hình.</p></li>
+      <li><span>5 phút</span><h3>Báo việc cần làm và giá</h3><p>Viết ra giấy: việc nào nên làm hôm nay, việc nào để sau được. Bạn chọn, hoặc về nhà nghĩ thêm.</p></li>
+      <li class="lam"><span>35 phút</span><h3>Làm, có nghỉ giữa chừng</h3><p>Bôi tê, đợi, rồi mới tiêm tê. Bác sĩ nói trước từng bước và nghỉ ít nhất một lần sau mỗi mười phút. Bạn giơ tay thì nghỉ ngay.</p></li>
+      <li><span>5 phút cuối</span><h3>Dặn dò</h3><p>Ăn gì, kiêng gì, đau kiểu nào là bình thường, kiểu nào phải gọi. Tối hôm đó phòng khám nhắn hỏi thăm một lần.</p></li>
+    </ol>
+  </section>
+
+  <div class="dung" id="dung">
+    <div>
+      <h2>Giơ tay là dừng</h2>
+      <p class="phu">Trước khi làm, hai bên thử tín hiệu dừng một lần cho quen. Dùng cách nào cũng được, không cần lý do.</p>
+      <ul><li><b>Giơ tay trái</b>Bên trái luôn trống, không vướng dây hay khay dụng cụ.</li><li><b>Bóp quả bóng mềm</b>Bóng kêu một tiếng, dành cho người không muốn cử động.</li><li><b>Bấm nút cạnh tay vịn</b>Đèn trước mặt bác sĩ sáng lên.</li></ul>
+    </div>
+    <div class="dungnut"><button type="button" class="to" id="to" aria-pressed="false"><svg viewBox="0 0 66 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 36V17a4.500 4.500 0 0 1 9 0V9.500a4.500 4.500 0 0 1 9 0V15a4.500 4.500 0 0 1 9 0V38C47 52 41 60 31 60C21 60 17 54 8 41C5 36 11 32 15 36L20 41"/><path d="M29 17V31M38 15V31"/></svg><span id="toChu">Bấm thử</span></button><output id="toLoi" aria-live="polite">Đang làm răng. Bấm nút để dừng.</output></div>
+  </div>
+
+  <section id="gia">
+    <h2>Bảng giá</h2>
+    <p class="phu">Giá đã gồm thuốc tê và ảnh chụp trong miệng. Việc nào ghi "từ" thì con số chính xác có sau khi khám, trước khi làm.</p>
+    <div class="gia"><table><tbody id="bang"></tbody></table></div>
+    <p class="phu sau">Trả bằng tiền mặt hoặc chuyển khoản. Khoản trên 3.000.000đ chia được hai lần, không thêm phí. Hủy hẹn trước 4 giờ không mất gì.</p>
+  </section>
+
+  <section id="bac-si">
+    <h2>Ai sẽ làm răng cho bạn</h2>
+    <div class="nguoi">
+      <article><svg viewBox="0 0 150 150" aria-hidden="true"><rect width="150" height="150" fill="#e6eaf0"/><path d="M24 150C26 112 50 100 75 100S124 112 126 150Z" fill="#276b55"/><path d="M62 98L75 116L88 98V84H62Z" fill="#d3dae4"/><path d="M40 72C36 34 56 22 76 22S114 36 110 72C112 90 106 98 102 100L98 60H52L48 100C42 96 38 88 40 72Z" fill="#566073"/><ellipse cx="75" cy="66" rx="25" ry="29" fill="#f3f6fa"/><path d="M50 60C58 56 72 52 78 40C84 52 94 56 100 60C100 40 90 34 75 34S50 42 50 60Z" fill="#566073"/><path d="M61 66q5 4 9 0M81 66q5 4 9 0M68 80q7 6 14 0" fill="none" stroke="#3a4353" stroke-width="2.600" stroke-linecap="round"/></svg><h3>Bác sĩ Thư</h3><p>Nói nhiều, giải thích từng món đồ trước khi dùng. Hợp với người lâu lắm chưa đi khám.</p><p><b>Thứ hai, ba, năm, bảy</b></p></article>
+      <article><svg viewBox="0 0 150 150" aria-hidden="true"><rect width="150" height="150" fill="#e6eaf0"/><path d="M20 150C22 112 48 100 75 100S128 112 130 150Z" fill="#7b8798"/><path d="M62 98L75 114L88 98V84H62Z" fill="#cbd3de"/><ellipse cx="75" cy="64" rx="26" ry="30" fill="#f3f6fa"/><path d="M47 62C44 34 58 24 78 26C100 24 106 42 103 62C100 50 94 46 88 46C74 48 58 44 52 48Z" fill="#3a4353"/><g fill="none" stroke="#3a4353" stroke-width="2.600" stroke-linecap="round"><circle cx="64" cy="66" r="8.500"/><circle cx="87" cy="66" r="8.500"/><path d="M72.500 66h6M69 83q6 5 12 0"/></g></svg><h3>Bác sĩ Khang</h3><p>Ít nói, tay nhẹ, làm chậm. Nhận nhổ răng khôn và chữa tủy, những việc người ta sợ nhất.</p><p><b>Thứ ba, tư, sáu, bảy</b></p></article>
+      <article><svg viewBox="0 0 150 150" aria-hidden="true"><rect width="150" height="150" fill="#e6eaf0"/><circle cx="75" cy="24" r="15" fill="#3a4353"/><path d="M24 150C26 112 50 100 75 100S124 112 126 150Z" fill="#4d8a76"/><path d="M62 98L75 116L88 98V84H62Z" fill="#d3dae4"/><ellipse cx="75" cy="66" rx="25" ry="29" fill="#f3f6fa"/><path d="M48 66C46 40 58 32 75 32S104 40 102 66C98 54 90 46 75 46S52 54 48 66Z" fill="#3a4353"/><path d="M61 67q5 4 9 0M81 67q5 4 9 0" fill="none" stroke="#3a4353" stroke-width="2.600" stroke-linecap="round"/><path d="M66 79Q75 88 84 79Z" fill="#276b55"/></svg><h3>Bác sĩ Vy</h3><p>Quen làm với trẻ nhỏ và người dễ buồn nôn. Hay cho khách cầm gương xem cùng.</p><p><b>Thứ hai, tư, năm, sáu</b></p></article>
+    </div>
+  </section>
+
+  <div class="cap" id="cap-cuu">
+    <div><h2>Đang đau hoặc gãy răng?</h2><p style="margin-top:10px">Gọi trước để được dặn cách xử lý trên đường tới. Trong giờ mở cửa, ca gấp được xen vào trong ngày.</p><a class="goi" href="tel:0900000032">090 000 00 32</a></div>
+    <dl><dt>Răng rơi hẳn ra ngoài</dt><dd>Cầm phần thân răng, đừng chạm và đừng chà phần chân. Ngâm trong sữa tươi không đường rồi tới ngay, càng sớm càng tốt. Răng sữa của trẻ thì không tự cắm lại.</dd>
+      <dt>Chảy máu sau khi nhổ</dt><dd>Cắn chặt miếng gạc sạch 30 phút, ngồi thẳng, đừng súc miệng. Vẫn chảy thì gọi.</dd>
+      <dt>Sưng lan xuống cổ hoặc lên mắt, khó thở, khó nuốt</dt><dd>Đừng chờ phòng khám. Gọi 115 hoặc tới khoa cấp cứu gần nhất.</dd></dl>
+  </div>
+
+  <section id="hoi" class="hoi">
+    <h2>Hỏi trước khi tới</h2>
+    <div>
+      <details open><summary>Làm răng ở đây có đau không?</summary><p>Mỗi người một khác nên không ai hứa chắc được. Phòng khám bôi tê trước khi tiêm, đợi đủ thời gian cho thuốc tê có tác dụng và thử lại trước khi làm. Nếu bạn còn đau, bác sĩ dừng và thêm tê.</p></details>
+      <details><summary>Mình đi cùng người nhà được không?</summary><p>Được. Trong phòng có một ghế ngay cạnh tay trái của bạn, người nhà ngồi đó suốt buổi.</p></details>
+      <details><summary>Đang mang thai hoặc uống thuốc thì sao?</summary><p>Vẫn khám được, nhưng hãy nói khi đặt lịch: bạn mang thai tháng thứ mấy, đang uống thuốc gì, từng dị ứng thuốc nào. Có việc nên để sau sinh, bác sĩ sẽ nói rõ.</p></details>
+      <details><summary>Tới nơi rồi sợ quá thì về được không?</summary><p>Được. Buổi đó tính tiền khám 150.000đ và lần sau quay lại không tính nữa.</p></details>
+      <details><summary>Có nhận trẻ em không?</summary><p>Nhận từ 4 tuổi, vào buổi sáng, với bác sĩ Vy. Lần đầu bé chỉ ngồi thử ghế và đếm răng.</p></details>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">
+  <div><strong>Dịu</strong><p>Phòng khám nha khoa cho người sợ đi nha sĩ.</p></div>
+  <div><p>32 Ngõ Gió Nhẹ, phường Hồ Sen<br>Thứ hai đến thứ bảy, 8:00 đến 12:00 và 13:30 đến 19:00</p></div>
+  <div><a href="tel:0900000032">090 000 00 32</a><br><a href="#lich">Đặt lịch</a></div>
+</div></footer>
+
+<script>
+const $=i=>document.getElementById(i), vn=n=>n.toLocaleString('vi-VN')+'đ', gio=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+/* DỮ LIỆU: tên, phút, giá, giá "từ", bác sĩ nhận, ghi chú, tạm ngưng */
+const DV=[
+  {t:'Khám lần đầu',p:30,g:150000,bs:[0,1,2],n:'Xem răng, chụp ảnh, nói chuyện. Không làm gì thêm.'},
+  {t:'Lấy cao răng',p:60,g:350000,bs:[0,2],n:'Máy rung nhẹ, làm từng góc hàm, có nghỉ.'},
+  {t:'Trám răng',p:60,g:450000,bs:[0,1,2],n:'Giá cho một răng. Trám cùng màu răng.'},
+  {t:'Chữa tủy',p:90,g:1600000,tu:1,bs:[1],n:'Thường hai đến ba buổi, giá cho cả đợt.'},
+  {t:'Nhổ răng khôn',p:90,g:1800000,tu:1,bs:[1],n:'Có chụp phim trước. Tái khám cắt chỉ không tính tiền.'},
+  {t:'Niềng răng',p:60,g:0,bs:[],n:'Đang đủ khách, nhận lại từ tháng tư.',het:1}];
+const BS=[{t:'Thư',l:[1,2,4,6]},{t:'Khang',l:[2,3,5,6]},{t:'Vy',l:[1,3,4,5]}];
+const CA=[[480,720],[810,1140]], THU=['CN','T2','T3','T4','T5','T6','T7'], THUD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const nay=new Date(Date.now()+(420+new Date().getTimezoneOffset())*6e4), phutNay=nay.getHours()*60+nay.getMinutes();
+const NG=Array.from({length:7},(_,i)=>new Date(nay.getFullYear(),nay.getMonth(),nay.getDate()+i));
+/* Nửa giờ nào đã có khách: dữ liệu giả, ổn định theo bác sĩ và ngày */
+const ban=(b,n,m)=>(b*7+NG[n].getDay()*5+Math.floor(m/90)*3)%5<2;
+const S={dv:0,bs:0,n:0,lo:3,g:null};
+const dem=()=>S.lo>=7?30:0, dai=()=>DV[S.dv].p+dem();
+const trong=(b,n,m)=>{ if(!BS[b].l.includes(NG[n].getDay())) return false; const d=dai(), ca=CA.find(c=>m>=c[0]&&m<c[1]); if(!ca||m+d>ca[1]||(n===0&&m<phutNay+30)) return false; for(let k=m;k<m+d;k+=30) if(ban(b,n,k)) return false; return true; };
+const moc=CA.map(c=>Array.from({length:(c[1]-c[0])/30},(_,i)=>c[0]+i*30));
+const con=(b,n)=>moc.flat().filter(m=>trong(b,n,m)).length;
+const o=(ten,v,chon,tat,trongO)=>`<label class="r"><input type="radio" name="${ten}" value="${v}"${chon?' checked':''}${tat?' disabled':''}><span>${trongO}</span></label>`;
+const LO=[[0,'Tốt rồi','Bác sĩ làm theo nhịp bình thường, vẫn dừng khi bạn giơ tay.'],[3,'Hơi hồi hộp','Bác sĩ nói trước từng bước và cho bạn chọn nhạc.'],[5,'Lo thật','Có tai nghe, chăn nặng và bóng bóp tay. Dụng cụ để ngoài tầm mắt.'],[7,'Rất sợ','Cộng 30 phút làm quen, không tính tiền. Bạn vào bằng cửa bên, không phải ngồi chờ.'],[9,'Chỉ muốn bỏ về','Cộng 30 phút, không tính tiền. Phòng khám gọi trước một ngày. Hôm đó chỉ ngồi ghế rồi về cũng được.']];
+let lyDo='';
+const ve=()=>{
+  const d=DV[S.dv]; if(!d.bs.includes(S.bs)) S.bs=d.bs[0];
+  if(S.g!==null&&!trong(S.bs,S.n,S.g)){ lyDo=`Giờ ${gio(S.g)} không còn hợp với lựa chọn mới, chọn lại giờ giúp mình.`; S.g=null; }
+  if(!con(S.bs,S.n)){ const k=NG.findIndex((_,i)=>con(S.bs,i)); if(k>=0) S.n=k; }
+  $('dv').innerHTML=DV.map((x,i)=>o('dv',i,i===S.dv,x.het,`<span><b>${x.t}</b><small>${x.het?x.n:x.p+' phút'}</small></span><em>${x.het?'Tạm ngưng':(x.tu?'từ ':'')+vn(x.g)}</em>`)).join('');
+  $('bs').innerHTML=BS.map((x,i)=>{ const k=!d.bs.includes(i); return o('bs',i,i===S.bs,k,`<b>${x.t}</b><small>${k?'không nhận việc này':x.l.map(t=>THU[t]).join(' ')}</small>`); }).join('');
+  $('ngay').innerHTML=NG.map((x,i)=>{ const c=con(S.bs,i), nghi=!BS[S.bs].l.includes(x.getDay()); return o('n',i,i===S.n&&c,!c,`<b>${i?THU[x.getDay()]:'Nay'}</b><small>${x.getDate()}/${x.getMonth()+1}</small><small>${nghi?'nghỉ':c?c+' giờ':'kín'}</small>`); }).join('');
+  $('gio').innerHTML=con(S.bs,S.n)?moc.map((ds,k)=>`<span class="buoi">${k?'Buổi chiều':'Buổi sáng'}</span>`+ds.map(m=>o('g',m,m===S.g,!trong(S.bs,S.n,m),`<b>${gio(m)}</b>`)).join('')).join(''):'<span class="buoi">Bác sĩ này không còn giờ trong bảy ngày tới. Chọn bác sĩ khác hoặc gọi 090 000 00 32.</span>';
+  const l=[...LO].reverse().find(x=>S.lo>=x[0]); $('loLoi').innerHTML=`<b>${S.lo}/10, ${l[1].toLowerCase()}</b>${l[2]}`; $('lo').style.setProperty('--p',S.lo*10+'%');
+  const x=NG[S.n], luc=S.g===null?'Chưa chọn giờ':`${gio(S.g)} đến ${gio(S.g+dai())}`;
+  $('tom').innerHTML=[['Việc',d.t],['Bác sĩ',BS[S.bs].t],['Ngày',con(S.bs,S.n)?`${THUD[x.getDay()]}, ${x.getDate()}/${x.getMonth()+1}`:'Chưa chọn'],['Giờ',luc],['Thời lượng',dai()+' phút'+(dem()?' (có 30 phút làm quen)':'')],['Mức lo',S.lo+'/10']].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  $('tong').textContent=(d.tu?'Từ ':'')+vn(d.g); $('tongPhu').textContent=d.tu?'Con số chính xác báo sau khi khám, trước khi làm.':'Trả sau khi làm xong, không cần đặt cọc.';
+  $('e-gio').textContent=lyDo;
+};
+$('buoc').onchange=e=>{ const i=e.target; if(i.id==='lo') return; const k=i.name, v=i.value; S[k]=+v; lyDo=''; ve(); document.querySelector(`#buoc [name=${k}][value="${v}"]`)?.focus(); };
+$('lo').oninput=e=>{ S.lo=+e.target.value; lyDo=''; ve(); };
+ve();
+
+$('form').onsubmit=e=>{ e.preventDefault(); $('xong').textContent=''; const loi=(id,t)=>{ $('e-'+id).textContent=t; $(id).setAttribute('aria-invalid',!!t); return !t; };
+  lyDo=S.g===null?'Bạn chưa chọn giờ bắt đầu.':''; $('e-gio').textContent=lyDo;
+  const a=loi('ten',$('ten').value.trim().length>1?'':'Cho phòng khám biết tên để gọi bạn.'), b=loi('dt',/^0\d{9}$/.test($('dt').value.replace(/[\s.]/g,''))?'':'Số điện thoại cần đủ 10 số, bắt đầu bằng 0.');
+  if(lyDo){ document.querySelector('#gio input:not(:disabled)')?.focus(); return; }
+  if(!a||!b){ $(a?'dt':'ten').focus(); return; }
+  const x=NG[S.n]; $('xong').textContent=`Xong rồi ${$('ten').value.trim()}: ${DV[S.dv].t.toLowerCase()} với bác sĩ ${BS[S.bs].t}, ${gio(S.g)} ${THUD[x.getDay()].toLowerCase()} ${x.getDate()}/${x.getMonth()+1}. Đây là bản mẫu, lịch chưa gửi đi đâu.`; };
+
+/* Nỗi sợ */
+const SO=[['Tiếng máy khoan','Phần lớn nỗi sợ nằm ở âm thanh.',['Tai nghe chống ồn, bạn mở nhạc của mình.','Bác sĩ báo trước khi máy chạy và chạy từng đợt ngắn.','Việc nào làm bằng tay được thì không dùng máy.']],
+['Kim tiêm','Bạn sẽ không phải nhìn thấy kim.',['Bôi gel tê lên nướu, đợi vài phút rồi mới tiêm.','Tiêm chậm, thuốc được làm ấm trước.','Kim để sau lưng bạn, không đưa ngang mặt.']],
+['Nằm ngửa, há miệng, bất lực','Quyền dừng luôn ở tay bạn.',['Ghế ngả tới mức bạn chịu được, có thể ngồi gần thẳng.','Giơ tay trái là dừng, không cần giải thích.','Cứ mười phút nghỉ một lần, ngồi dậy súc miệng.']],
+['Bị la vì răng xấu','Ở đây không ai hỏi "sao để tới mức này".',['Bác sĩ chỉ nói răng đang thế nào và làm gì tiếp.','Hình chụp chỉ mở khi bạn muốn xem.','Buổi đầu không ép làm thêm gì.']],
+['Phát sinh tiền','Giấy báo giá có trước, chữ ký có sau.',['Mỗi việc ghi giá riêng, bỏ việc nào cũng được.','Đang làm mà phải đổi cách làm thì dừng lại hỏi bạn.','Đã làm tới đâu trả tiền tới đó.']],
+['Buồn nôn','Rất nhiều người bị, và có cách.',['Ngồi thẳng hơn, thở bằng mũi, làm từng phút một.','Chụp bằng máy ảnh nhỏ thay cho khay lấy dấu khi được.','Hẹn buổi sáng, ăn nhẹ trước hai giờ.']]];
+$('sods').innerHTML=SO.map((s,i)=>`<button type="button" class="chon" data-i="${i}">${s[0]}</button>`).join('');
+const soVe=i=>{ document.querySelectorAll('#sods button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); $('sotl').innerHTML=`<h3>${SO[i][0]}</h3><p>${SO[i][1]}</p><ul>${SO[i][2].map(t=>`<li>${t}</li>`).join('')}</ul>`; };
+$('sods').onclick=e=>{ const b=e.target.closest('button'); if(b) soVe(+b.dataset.i); }; soVe(0);
+
+/* Thở: hít 4 giây, thở ra 6 giây, sáu vòng là một phút */
+let dongHo, vong; const nghi=t=>{ clearTimeout(dongHo); $('canh').classList.remove('dangtho','hit'); $('tho').setAttribute('aria-pressed',false); $('tho').textContent='Thở chậm một phút'; $('thoLoi').textContent=t; };
+const nhip=hit=>{ if(hit&&vong++===6) return nghi('Xong một phút'); $('canh').classList.toggle('hit',hit); $('thoLoi').textContent=hit?'Hít vào':'Thở ra'; dongHo=setTimeout(()=>nhip(!hit),hit?4000:6000); };
+$('tho').onclick=()=>{ if($('tho').getAttribute('aria-pressed')==='true') return nghi(''); vong=0; $('canh').classList.add('dangtho'); $('tho').setAttribute('aria-pressed',true); $('tho').textContent='Dừng'; nhip(true); };
+
+$('to').onclick=()=>{ const d=$('to').getAttribute('aria-pressed')!=='true'; $('to').setAttribute('aria-pressed',d); $('toChu').textContent=d?'Làm tiếp':'Bấm thử'; $('toLoi').textContent=d?'Đã dừng. Bác sĩ rút tay ra và đợi, bạn nói tiếp thì mới làm tiếp.':'Đang làm răng. Bấm nút để dừng.'; };
+
+$('bang').innerHTML=DV.map(d=>`<tr><th scope="row"><b>${d.t}</b><span>${d.n}</span>${d.het?'':`<span class="d">${d.p} phút</span>`}</th><td class="t">${d.het?'':d.p+' phút'}</td><td class="${d.het?'ng':''}">${d.het?'Tạm ngưng':(d.tu?'từ ':'')+vn(d.g)}</td></tr>`).join('');
+
+$('mn').onclick=()=>{ const m=$('nav').classList.toggle('mo'); $('mn').setAttribute('aria-expanded',m); $('mn').textContent=m?'Đóng':'Mục lục'; };
+$('muc').onclick=e=>{ if(e.target.closest('a')&&$('nav').classList.contains('mo')) $('mn').click(); };
+$('nav').onkeydown=e=>{ if(e.key==='Escape'&&$('nav').classList.contains('mo')){ $('mn').click(); $('mn').focus(); } };
+/* Báo chiều cao cho trang danh mục index.html */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-neumorphism', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>

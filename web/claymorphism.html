@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đất Nặn | Trường mầm non nhỏ</title>
+<meta name="description" content="Trường mầm non nhỏ cho bé 18 tháng đến 5 tuổi ở TP.HCM. Nhập ngày sinh để biết lớp của bé, còn chỗ hay không và học phí mỗi tháng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root{--plum:#3a1f5c;--sky:#cfe6ff;--lilac:#d9cdff;--pink:#ffb5d2;--peach:#ffcfa8;--butter:#ffe28f;--mint:#aeecd3;--white:#fffaff}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sky);scroll-behavior:smooth;scroll-padding-top:96px}
+body{font:500 18px/1.5 'Baloo 2',sans-serif;color:var(--plum);background:var(--sky);overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+h1,h2,h3{font-weight:800;line-height:1.16;text-wrap:balance}
+h2{font-size:clamp(34px,9vw,54px)}
+h3{font-size:24px}
+button,input,select{font:inherit;color:inherit;border:0}
+:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
+.w{max-width:1140px;margin:0 auto;padding-inline:18px}
+section{padding-top:84px}
+.dan{font-size:20px;max-width:46ch;margin-top:8px}
+
+/* Công thức đất nặn: hai bóng trong (sáng trên trái, tối dưới phải) và một bóng ngoài mềm, có màu */
+.clay{--c:var(--white);background:var(--c);border-radius:34px;
+  box-shadow:0 18px 26px -12px color-mix(in srgb,var(--c) 45%,#5b3d9e 55%),inset 7px 8px 14px rgba(255,255,255,.75),inset -8px -10px 18px color-mix(in srgb,var(--c) 62%,#6a3fa8 38%)}
+.pill{border-radius:999px}
+.nut{--c:var(--plum);display:inline-block;color:#fff;font-weight:700;font-size:20px;line-height:1.3;padding:15px 28px 12px;text-decoration:none;cursor:pointer;text-align:center;box-shadow:0 16px 22px -10px #3a1f5caa,inset 6px 7px 12px rgba(255,255,255,.28),inset -7px -9px 16px rgba(0,0,0,.35);transition:transform .15s}
+.nut:hover{transform:translateY(-2px)}
+/* Nhấn thì đất lún xuống */
+.nut:active,.lun:active{transform:scale(.96);box-shadow:0 4px 8px -4px #5b3d9e88,inset 9px 10px 18px rgba(60,20,120,.35),inset -5px -6px 12px rgba(255,255,255,.35)}
+
+/* Thanh mục */
+.nav{position:sticky;top:10px;z-index:9;padding-top:14px}
+.thanh{display:flex;align-items:center;padding:9px 12px 9px 22px;position:relative}
+.ten{font-weight:800;font-size:27px;line-height:1.2;text-decoration:none;margin-right:auto;padding-top:5px;display:flex;align-items:center;gap:9px}
+.ten i{--c:#ff9dbf;width:26px;height:24px;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;margin-top:-5px;box-shadow:0 5px 7px -4px #5b3d9e99,inset 3px 3px 5px rgba(255,255,255,.7),inset -3px -4px 6px #b0508a88}
+.thanh button{--c:var(--butter);min-height:46px;padding:4px 20px 0;font-weight:700;cursor:pointer}
+.thanh ul{--c:var(--white);list-style:none;padding:14px 26px;position:absolute;left:0;right:0;top:calc(100% + 12px);display:none}
+.thanh ul.mo{display:block}
+.thanh li a{display:block;padding:11px 0 8px;font-weight:600;text-decoration:none}
+.thanh li a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* Đầu trang */
+.dau{display:grid;gap:26px;padding-top:34px}
+.dau h1{font-size:clamp(46px,13vw,62px);line-height:1.12}
+.dau p{font-size:21px;max-width:31ch;margin:12px 0 24px}
+.canh{--c:#c3b2f5;border-radius:46px;overflow:hidden;position:relative}
+.canh svg{width:100%;height:auto}
+.canh::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 9px 10px 18px rgba(255,255,255,.5),inset -10px -14px 26px rgba(90,50,160,.34)}
+
+/* Tìm lớp */
+.tim{--c:var(--butter);border-radius:46px;margin-top:28px;padding:28px 22px 32px;display:grid;gap:26px}
+.o label{font-weight:700;display:block;margin-bottom:6px}
+.o input,.o select{width:100%;min-height:56px;border-radius:22px;padding:6px 18px 2px;background:var(--white);box-shadow:inset 5px 6px 10px rgba(90,50,160,.28),inset -4px -5px 9px #fff}
+.loi{font-weight:700;font-size:17px;margin-top:6px}.loi:empty{display:none}
+.loi::before{content:"!";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--plum);color:#fff;margin-right:8px;line-height:1;padding-top:3px}
+.o [aria-invalid=true]{outline:3px solid var(--plum)}
+.tick{display:flex;gap:14px;align-items:center;cursor:pointer;line-height:1.3;min-height:48px;font-weight:600}
+.tick input{appearance:none;flex:none;width:36px;height:36px;border-radius:14px;background:var(--white);box-shadow:inset 4px 5px 8px rgba(90,50,160,.3),inset -3px -4px 7px #fff;cursor:pointer}
+.tick input:checked{background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 13.5 4 4 8-8.500'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:none}
+/* Cây thước tuổi: bốn đoạn đất, hòn bi chạy tới tuổi của bé */
+.thuoc{position:relative;padding-top:58px}
+.doan{display:flex;gap:5px}
+.doan span{flex:var(--n);height:46px;border-radius:18px;display:block;background:var(--c);box-shadow:inset 5px 6px 9px rgba(255,255,255,.7),inset -5px -6px 11px color-mix(in srgb,var(--c) 58%,#6a3fa8 42%)}
+.moc{display:flex;gap:5px;font-weight:600;font-size:15px;line-height:1.2;margin-top:8px}
+.moc span{flex:var(--n);min-width:0}
+.bi{position:absolute;top:0;left:var(--x,0%);width:54px;margin-left:-27px;transition:left .5s cubic-bezier(.3,1.4,.5,1)}
+.bi[hidden]{display:none}
+.kq output{display:block}
+.kq strong{font-size:clamp(36px,10vw,50px);font-weight:800;line-height:1.12;display:block}
+.kq .to{font-size:27px;font-weight:800;line-height:1.2}
+.cho{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.cho i{width:20px;height:19px;border-radius:50%;background:#b79bf0;box-shadow:inset 2px 3px 4px rgba(255,255,255,.65),inset -3px -3px 5px #6a3fa899}
+.cho i.con{background:none;box-shadow:inset 0 0 0 3px var(--plum)}
+.kq dl{display:grid;grid-template-columns:1fr auto;gap:2px 16px;max-width:420px;margin:8px 0 18px}
+.kq dd{margin:0;font-weight:700;text-align:right}
+.doi{--c:var(--white);display:inline-block;font-weight:700;padding:12px 20px 9px;margin:6px 0 10px;cursor:pointer;min-height:48px;text-align:left;line-height:1.3}
+
+/* Một ngày: con sâu, mỗi đốt là một giờ */
+.sau{list-style:none;padding:0;margin-top:30px}
+.sau li{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin-top:-8px}
+.dot{position:relative;width:100px;height:96px;border-radius:50%!important;display:grid;place-items:center;font-weight:800;font-size:23px;padding-top:4px}
+.sau li:nth-child(even) .dot{margin-left:8px}
+.sau h3{font-size:21px}
+.sau p{line-height:1.4}
+.mat{height:112px!important;width:112px!important;margin-left:-6px}
+.mat svg{position:absolute;inset:0;overflow:visible}
+
+/* Các lớp: đồ chơi đứng trên kệ */
+.ke{display:grid;gap:34px;margin-top:30px}
+.lop svg{width:170px;margin:0 auto -4px;overflow:visible}
+.tam{position:relative;--c:var(--peach);height:34px;border-radius:18px;margin-bottom:16px}
+.lop p{margin-top:4px}
+
+/* Học phí */
+.tien{display:grid;gap:30px;margin-top:28px}
+.phieu{--c:var(--white);padding:28px 24px 24px;border-radius:40px}
+.phieu dl{display:grid;grid-template-columns:1fr auto;margin-top:12px}
+.phieu dt,.phieu dd{margin:0;padding:12px 0 9px;border-top:3px dotted #b79bf0;line-height:1.3}
+.phieu dd{font-weight:700;text-align:right}
+.phieu dt small{display:block;font-size:16px}
+.phieu .tong{font-weight:800;font-size:24px;border-top:4px solid var(--plum)}
+.ghi{list-style:none;padding:0;display:grid;gap:16px;align-content:start}
+.ghi li{padding-left:46px;position:relative}
+.ghi li::before{content:"";position:absolute;left:0;top:2px;width:30px;height:28px;border-radius:50%;background:var(--b,#ff9dbf);box-shadow:0 6px 8px -5px #5b3d9e,inset 3px 4px 6px rgba(255,255,255,.7),inset -4px -5px 7px color-mix(in srgb,var(--b,#ff9dbf) 55%,#6a2f7a)}
+.ghi b{display:block;font-weight:800;font-size:21px;line-height:1.3}
+
+/* An toàn */
+.an{--c:var(--mint);border-radius:46px;margin-top:84px;padding:34px 22px 38px}
+.an svg{width:min(100%,360px);margin:24px auto}
+.an ul{list-style:none;padding:0;display:grid;gap:18px}
+.an b{font-weight:800;font-size:21px;display:block;line-height:1.3}
+
+/* Tham quan */
+.tham{display:grid;gap:26px}
+#don,.xong{--c:var(--lilac);border-radius:46px;padding:28px 22px 32px;display:grid;gap:20px}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.ngay{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ngay label{--c:var(--white);position:relative;border-radius:24px;padding:14px 8px 10px;text-align:center;font-weight:700;line-height:1.25;cursor:pointer}
+.ngay small{display:block;font-size:16px;font-weight:600}
+.ngay input{position:absolute;opacity:0}
+.ngay label:has(:checked){--c:var(--butter)}
+.ngay label:has(:disabled){background:none;box-shadow:inset 0 0 0 3px #3a1f5c55;cursor:not-allowed;font-weight:600}
+.ngay label:has(:focus-visible){outline:4px solid var(--plum);outline-offset:3px}
+
+/* Hỏi đáp */
+.hoi details{border-bottom:3px dotted #9a86d6}
+.hoi summary{cursor:pointer;font-weight:700;font-size:21px;line-height:1.3;padding:18px 0 14px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.hoi summary::-webkit-details-marker{display:none}
+.hoi summary::after{content:"";flex:none;width:36px;height:34px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 34' fill='none' stroke='%233a1f5c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m11 14 7 7 7-7'/%3E%3C/svg%3E") #ffb5d2;box-shadow:0 6px 8px -5px #5b3d9e,inset 3px 4px 6px rgba(255,255,255,.7),inset -4px -5px 7px #c7639a88;transition:transform .2s}
+.hoi [open] summary::after{transform:rotate(180deg)}
+.hoi details p{padding:0 50px 20px 0;max-width:60ch}
+
+footer{margin-top:90px;padding:44px 0 40px;background:#b9d8fb;border-radius:46px 46px 0 0;box-shadow:inset 0 12px 18px rgba(255,255,255,.7)}
+footer .w{display:grid;gap:18px}
+footer b{font-weight:800}
+footer .ten{font-size:34px}
+
+@media (min-width:900px){
+  section{padding-top:120px}
+  .thanh{padding:10px 14px 10px 28px}
+  .thanh button{display:none}
+  .thanh ul{display:flex!important;position:static;padding:0;background:none;box-shadow:none;gap:26px;align-items:center}
+  .thanh li:last-child a{background:var(--butter);padding:11px 22px 8px;border-radius:99px;box-shadow:inset 5px 5px 9px rgba(255,255,255,.7),inset -5px -6px 11px #c79a5a99}
+  .dau{grid-template-columns:.86fr 1fr;align-items:center;gap:44px;padding-top:36px}
+  .dau h1{font-size:76px}
+  .tim{grid-template-columns:320px 1fr;gap:30px 50px;padding:40px 44px 42px;align-items:start}
+  .kq{min-height:330px}
+  .hai{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .moc{font-size:17px}
+  .sau{display:grid;grid-template-columns:repeat(8,1fr);margin-top:60px}
+  .sau li{display:block;margin:0 -7px;text-align:center;position:relative}
+  .sau li:nth-child(even){padding-top:46px}
+  .dot,.sau li:nth-child(even) .dot{width:calc(100% + 8px);height:146px;margin:0 -4px;font-size:27px}
+  .mat{width:calc(100% + 20px)!important;height:160px!important;margin:-14px -10px 0!important}
+  .sau div:last-child{padding:20px 12px 0}
+  .sau p{font-size:17px}
+  .ke{grid-template-columns:repeat(4,1fr);gap:0;align-items:end;position:relative}
+  .lop{display:flex;flex-direction:column}
+  .lop svg{width:200px}
+  .tam{border-radius:0;background:linear-gradient(#ffeedd,#ffcfa8 38%,#ffcfa8 55%,#dfa39c);box-shadow:0 18px 20px -14px #8a6bb0}
+  .lop:first-child .tam{border-radius:20px 0 0 20px}.lop:last-child .tam{border-radius:0 20px 20px 0}
+  .chuyen{padding-right:22px;min-height:150px}
+  .tien{grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  .phieu{padding:38px 40px 34px}
+  .an{margin-top:120px;padding:52px 54px 56px;display:grid;grid-template-columns:360px 1fr;gap:0 60px}
+  .an .tr{grid-column:1/-1;margin-bottom:26px}
+  .an ul{grid-template-columns:1fr 1fr;gap:24px 40px;align-content:center}
+  .tham{grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+  #don{padding:38px 40px 40px;grid-template-columns:1fr 1fr}.r{grid-column:1/-1}
+  .ngay{grid-template-columns:repeat(4,1fr)}
+  .hoi{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px}
+  footer .w{grid-template-columns:1.3fr 1.2fr 1fr 1fr;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!-- Bộ lọc nặn: làm phồng mọi hình SVG bằng đốm sáng trên trái, vùng tối dưới phải và vệt bóng ướt -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="nan" x="-30%" y="-60%" width="160%" height="260%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceGraphic" result="g"/><feGaussianBlur in="g" stdDeviation="6" result="gb"/><feColorMatrix in="gb" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="b"/>
+    <feOffset in="b" dx="7" dy="8" result="b1"/><feComposite in="g" in2="b1" operator="out" result="v1"/><feFlood flood-color="#fff" flood-opacity=".72"/><feComposite in2="v1" operator="in" result="sang"/>
+    <feOffset in="b" dx="-8" dy="-10" result="b2"/><feComposite in="g" in2="b2" operator="out" result="v2"/><feFlood flood-color="#7a2a9a" flood-opacity=".36"/><feComposite in2="v2" operator="in" result="toi"/>
+    <feSpecularLighting in="b" surfaceScale="6" specularConstant=".55" specularExponent="24" lighting-color="#fff" result="sp"><feDistantLight azimuth="232" elevation="52"/></feSpecularLighting><feComposite in="sp" in2="g" operator="in" result="uot"/>
+    <feMerge result="m"><feMergeNode in="g"/><feMergeNode in="toi"/><feMergeNode in="sang"/><feMergeNode in="uot"/></feMerge>
+    <feDropShadow in="m" dx="3" dy="9" stdDeviation="6" flood-color="#4a2a8a" flood-opacity=".34"/>
+  </filter>
+  <!-- Bản nhẹ cho chi tiết nhỏ -->
+  <filter id="nho" x="-30%" y="-30%" width="170%" height="180%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.500" result="b"/><feOffset in="b" dx="3" dy="3.500" result="b1"/><feComposite in="SourceAlpha" in2="b1" operator="out" result="v1"/><feFlood flood-color="#fff" flood-opacity=".7"/><feComposite in2="v1" operator="in" result="s"/>
+    <feOffset in="b" dx="-3" dy="-4" result="b2"/><feComposite in="SourceAlpha" in2="b2" operator="out" result="v2"/><feFlood flood-color="#7a2a9a" flood-opacity=".36"/><feComposite in2="v2" operator="in" result="d"/>
+    <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/><feMergeNode in="s"/></feMerge><feDropShadow in="m" dx="1" dy="3" stdDeviation="2" flood-color="#4a2a8a" flood-opacity=".35"/>
+  </filter>
+</defs></svg>
+
+<header class="nav w">
+  <div class="thanh clay pill">
+    <a class="ten" href="#dau"><i class="clay"></i>Đất Nặn</a>
+    <button type="button" class="clay pill lun" aria-expanded="false" aria-controls="ds">Xem mục</button>
+    <ul id="ds" class="clay"><li><a href="#tim">Tìm lớp</a></li><li><a href="#ngay">Một ngày</a></li><li><a href="#lop">Các lớp</a></li><li><a href="#phi">Học phí</a></li><li><a href="#an">Đón trả</a></li><li><a href="#hoi">Hỏi đáp</a></li><li><a href="#tham">Tham quan</a></li></ul>
+  </div>
+</header>
+
+<main class="w">
+<div class="dau" id="dau">
+  <div>
+    <h1>Trường nhỏ, cô nhớ tên từng bé.</h1>
+    <p>Đất Nặn nhận bé từ 18 tháng đến 5 tuổi, cả trường có bốn lớp, 70 bé. Trường ở phường Bến Cũ, TP.HCM.</p>
+    <a class="nut clay pill" href="#tim">Tìm lớp cho bé</a>
+  </div>
+  <div class="canh clay">
+    <svg viewBox="0 0 640 580" role="img" aria-label="Ngôi trường bằng đất nặn mái hồng, bên cạnh có cây, tháp vòng xếp chồng, khối gỗ chữ và con sâu nhiều màu">
+      <g filter="url(#nan)"><path fill="#a996ec" d="M-40 440C90 380 220 408 340 396S560 380 690 420V640H-40Z"/></g>
+      <g filter="url(#nan)"><g fill="#ffd873"><circle cx="104" cy="66" r="17"/><circle cx="146" cy="86" r="17"/><circle cx="160" cy="130" r="17"/><circle cx="140" cy="172" r="17"/><circle cx="96" cy="186" r="17"/><circle cx="54" cy="168" r="17"/><circle cx="40" cy="124" r="17"/><circle cx="60" cy="82" r="17"/></g></g>
+      <g filter="url(#nan)"><circle cx="100" cy="126" r="42" fill="#ffe28f"/></g>
+      <g fill="#3a1f5c"><circle cx="86" cy="122" r="4.500"/><circle cx="114" cy="122" r="4.500"/></g><path d="M88 136Q100 148 112 136" fill="none" stroke="#3a1f5c" stroke-width="4.500" stroke-linecap="round"/>
+      <g filter="url(#nan)"><path fill="#fffaff" d="M470 98C462 70 498 52 520 70 534 44 580 50 582 80 610 80 612 116 584 118H494C462 120 452 104 470 98Z"/></g>
+      <!-- Cây -->
+      <g filter="url(#nan)"><path fill="#d79a72" d="M520 300H552L560 452H512Z"/></g>
+      <g filter="url(#nan)"><circle cx="492" cy="282" r="50" fill="#8fe0c0"/></g><g filter="url(#nan)"><circle cx="582" cy="284" r="48" fill="#7fd6b4"/></g><g filter="url(#nan)"><circle cx="536" cy="222" r="58" fill="#a5ebcf"/></g>
+      <g filter="url(#nho)" fill="#ff8f80"><circle cx="512" cy="228" r="11"/><circle cx="566" cy="262" r="11"/><circle cx="486" cy="296" r="11"/><circle cx="560" cy="196" r="10"/></g>
+      <!-- Ngôi trường -->
+      <g filter="url(#nan)"><rect x="366" y="126" width="42" height="92" rx="14" fill="#ff8f80"/></g>
+      <g filter="url(#nan)"><rect x="196" y="238" width="244" height="214" rx="34" fill="#ffe28f"/></g>
+      <g filter="url(#nan)"><path fill="#ff9dbf" d="M292 118C308 102 330 102 346 118L474 236C494 256 482 284 456 284H182C156 284 144 256 164 236Z"/></g>
+      <g filter="url(#nho)" fill="#ffd0e0"><circle cx="230" cy="256" r="10"/><circle cx="274" cy="256" r="10"/><circle cx="319" cy="256" r="10"/><circle cx="364" cy="256" r="10"/><circle cx="408" cy="256" r="10"/></g>
+      <g filter="url(#nho)"><path fill="#fffaff" d="M319 228C292 210 282 192 292 178 302 166 316 172 319 182 322 172 336 166 346 178 356 192 346 210 319 228Z"/></g>
+      <g filter="url(#nan)"><path fill="#8fe0c0" d="M280 452V366C280 312 358 312 358 366V452Z"/></g><g filter="url(#nho)"><circle cx="342" cy="398" r="8" fill="#ffe28f"/><circle cx="319" cy="362" r="14" fill="#cfe6ff"/></g>
+      <g filter="url(#nho)"><rect x="216" y="322" width="48" height="52" rx="16" fill="#fffaff"/><rect x="374" y="322" width="48" height="52" rx="16" fill="#fffaff"/></g><g filter="url(#nho)" fill="#a9d2ff"><rect x="223" y="329" width="15" height="17" rx="5"/><rect x="242" y="329" width="15" height="17" rx="5"/><rect x="223" y="350" width="15" height="17" rx="5"/><rect x="242" y="350" width="15" height="17" rx="5"/><rect x="381" y="329" width="15" height="17" rx="5"/><rect x="400" y="329" width="15" height="17" rx="5"/><rect x="381" y="350" width="15" height="17" rx="5"/><rect x="400" y="350" width="15" height="17" rx="5"/></g>
+      <!-- Tháp vòng -->
+      <g filter="url(#nho)"><rect x="42" y="456" width="128" height="34" rx="17" fill="#ff8f80"/></g><g filter="url(#nho)"><rect x="52" y="424" width="108" height="33" rx="16.500" fill="#ffc46b"/></g><g filter="url(#nho)"><rect x="62" y="393" width="88" height="32" rx="16" fill="#ffe28f"/></g><g filter="url(#nho)"><rect x="71" y="363" width="70" height="31" rx="15.500" fill="#8fe0c0"/></g><g filter="url(#nho)"><rect x="80" y="334" width="52" height="30" rx="15" fill="#9cc9ff"/></g><g filter="url(#nho)"><circle cx="106" cy="314" r="21" fill="#ff9dbf"/></g>
+      <!-- Khối chữ -->
+      <g filter="url(#nan)"><rect x="548" y="430" width="70" height="68" rx="17" fill="#ffc9a0"/></g><g filter="url(#nan)"><rect x="484" y="452" width="64" height="62" rx="16" fill="#9cc9ff"/></g>
+      <g font-family="'Baloo 2'" font-weight="800" font-size="44" fill="#3a1f5c" text-anchor="middle"><text x="583" y="480">N</text><text x="516" y="499">Đ</text></g>
+      <!-- Con sâu -->
+      <g filter="url(#nan)"><circle cx="418" cy="522" r="26" fill="#b79bf0"/></g><g filter="url(#nan)"><circle cx="378" cy="510" r="29" fill="#ff9dbf"/></g><g filter="url(#nan)"><circle cx="334" cy="524" r="31" fill="#ffe28f"/></g><g filter="url(#nan)"><circle cx="288" cy="510" r="33" fill="#8fe0c0"/></g>
+      <path d="M222 462Q214 438 200 436M244 460Q248 436 264 434" stroke="#3a1f5c" stroke-width="6" stroke-linecap="round" fill="none"/><g filter="url(#nho)" fill="#ff8f80"><circle cx="198" cy="434" r="10"/><circle cx="266" cy="432" r="10"/></g>
+      <g filter="url(#nan)"><circle cx="234" cy="502" r="45" fill="#ffc46b"/></g>
+      <g fill="#3a1f5c"><circle cx="218" cy="496" r="6"/><circle cx="248" cy="496" r="6"/></g><g fill="#ff8f80" opacity=".7"><circle cx="206" cy="512" r="7"/><circle cx="260" cy="512" r="7"/></g><path d="M222 512Q233 525 244 512" fill="none" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<section id="tim">
+  <h2>Bé vào lớp nào?</h2>
+  <p class="dan">Nhập ngày sinh, trường xếp lớp theo tuổi của bé vào tháng nhập học.</p>
+  <form class="tim clay" id="ftim">
+    <div style="display:grid;gap:20px">
+      <div class="o"><label for="sinh">Ngày sinh của bé</label><input type="date" id="sinh" aria-describedby="l-sinh"><p class="loi" id="l-sinh" role="alert"></p></div>
+      <div class="o"><label for="vao">Tháng nhập học</label><select id="vao"></select></div>
+      <label class="tick"><input type="checkbox" id="muon">Giữ bé thêm tới 18:00, 400.000đ mỗi tháng</label>
+    </div>
+    <div class="kq">
+      <div class="thuoc"><svg class="bi" id="bi" viewBox="0 0 54 54" aria-hidden="true"><g filter="url(#nho)"><circle cx="27" cy="25" r="21" fill="#ff8f80"/></g><g fill="#3a1f5c"><circle cx="20" cy="23" r="3"/><circle cx="34" cy="23" r="3"/></g><path d="M21 31Q27 37 33 31" fill="none" stroke="#3a1f5c" stroke-width="3" stroke-linecap="round"/></svg><div class="doan" id="doan"></div><div class="moc" id="moc"></div></div>
+      <output id="kq" for="sinh vao muon" aria-live="polite" style="margin-top:22px"></output>
+    </div>
+  </form>
+</section>
+
+<section id="ngay">
+  <h2>Một ngày của bé</h2>
+  <p class="dan">Con sâu này bò từ sáng tới chiều. Lớp nhỏ nhất ngủ thêm một giấc ngắn lúc 9:30.</p>
+  <ol class="sau">
+    <li><div class="dot mat clay" style="--c:#ffd08a"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M36 14Q30-6 16-8M74 12Q80-6 94-6" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round" fill="none"/><g filter="url(#nho)" fill="#ff8f80"><circle cx="14" cy="-9" r="8"/><circle cx="96" cy="-7" r="8"/></g><g fill="#3a1f5c"><circle cx="40" cy="31" r="5"/><circle cx="70" cy="31" r="5"/></g><path d="M45 78Q55 90 66 78" fill="none" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round"/></svg>7:00</div><div><h3>Đón bé, ăn sáng</h3><p>Cô đo nhiệt độ và hỏi nhanh đêm qua bé ngủ sao.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--mint)">8:30</div><div><h3>Nặn, vẽ, xếp hình</h3><p>Nhóm năm, sáu bé một bàn.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--butter)">9:45</div><div><h3>Ra sân</h3><p>Cát, nước, cầu tuột. Mưa thì vào phòng vận động.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--pink)">11:00</div><div><h3>Ăn trưa</h3><p>Bếp nấu tại trường, thực đơn dán ở cổng mỗi thứ Hai.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--lilac)">12:00</div><div><h3>Ngủ trưa</h3><p>Mỗi bé một nệm riêng, cô trực suốt giấc.</p></div></li>
+    <li><div class="dot clay" style="--c:var(--peach)">14:30</div><div><h3>Ăn xế</h3><p>Trái cây, sữa chua hoặc cháo.</p></div></li>
+    <li><div class="dot clay" style="--c:#a9d2ff">15:15</div><div><h3>Hát và nghe truyện</h3><p>Bé lớn tự chọn sách cho cả lớp.</p></div></li>
+    <li><div class="dot clay" style="--c:#ffb0a4">16:30</div><div><h3>Ba mẹ đón</h3><p>Cô kể bé ăn, ngủ, chơi gì. Cổng mở tới 17:00.</p></div></li>
+  </ol>
+</section>
+
+<section id="lop">
+  <h2>Bốn lớp, bốn món đồ chơi</h2>
+  <div class="ke">
+    <div class="lop"><svg viewBox="0 0 200 180" aria-hidden="true"><g filter="url(#nan)"><circle cx="66" cy="136" r="38" fill="#ff9dbf"/></g><g filter="url(#nan)"><circle cx="138" cy="138" r="36" fill="#9cc9ff"/></g><g filter="url(#nan)"><circle cx="102" cy="74" r="38" fill="#ffe28f"/></g><path d="M84 66Q104 48 122 70" fill="none" stroke="#ff8f80" stroke-width="8" stroke-linecap="round"/><path d="M48 138Q66 122 84 140" fill="none" stroke="#fffaff" stroke-width="8" stroke-linecap="round"/></svg><div class="tam clay"></div><div class="chuyen"><h3>Lớp Hòn Bi</h3><p><b>18 đến 24 tháng.</b> 12 bé, 3 cô. Tập xúc ăn, tập nói, quen dần với việc xa mẹ. Tuần đầu ba mẹ được ngồi cùng.</p></div></div>
+    <div class="lop"><svg viewBox="0 0 200 180" aria-hidden="true"><g filter="url(#nan)"><circle cx="164" cy="146" r="25" fill="#b79bf0"/></g><g filter="url(#nan)"><circle cx="128" cy="134" r="29" fill="#ffc46b"/></g><g filter="url(#nan)"><circle cx="96" cy="144" r="30" fill="#ff9dbf"/></g><g filter="url(#nan)"><circle cx="58" cy="100" r="42" fill="#8fe0c0"/></g><path d="M44 62Q38 40 26 38M70 60Q74 38 88 38" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round" fill="none"/><g filter="url(#nho)" fill="#ff8f80"><circle cx="25" cy="36" r="9"/><circle cx="90" cy="36" r="9"/></g><g fill="#3a1f5c"><circle cx="44" cy="96" r="5"/><circle cx="70" cy="96" r="5"/></g><path d="M47 110Q57 122 67 110" fill="none" stroke="#3a1f5c" stroke-width="5" stroke-linecap="round"/></svg><div class="tam clay"></div><div class="chuyen"><h3>Lớp Con Sâu</h3><p><b>2 đến 3 tuổi.</b> 16 bé, 3 cô. Tập đi vệ sinh, tự mang dép, biết chờ tới lượt mình.</p></div></div>
+    <div class="lop"><svg viewBox="0 0 200 180" aria-hidden="true"><g filter="url(#nan)"><rect x="92" y="78" width="16" height="104" rx="8" fill="#d79a72"/></g><g filter="url(#nan)"><path fill="#ff8f80" d="M100 72C76 58 74 16 100 6 134 4 140 40 100 72Z"/></g><g filter="url(#nan)"><path fill="#ffe28f" d="M100 72C114 48 156 46 166 72 168 106 132 112 100 72Z"/></g><g filter="url(#nan)"><path fill="#8fe0c0" d="M100 72C124 86 126 128 100 138 66 140 60 104 100 72Z"/></g><g filter="url(#nan)"><path fill="#9cc9ff" d="M100 72C86 96 44 98 34 72 32 38 68 32 100 72Z"/></g><g filter="url(#nho)"><circle cx="100" cy="72" r="12" fill="#fffaff"/></g></svg><div class="tam clay"></div><div class="chuyen"><h3>Lớp Chong Chóng</h3><p><b>3 đến 4 tuổi.</b> 20 bé, 2 cô. Kể chuyện, đóng vai, trồng rau trong thùng xốp sau trường.</p></div></div>
+    <div class="lop"><svg viewBox="0 0 200 180" aria-hidden="true"><g filter="url(#nan)"><path fill="#ffc46b" d="M82 146H118C122 164 112 172 100 184 88 172 78 164 82 146Z"/></g><g filter="url(#nan)"><path fill="#ff8f80" d="M68 92C46 104 42 130 46 152L74 138ZM132 92C154 104 158 130 154 152L126 138Z"/></g><g filter="url(#nan)"><path fill="#fffaff" d="M100 4C132 28 144 84 128 148H72C56 84 68 28 100 4Z"/></g><g filter="url(#nan)"><path fill="#b79bf0" d="M100 4C116 16 126 34 131 54H69C74 34 84 16 100 4Z"/></g><g filter="url(#nho)"><circle cx="100" cy="86" r="17" fill="#9cc9ff"/></g></svg><div class="tam clay"></div><div class="chuyen"><h3>Lớp Tên Lửa</h3><p><b>4 đến 5 tuổi.</b> 22 bé, 2 cô. Đếm, làm quen chữ cái, tự dọn bàn. Bé học tới hè trước khi vào lớp 1.</p></div></div>
+  </div>
+</section>
+
+<section id="phi">
+  <h2>Học phí ghi rõ từng dòng</h2>
+  <div class="tien">
+    <div class="phieu clay"><h3>Phiếu thu một tháng, lớp Chong Chóng</h3>
+      <dl><dt>Học phí</dt><dd>4.400.000đ</dd><dt>Tiền ăn<small>22 ngày, ba bữa, 45.000đ mỗi ngày</small></dt><dd>990.000đ</dd><dt>Bé nghỉ có báo trước<small>2 ngày, trả lại tiền ăn</small></dt><dd>−90.000đ</dd><dt class="tong">Đóng tháng này</dt><dd class="tong">5.300.000đ</dd></dl></div>
+    <ul class="ghi">
+      <li><b>Nhập học đóng một lần 1.500.000đ</b>Gồm hai bộ đồng phục, nệm ngủ, ba lô và màu vẽ cả năm.</li>
+      <li style="--b:#ffe08a"><b>Anh chị em học cùng giảm 10%</b>Tính trên học phí của bé nhỏ hơn.</li>
+      <li style="--b:#8fe0c0"><b>Nghỉ học thì không mất tiền ăn</b>Nhắn cô trước 8:00 sáng, tiền ăn trừ vào tháng sau.</li>
+      <li style="--b:#b79bf0"><b>Không thu quỹ lớp</b>Dã ngoại, lễ Tết, chụp hình cuối năm đã nằm trong học phí.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="an clay" id="an">
+  <h2 class="tr">Ai đón bé, cô phải biết mặt</h2>
+  <svg viewBox="0 0 360 316" role="img" aria-label="Thẻ đón bé bằng đất nặn, có hình bé, hai người được đón và chìa khoá">
+    <g filter="url(#nan)"><path fill="none" stroke="#b79bf0" stroke-width="16" stroke-linecap="round" d="M120 10C130 40 158 58 176 66M240 10C230 40 202 58 184 66"/></g>
+    <g filter="url(#nan)"><rect x="50" y="64" width="260" height="196" rx="34" fill="#fffaff"/></g><g filter="url(#nho)"><rect x="152" y="54" width="56" height="26" rx="13" fill="#ffc46b"/></g>
+    <g filter="url(#nan)"><circle cx="122" cy="150" r="38" fill="#ffd9bd"/></g><g filter="url(#nho)"><path fill="#a8694a" d="M84 142C82 100 160 98 160 142 146 122 104 124 84 142Z"/></g><g fill="#3a1f5c"><circle cx="110" cy="152" r="4"/><circle cx="134" cy="152" r="4"/></g><path d="M113 164Q122 174 131 164" fill="none" stroke="#3a1f5c" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#3a1f5c" font-family="'Baloo 2'" font-weight="800"><text x="182" y="134" font-size="25">Bé Mít</text><text x="182" y="162" font-size="19" font-weight="600">Lớp Con Sâu</text></g>
+    <g filter="url(#nho)"><circle cx="196" cy="212" r="19" fill="#9cc9ff"/><circle cx="244" cy="212" r="19" fill="#ff9dbf"/></g><g fill="#3a1f5c"><circle cx="190" cy="210" r="2.800"/><circle cx="202" cy="210" r="2.800"/><circle cx="238" cy="210" r="2.800"/><circle cx="250" cy="210" r="2.800"/></g><path d="M191 218Q196 223 201 218M239 218Q244 223 249 218" fill="none" stroke="#3a1f5c" stroke-width="2.800" stroke-linecap="round"/>
+    <text x="84" y="232" fill="#3a1f5c" font-family="'Baloo 2'" font-weight="600" font-size="18">Người đón</text>
+    <g filter="url(#nan)"><path fill="none" stroke="#ff8f80" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M306 246 260 286M274 274 284 286M288 262 298 274"/><circle cx="322" cy="232" r="17" fill="none" stroke="#ff8f80" stroke-width="14"/></g>
+  </svg>
+  <ul>
+    <li><b>Hai người đón có hình trong sổ</b>Người lạ tới đón, cô gọi ba mẹ trước. Chưa gọi được thì bé ở lại với cô.</li>
+    <li><b>Cổng khoá từ 8:30</b>Trong giờ học, khách vào phải có người của trường đi cùng.</li>
+    <li><b>Camera ở sân và lớp</b>Ba mẹ xem lại tại văn phòng khi cần, trường không phát hình bé lên mạng.</li>
+    <li><b>Bé sốt từ 38 độ</b>Cô gọi ngay, cho bé nằm phòng riêng. Trường chỉ cho uống thuốc có toa và chữ ký ba mẹ.</li>
+    <li><b>Dị ứng ghi trên thẻ và ở bếp</b>Bé dị ứng món nào, bếp nấu phần riêng, không tính thêm tiền.</li>
+    <li><b>Đón trễ sau giờ</b>Sau 17:00, hoặc 18:00 nếu gửi thêm giờ: 50.000đ mỗi 30 phút.</li>
+  </ul>
+</div>
+
+<section class="hoi" id="hoi">
+  <h2>Ba mẹ hay hỏi</h2>
+  <div>
+    <details open><summary>Bé khóc nhiều khi mới đi học thì sao?</summary><p>Tuần đầu bé học nửa buổi, ba mẹ ngồi cùng được. Cô nhắn hình bé giữa buổi sáng. Phần lớn bé cần hai đến ba tuần để quen.</p></details>
+    <details><summary>Chưa bỏ tã, trường có nhận không?</summary><p>Có, ở lớp Hòn Bi và Con Sâu. Ba mẹ đem tã theo, cô tập dần cho bé khi bé sẵn sàng.</p></details>
+    <details><summary>Lớp kín thì chờ bao lâu?</summary><p>Ô tìm lớp ở trên cho biết tháng sớm nhất còn chỗ. Đăng ký chờ không tốn phí, trường gọi theo thứ tự.</p></details>
+    <details><summary>Học thử được không?</summary><p>Bé học thử ba buổi, 150.000đ một buổi đã gồm ăn trưa. Nhập học thì trừ lại số tiền này.</p></details>
+    <details><summary>Trường nghỉ những ngày nào?</summary><p>Chủ nhật, lễ và Tết theo lịch chung. Thứ Bảy trường mở nửa ngày cho nhà nào cần, 180.000đ một buổi.</p></details>
+  </div>
+</section>
+
+<section class="tham" id="tham">
+  <div>
+    <h2>Dắt bé tới chơi thử</h2>
+    <p class="dan">Mỗi buổi tham quan dài một tiếng, tối đa sáu nhà. Bé được nặn đất và ra sân, ba mẹ xem lớp, xem bếp, hỏi cô.</p>
+    <p style="margin-top:16px"><b>12 Hẻm Kẹo Kéo, phường Bến Cũ, TP.HCM</b><br>Gọi trường: <a href="tel:0900000012">090 000 00 12</a></p>
+  </div>
+  <form class="clay" id="don" novalidate>
+    <fieldset class="r"><legend>Buổi tham quan, 9:00 thứ Bảy</legend><div class="ngay" id="buoi"></div><p class="loi" id="l-buoi"></p></fieldset>
+    <div class="o"><label for="ten">Tên ba hoặc mẹ</label><input id="ten" autocomplete="name" aria-describedby="l-ten"><p class="loi" id="l-ten"></p></div>
+    <div class="o"><label for="sdt">Số điện thoại</label><input id="sdt" type="tel" autocomplete="tel" aria-describedby="l-sdt"><p class="loi" id="l-sdt"></p></div>
+    <div class="o r"><label for="be">Tên và tuổi bé (không bắt buộc)</label><input id="be"></div>
+    <button class="nut clay pill r">Giữ chỗ tham quan</button>
+  </form>
+</section>
+</main>
+
+<footer><div class="w">
+  <div><p class="ten"><i class="clay"></i>Đất Nặn</p><p>Mầm non nhỏ cho bé 18 tháng đến 5 tuổi</p></div>
+  <p><b>Địa chỉ</b><br>12 Hẻm Kẹo Kéo, phường Bến Cũ, TP.HCM</p>
+  <p><b>Giờ học</b><br>Thứ Hai đến thứ Sáu<br>7:00 đến 17:00</p>
+  <p><b>Điện thoại</b><br><a href="tel:0900000012">090 000 00 12</a></p>
+</div></footer>
+
+<script>
+/* ===== Dữ liệu lớp: tuổi tính bằng tháng, con = số chỗ trống từng tháng trong 6 tháng tới ===== */
+const LOP = [
+  { ten: 'Hòn Bi', tu: 18, den: 24, be: 12, co: 3, gia: 5200000, con: [2, 1, 1, 3, 3, 4], mau: '#ffb5d2', moc: '18 tháng' },
+  { ten: 'Con Sâu', tu: 24, den: 36, be: 16, co: 3, gia: 4800000, con: [0, 0, 0, 2, 2, 3], mau: '#aeecd3', moc: '2 tuổi' },
+  { ten: 'Chong Chóng', tu: 36, den: 48, be: 20, co: 2, gia: 4400000, con: [5, 5, 4, 4, 6, 6], mau: '#a9d2ff', moc: '3 tuổi' },
+  { ten: 'Tên Lửa', tu: 48, den: 72, be: 22, co: 2, gia: 4200000, con: [3, 3, 2, 2, 2, 9], mau: '#d9cdff', moc: '4 đến 5 tuổi' }
+];
+const AN = 45000 * 22, MUON = 400000;
+
+const $ = s => document.querySelector(s), vnd = n => n.toLocaleString('vi-VN') + 'đ', nay = new Date();
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const THANG = Array.from({ length: 6 }, (_, i) => new Date(nay.getFullYear(), nay.getMonth() + 1 + i, 1)), tenThang = d => `tháng ${d.getMonth() + 1}/${d.getFullYear()}`;
+$('#vao').innerHTML = THANG.map((d, i) => `<option value="${i}">${tenThang(d).replace('t', 'T')}</option>`).join('');
+$('#doan').innerHTML = LOP.map(l => `<span style="--n:${l.den - l.tu};--c:${l.mau}"></span>`).join('');
+$('#moc').innerHTML = LOP.map(l => `<span style="--n:${l.den - l.tu}">${l.moc}</span>`).join('');
+const soThang = (s, d) => (d.getFullYear() - s.getFullYear()) * 12 + d.getMonth() - s.getMonth() - (d.getDate() < s.getDate() ? 1 : 0);
+const tuoi = m => m < 24 ? `${m} tháng` : `${Math.floor(m / 12)} tuổi${m % 12 ? ` ${m % 12} tháng` : ''}`, lopCua = m => LOP.find(l => m >= l.tu && m < l.den);
+
+/* Bản mẫu mở sẵn một bé 3 tuổi để thấy kết quả */
+$('#sinh').max = iso(nay); $('#sinh').value = iso(new Date(nay.getFullYear() - 3, nay.getMonth() - 3, 12));
+function ve() {
+  const v = $('#sinh').value, s = new Date(v + 'T00:00'), i = +$('#vao').value, d = THANG[i], bi = $('#bi'), kq = $('#kq');
+  const sai = !v ? 'Nhập đủ ngày, tháng, năm sinh của bé.' : s > nay ? 'Ngày sinh này chưa tới.' : '';
+  $('#l-sinh').textContent = sai; $('#sinh').setAttribute('aria-invalid', !!sai); bi.toggleAttribute('hidden', !!sai);
+  if (sai) { kq.innerHTML = '<p>Có ngày sinh, trường sẽ chỉ lớp và học phí ở đây.</p>'; return; }
+  const m = soThang(s, d); bi.style.setProperty('--x', Math.min(98, Math.max(2, (m - 18) / 54 * 100)) + '%');
+  if (m < 18) { const du = new Date(s.getFullYear(), s.getMonth() + 18, s.getDate()); kq.innerHTML = `<p class="to">Bé còn nhỏ quá</p><p>${cap(tenThang(d))} bé mới ${m < 1 ? 'dưới 1' : m} tháng. Trường nhận từ 18 tháng, sớm nhất là ngày ${du.toLocaleDateString('vi-VN')}. Ba mẹ cứ dắt bé tới tham quan trước.</p>`; return; }
+  if (m >= 72) { kq.innerHTML = `<p class="to">Bé đến tuổi vào lớp 1 rồi</p><p>${cap(tenThang(d))} bé ${tuoi(m)}. Trường chỉ nhận bé dưới 6 tuổi.</p>`; return; }
+  const l = lopCua(m), con = l.con[i], tong = l.gia + AN + ($('#muon').checked ? MUON : 0), sau = THANG.findIndex((t, k) => { const x = k > i && lopCua(soThang(s, t)); return x && x.con[k]; });
+  kq.innerHTML = `<p>${cap(tenThang(d))} bé ${tuoi(m)}, vào</p><p class="to">Lớp ${l.ten}</p>
+    <div class="cho" aria-hidden="true">${'<i></i>'.repeat(l.be - con)}${'<i class="con"></i>'.repeat(con)}</div>
+    <p><b>${con ? `Còn ${con} chỗ` : 'Đã kín'}</b> trong lớp ${l.be} bé, ${l.co} cô.</p>
+    ${con ? '' : sau > 0 ? `<button type="button" class="doi clay pill lun" data-t="${sau}">Xem ${tenThang(THANG[sau])}, còn chỗ ở lớp ${lopCua(soThang(s, THANG[sau])).ten}</button>` : '<p>Sáu tháng tới chưa có chỗ. Gọi trường để vào danh sách chờ.</p>'}
+    <dl><dt>Học phí</dt><dd>${vnd(l.gia)}</dd><dt>Tiền ăn 22 ngày</dt><dd>${vnd(AN)}</dd>${$('#muon').checked ? `<dt>Giữ tới 18:00</dt><dd>${vnd(MUON)}</dd>` : ''}</dl>
+    <strong>${vnd(tong)}</strong><p>mỗi tháng</p>`;
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+$('#ftim').addEventListener('input', ve); $('#ftim').addEventListener('submit', e => e.preventDefault());
+$('#kq').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { $('#vao').value = b.dataset.t; ve(); $('#vao').focus(); } };
+ve();
+
+/* Bốn thứ Bảy tới. Số chỗ là dữ liệu giả lập */
+const T7 = Array.from({ length: 4 }, (_, i) => { const d = new Date(nay); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7) + i * 7); return d; }), CHO = [0, 2, 5, 6];
+$('#buoi').innerHTML = T7.map((d, i) => `<label class="clay"><input type="radio" name="buoi" value="${d.getDate()}/${d.getMonth() + 1}" ${CHO[i] ? '' : 'disabled'}>${d.getDate()}/${d.getMonth() + 1}<small>${CHO[i] ? `Còn ${CHO[i]} nhà` : 'Đã kín'}</small></label>`).join('');
+
+/* Mục trên điện thoại */
+const nut = $('.thanh button'), ds = $('#ds'), mo = v => { nut.setAttribute('aria-expanded', v); ds.classList.toggle('mo', v); };
+nut.onclick = () => mo(nut.getAttribute('aria-expanded') != 'true');
+ds.onclick = e => e.target.closest('a') && mo(false);
+document.addEventListener('keydown', e => { if (e.key == 'Escape' && ds.classList.contains('mo')) { mo(false); nut.focus(); } });
+
+/* Biểu mẫu */
+const KIEM = { buoi: () => $('[name=buoi]:checked') ? '' : 'Chọn một buổi còn chỗ.', ten: () => $('#ten').value.trim().length > 1 ? '' : 'Cho trường xin tên ba hoặc mẹ.', sdt: () => /^0\d{9}$/.test($('#sdt').value.replace(/[\s.-]/g, '')) ? '' : 'Số điện thoại cần đủ 10 số, bắt đầu bằng 0.' };
+const xet = k => { const l = KIEM[k](); $('#l-' + k).textContent = l; if (k != 'buoi') $('#' + k).setAttribute('aria-invalid', !!l); return !l; };
+$('#don').addEventListener('input', e => { const k = e.target.name || e.target.id; if (KIEM[k] && $('#l-' + k).textContent) xet(k); });
+$('#don').addEventListener('submit', e => {
+  e.preventDefault(); const h = Object.keys(KIEM).filter(k => !xet(k)); if (h.length) return (h[0] == 'buoi' ? $('[name=buoi]:enabled') : $('#' + h[0])).focus();
+  const x = document.createElement('div'); x.className = 'xong clay'; x.tabIndex = -1; x.setAttribute('role', 'status'); x.innerHTML = '<h3></h3><p>Đây là bản mẫu nên thông tin chưa được gửi đi. Ở trang thật, cô văn phòng sẽ nhắn lại trong ngày.</p>';
+  x.firstChild.textContent = `Hẹn nhà ${$('#ten').value.trim()} lúc 9:00, thứ Bảy ${$('[name=buoi]:checked').value}.`; e.target.replaceWith(x); x.focus();
+});
+/* Báo chiều cao cho trang danh mục index.html */
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ mau: 'web-claymorphism', cao: document.body.offsetHeight }, '*')).observe(document.body);
+</script>
+</body>
+</html>
