@@ -2,13 +2,15 @@
 
 Website mẫu bằng HTML thuần, mỗi mẫu một phong cách thiết kế và một ngành kinh doanh tưởng tượng. Mỗi mẫu là một tệp, không cần cài đặt hay build.
 
-*[English below](#english)*
+*[English below](#english) · [한국어 데모](https://luongic.github.io/web-design-styles/?lang=ko)*
 
 ![Các ô chữ, mỗi ô vẽ theo một phong cách](xem-truoc.png)
 
 ## Xem thử
 
 **[luongic.github.io/web-design-styles](https://luongic.github.io/web-design-styles/)**, hoặc tải về rồi mở [index.html](index.html) bằng trình duyệt. Trang này xếp mọi mẫu đang chạy thật, xem được ở kiểu máy tính và điện thoại, kèm cách nhận biết, bảng màu, phông chữ và nút chép prompt.
+
+Trang có nút chuyển **Tiếng Việt / English / 한국어**, áp dụng cho cả phần phân tích lẫn prompt. Muốn gửi thẳng một bản, thêm `?lang=en` hoặc `?lang=ko` vào địa chỉ. Nội dung bên trong các mẫu vẫn là tiếng Việt.
 
 ## Các mẫu
 
@@ -63,6 +65,6 @@ Mời bạn báo lỗi, sửa mẫu hoặc thêm phong cách mới. Xem [CONTRIB
 
 Sample websites in plain HTML, each pairing one design style (Neo-brutalism, Art Deco, Swiss, Bauhaus, Pixel Art and more) with one fictional Vietnamese business. Every sample is a single file with inline CSS and JavaScript, no build step, and at least one working tool such as a price calculator or booking form.
 
-[See the live demo](https://luongic.github.io/web-design-styles/), or open [index.html](index.html) locally. To reuse one, copy its file from [web/](web/), along with [web/hinh/](web/hinh/) if it uses images, and replace the content. All names, addresses, phone numbers, prices and availability are made up, and forms do not send data anywhere. The text is in Vietnamese.
+[See the live demo in English](https://luongic.github.io/web-design-styles/?lang=en), or open [index.html](index.html) locally. To reuse one, copy its file from [web/](web/), along with [web/hinh/](web/hinh/) if it uses images, and replace the content. All names, addresses, phone numbers, prices and availability are made up, and forms do not send data anywhere. The gallery page and its AI prompts are available in Vietnamese, English and Korean; the text inside the samples is in Vietnamese.
 
 Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).

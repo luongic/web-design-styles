@@ -16,7 +16,20 @@ Nên mở issue trước để thống nhất phong cách và ngành. Sau đó:
 
 1. Tạo `web/<ten-phong-cach>.html`.
 2. Thêm vào [index.html](index.html): ô ở đầu trang, mục trong danh sách `#muc`, phần `<section class="mau">`, và khối phong cách trong `<script id="prompt">`. Cách nhanh nhất là chép của một mẫu có sẵn rồi sửa.
-3. Thêm vào [README.md](README.md), [PHONG-CACH.md](PHONG-CACH.md) và [PROMPTS.md](PROMPTS.md).
+3. Thêm bản dịch vào [ngon-ngu/en.js](ngon-ngu/en.js) và [ngon-ngu/ko.js](ngon-ngu/ko.js), nếu bạn viết được. Thiếu bản dịch thì trang tự hiện tiếng Việt cho mẫu đó.
+4. Thêm vào [README.md](README.md), [PHONG-CACH.md](PHONG-CACH.md) và [PROMPTS.md](PROMPTS.md).
+
+### Bản dịch của trang index
+
+Tiếng Việt nằm trong `index.html`, bản dịch nằm trong `ngon-ngu/`. Sửa chữ tiếng Việt thì sửa luôn hai bản dịch. Mỗi mẫu có các trường:
+
+| Trường | Nội dung |
+|---|---|
+| `n`, `cu`, `mo` | Ngành, công cụ trên trang, mô tả phong cách |
+| `li`, `m` | Các dấu hiệu nhận biết; tên từng màu, đúng thứ tự trong `index.html` |
+| `hop`, `luu`, `co` | Hợp với, cần lưu ý, trang có |
+| `y`, `chu`, `k`, `bo`, `t` | Các dòng của prompt: ý tưởng, chữ, khối, bố cục, tránh |
+| `han` | Chỉ ở bản tiếng Hàn: phông có chữ Hàn để ghép cùng |
 
 ### Quy ước cho một mẫu
 

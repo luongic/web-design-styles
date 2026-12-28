@@ -4,7 +4,7 @@ Dành cho người dùng AI (Claude, ChatGPT, v0 và các công cụ tương t�
 
 ## Làm nhanh
 
-1. Mở [index.html](index.html), chọn phong cách, bấm **Xem prompt** rồi **Chép prompt**.
+1. Mở [index.html](index.html), chọn phong cách, bấm **Xem prompt** rồi **Chép prompt**. Hộp prompt có nút chuyển sang tiếng Anh và tiếng Hàn.
 2. Thay phần trong ngoặc vuông bằng thông tin thật của bạn.
 3. Dán vào AI. Nếu công cụ cho đính kèm tệp, gửi kèm tệp mẫu trong [web/](web/) để AI thấy đúng chất liệu.
 4. Xem kết quả trên điện thoại, rồi dùng các [câu sửa](#câu-sửa-khi-kết-quả-chưa-đúng) bên dưới.
